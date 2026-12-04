@@ -637,11 +637,24 @@
     if(button){button.disabled=false;button.textContent="ANALYSE WITH JARVIS ↗";}
   });
   const approveUI=$("#jarvisApproveUI");
-  if(approveUI)approveUI.addEventListener("click",function(){
-    const local=selectedUIItems(),remote=getSelectedRemoteUI();if(!local.length&&!remote.length)return;
-    const payload="I approved these UI references for my project. Use them as design and source-code guidance, but do not claim to have edited files. Explain how to adapt them to my selected stack.\n\nBUILT-IN SOURCE SNIPPETS:\n"+local.map(item=>"### "+item.name+"\nSource library: "+item.source+"\n"+item.code).join("\n\n")+"\n\nGITHUB REPOSITORIES:\n"+remote.map(item=>"- "+item.id+" — "+item.link).join("\n");
+  if(approveUI)approveUI.addEventListener("click",async function(){
+    const local=selectedUIItems(),selectedRemote=getSelectedRemoteUI();
+    if(!local.length&&!selectedRemote.length)return;
+    approveUI.disabled=true;approveUI.textContent="FETCHING APPROVED SOURCES…";
+    const remote=[];
+    for(const item of selectedRemote.slice(0,5)){
+      try{
+        const data=await fetchPublicGitHubContext(item.link,"");
+        const source=data.files.slice(0,4).map(file=>"--- "+file.path+" ---\n"+file.content.slice(0,3400)).join("\n\n");
+        remote.push({id:item.id,link:item.link,branch:data.branch,source:source||"No text source files returned."});
+      }catch(error){remote.push({id:item.id,link:item.link,source:"Repository source fetch failed: "+error.message});}
+    }
+    const omitted=selectedRemote.length>5?"\n\nNote: only the first five approved GitHub repositories were fetched to keep the prompt manageable.": "";
+    const payload="I approved these UI references for my project. Use them as design and source-code guidance. Do not claim to have edited files. Explain how to adapt the patterns to the selected stack.\n\nBUILT-IN SOURCE SNIPPETS:\n"+local.map(item=>"### "+item.name+"\nSource library: "+item.source+"\n"+item.code).join("\n\n")+"\n\nAPPROVED GITHUB REPOSITORIES AND FETCHED SOURCE EXCERPTS:\n"+remote.map(item=>"### "+item.id+" ("+item.branch+")\n"+item.link+"\n"+item.source).join("\n\n")+omitted;
     navigateJarvisPanel("chat");appendMessage("user",payload);recordLearning("design","chat");
     if(apiKey)sendToAI(payload);else{pendingPrompt=payload;openProviderModal();}
+    approveUI.textContent="APPROVE SELECTED → SEND TO JARVIS";
+    updateUISelection();
   });
   const librarySearchButton=$("#jarvisUISearchGitHub");if(librarySearchButton)librarySearchButton.addEventListener("click",searchGitHubUI);
   const localGrid=$("#jarvisUILibraryGrid");if(localGrid)localGrid.addEventListener("change",updateUISelection);
