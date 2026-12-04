@@ -49,7 +49,7 @@ body.sidebar-open{overflow:hidden}
 .jarvis-nav{border:1px solid transparent;border-radius:13px;min-height:65px;padding:9px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:transparent;color:rgba(220,240,255,.6);font:9px ui-monospace,monospace;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
 .jarvis-nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .jarvis-nav:hover{color:#fff;background:rgba(91,170,255,.12);transform:translateY(-2px)}
-.jarvis-nav.active{color:#c6f2ff;border-color:rgba(107,205,255,.24);background:linear-gradient(145deg,rgba(61,150,232,.25),rgba(24,83,151,.18))}
+.jarvis-launch-link{width:100%;margin:10px 0;border:1px solid rgba(119,205,255,.26)!important;border-radius:13px!important;background:linear-gradient(120deg,rgba(40,130,220,.25),rgba(14,64,133,.18))!important}.jarvis-nav.active{color:#c6f2ff;border-color:rgba(107,205,255,.24);background:linear-gradient(145deg,rgba(61,150,232,.25),rgba(24,83,151,.18))}
 .jarvis-rail-spacer{flex:1}
 .jarvis-center{min-width:0;display:flex;flex-direction:column;border:1px solid rgba(156,207,255,.2);border-radius:21px;overflow:hidden;background:linear-gradient(150deg,rgba(5,37,93,.72),rgba(3,20,58,.78));box-shadow:0 22px 65px rgba(0,10,46,.2)}
 .jarvis-center-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px;border-bottom:1px solid rgba(179,218,255,.12)}
@@ -208,8 +208,14 @@ const conversation=[{role:"system",content:"You are JARVIS, a precise and calm a
 const input=$("#jarvisInput"),messages=$("#jarvisMessages"),modelStatus=$("#jarvisModelStatus"),voiceStatus=$("#jarvisVoiceStatus"),reactor=$("#jarvisReactor"),reactorLabel=$("#jarvisReactorLabel"),connectButton=$("#jarvisConnect");
 
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function showPicker(){picker.hidden=false;jarvis.hidden=true;dashboard.hidden=false;dashboard.style.display="";if(academy)academy.hidden=false;const first=$('[data-start-mode="standard"]',picker);if(first)first.focus();}
-function chooseMode(next){picker.hidden=true;if(next==="jarvis"){dashboard.hidden=true;dashboard.style.display="none";if(academy)academy.hidden=true;jarvis.hidden=false;document.body.classList.remove("sidebar-open");setSidebarOpen(false);input.focus({preventScroll:true});}else{jarvis.hidden=true;dashboard.hidden=false;dashboard.style.display="";if(academy)academy.hidden=false;}localStorage.setItem("bp26_last_mode",next);}
+function showPicker(){picker.hidden=false;jarvis.hidden=true;dashboard.hidden=false;dashboard.style.display="";if(academy)academy.hidden=true;const first=$('[data-start-mode="standard"]',picker);if(first)first.focus();}
+function chooseMode(next){picker.hidden=true;if(next==="jarvis"){dashboard.hidden=true;dashboard.style.display="none";if(academy)academy.hidden=true;jarvis.hidden=false;document.body.classList.remove("sidebar-open");setSidebarOpen(false);input.focus({preventScroll:true});}else{jarvis.hidden=true;dashboard.hidden=false;dashboard.style.display="";if(academy)academy.hidden=true;}localStorage.setItem("bp26_last_mode",next);}
+const launchJarvis=document.createElement("button");
+launchJarvis.type="button";launchJarvis.className="side-link jarvis-launch-link";
+launchJarvis.innerHTML='<span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 2 8 4.5v11L12 22l-8-4.5v-11zM12 6v12M7 8.8l10 6.4M17 8.8 7 15.2"/></svg></span><span class="side-link-copy"><strong>JARVIS assistant</strong><small>Open AI interface</small></span><span class="side-active-dot"></span>';
+launchJarvis.addEventListener("click",()=>{setSidebarOpen(false);chooseMode("jarvis");});
+const sidebarInsert=sidebar&&$(".sidebar-progress",sidebar);
+if(sidebarInsert)sidebar.insertBefore(launchJarvis,sidebarInsert);else if(sidebar)sidebar.appendChild(launchJarvis);
 picker.addEventListener("click",e=>{const b=e.target.closest("[data-start-mode]");if(b)chooseMode(b.dataset.startMode);});
 $("#jarvisSwitchMode").addEventListener("click",showPicker);
 $("#jarvisBackToStandard").addEventListener("click",()=>chooseMode("standard"));
@@ -249,10 +255,16 @@ $("#jarvisImageForm").addEventListener("submit",e=>{e.preventDefault();searchIma
 
 async function sendMessage(value){
  const text=String(value||"").trim();if(!text||busy)return;
- if(!hfToken){connectModal.hidden=false;$("#jarvisToken").focus();input.value=text;return;}
- input.value="";appendMessage("user",text);
  const imageIntent=/\b(show|find|search|display|get)\b.*\b(images?|photos?|pictures?)\b|\b(images?|photos?|pictures?)\b.*\b(of|for|about)\b/i.test(text);
- if(imageIntent){const q=text.replace(/^(please\s+)?(show|find|search|display|get)\s+(me\s+)?/i,"").replace(/\b(images?|photos?|pictures?)\b/ig,"").replace(/\b(of|for|about)\b/ig,"").trim()||text;searchImages(q,true);}
+ if(imageIntent){
+  input.value="";appendMessage("user",text);
+  const q=text.replace(/^(please\s+)?(show|find|search|display|get)\s+(me\s+)?/i,"").replace(/\b(images?|photos?|pictures?)\b/ig,"").replace(/\b(of|for|about)\b/ig,"").trim()||text;
+  await searchImages(q,true);
+  if(!hfToken)return;
+ }else{
+  if(!hfToken){connectModal.hidden=false;$("#jarvisToken").focus();input.value=text;return;}
+  input.value="";appendMessage("user",text);
+ }
  conversation.push({role:"user",content:text});while(conversation.length>15)conversation.splice(1,1);
  setBusy(true);const typing=appendMessage("assistant","",true);
  try{
