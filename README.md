@@ -16,7 +16,7 @@ The active mode is saved in the browser. The sidebar switches between modes with
 
 ## Coding academy
 
-Choose HTML & CSS, JavaScript, Python, Swift & SwiftUI, or Luau for Roblox. Each beginner path contains six guided lessons with explanations, code examples, practical tasks and knowledge checks. Passing a quiz unlocks the next lesson and awards 25 XP. Course completion, XP and learning streaks are saved locally in the browser.
+Choose HTML & CSS, JavaScript, Python, Swift & SwiftUI, or Luau for Roblox. Each beginner path contains ten guided lessons with explanations, code examples, practical tasks and knowledge checks. Passing a quiz unlocks the next lesson and awards 25 XP. Course completion, XP and learning streaks are saved locally in the browser.
 
 ## Dashboard details
 
