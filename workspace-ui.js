@@ -303,7 +303,7 @@
   if (sidebarInsert) sidebar.insertBefore(launchJarvis, sidebarInsert); else if (sidebar) sidebar.appendChild(launchJarvis);
 
   picker.addEventListener("click", function (e) { const button = e.target.closest("[data-start-mode]"); if (button) chooseMode(button.dataset.startMode); });
-  $("#jarvisSwitchMode").addEventListener("click", function () { picker.hidden = false; jarvis.hidden = true; dashboard.hidden = false; dashboard.style.display = ""; });
+  $("#jarvisSwitchMode").addEventListener("click", function () { document.body.classList.remove("jarvis-active"); picker.hidden = false; jarvis.hidden = true; dashboard.hidden = false; dashboard.style.display = ""; });
   toolsToggle.addEventListener("click", function () {
     const open = toolsPop.classList.toggle("open"); toolsToggle.setAttribute("aria-expanded", String(open));
   });
@@ -477,6 +477,7 @@
       const requestBody = {
         model: modelName,
         input: interactionInput,
+        store: true,
         generation_config: { max_output_tokens: 1200, thinking_level: "minimal" }
       };
       if (previousInteractionId) requestBody.previous_interaction_id = previousInteractionId;
