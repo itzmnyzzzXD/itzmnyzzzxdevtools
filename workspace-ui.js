@@ -336,7 +336,7 @@
       general:["tasks","toolbox","github","api","sandbox","snippets","markdown","academy","contrast"]
     };
     const launchOrder = orderMap[lastDetectedIntent] || orderMap.general;
-    $(".jarvis-launch-card").forEach(card => {
+    $$(".jarvis-launch-card").forEach(card => {
       const position = launchOrder.indexOf(card.dataset.toolAction);
       card.style.order = String(position < 0 ? 99 : position);
     });
@@ -366,7 +366,7 @@
   const jarvisDeck = $("#jarvisDeck");
   let jarvisScrollTimer = 0;
   function setActiveJarvisPanel(name) {
-    $(".jarvis-rail-button").forEach(button => {
+    $$(".jarvis-rail-button").forEach(button => {
       const active = button.dataset.jarvisDestination === name;
       button.classList.toggle("active",active); button.setAttribute("aria-current",active ? "page" : "false");
     });
@@ -380,13 +380,13 @@
     setActiveJarvisPanel(name);
     window.setTimeout(() => jarvisDeck.classList.remove("is-shifting"),430);
   }
-  $(".jarvis-rail-button").forEach(button => button.addEventListener("click",() => navigateJarvisPanel(button.dataset.jarvisDestination)));
+  $$(".jarvis-rail-button").forEach(button => button.addEventListener("click",() => navigateJarvisPanel(button.dataset.jarvisDestination)));
   if (jarvisDeck) {
     jarvisDeck.addEventListener("scroll",function(){
       jarvisDeck.classList.add("is-shifting"); window.clearTimeout(jarvisScrollTimer);
       jarvisScrollTimer = window.setTimeout(function(){
         jarvisDeck.classList.remove("is-shifting");
-        const panels = $(".jarvis-panel",jarvisDeck), deckRect = jarvisDeck.getBoundingClientRect(), center = deckRect.left + deckRect.width * .5;
+        const panels = $$(".jarvis-panel",jarvisDeck), deckRect = jarvisDeck.getBoundingClientRect(), center = deckRect.left + deckRect.width * .5;
         let closest = panels[0], distance = Infinity;
         panels.forEach(panel => {
           const panelRect = panel.getBoundingClientRect();
