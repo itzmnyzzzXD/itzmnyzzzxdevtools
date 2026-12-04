@@ -684,9 +684,10 @@
   }
   function updateUsage() { usageLabel.textContent = requestCount + " AI requests · " + tokenCount.toLocaleString() + " tokens"; }
   function connected(on) {
-    statusLabel.textContent = on ? "GEMINI CONNECTED" : "LOCAL MODE READY";
+    const provider = providerConfigs[providerId] || providerConfigs.google;
+    statusLabel.textContent = on ? provider.label.toUpperCase() + " CONNECTED" : "LOCAL MODE READY";
     connectButton.textContent = on ? "DISCONNECT AI" : "CONNECT AI";
-    $("#jarvisProviderHint").textContent = on ? modelName + " · LOCAL COMMANDS FIRST" : "LOCAL TOOLS FIRST · GEMINI OPTIONAL";
+    $("#jarvisProviderHint").textContent = on ? provider.label + " · " + modelName : "LOCAL TOOLS FIRST · CONNECT A PROVIDER FOR AI";
   }
 
   function setMode(mode) {
@@ -1043,8 +1044,8 @@
     if(!key||!model){appendMessage("assistant","Enter an API key and model ID.");return;}
     if(!providerConfigs[selected]){appendMessage("assistant","Choose a supported provider.");return;}
     providerId=selected;modelName=model;apiKey=key;$("#jarvisKey").value="";modal.hidden=true;connected(true);
-    appendMessage("assistant",providerConfigs[providerId].label+" connected for this page session using "+modelName+". Your key was not saved.");
     if(pendingPrompt){const queued=pendingPrompt;pendingPrompt="";sendToAI(queued);}
+    else appendMessage("assistant",providerConfigs[providerId].label+" connected for this page session using "+modelName+". Your key was not saved.");
   });
   messages.addEventListener("click",function (e) {
     const bubble = e.target.closest(".jarvis-message"), body = bubble && $(".jarvis-message-body",bubble); if (!body) return;
