@@ -20,7 +20,11 @@
     '.mode-picker:before,.mode-picker:after{content:"";position:absolute;border-radius:50%;pointer-events:none}',
     '.mode-picker:before{width:440px;height:440px;left:-160px;top:-210px;background:radial-gradient(circle,rgba(34,147,255,.25),transparent 68%)}',
     '.mode-picker:after{width:520px;height:520px;right:-210px;bottom:-260px;background:radial-gradient(circle,rgba(36,91,255,.2),transparent 68%)}',
-    '.mode-picker-inner{position:relative;width:min(760px,100%);color:#fff}',
+    '.mode-picker-inner{position:relative;z-index:2;width:min(760px,100%);color:#fff;pointer-events:auto}',
+    '.mode-picker-cards,.mode-choice{position:relative;z-index:3;pointer-events:auto}',
+    '.mode-choice{touch-action:manipulation;-webkit-tap-highlight-color:transparent}',
+    '.mode-picker{pointer-events:auto}',
+    '.mode-picker[hidden]{pointer-events:none}',
     '.mode-picker-kicker{font:10px ui-monospace,monospace;letter-spacing:.22em;color:#a6dcff;margin-bottom:15px}',
     '.mode-picker-title{font:700 clamp(32px,6vw,56px)/1.02 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.055em}',
     '.mode-picker-title span{color:#79d9ff}',
@@ -194,6 +198,8 @@
     '<button class="jarvis-tool-link" data-tool-action="github-home"><strong>Open GitHub</strong><small>Visit github.com</small></button>',
     '<button class="jarvis-tool-link" data-tool-action="settings"><strong>Settings</strong><small>Configure this workspace</small></button>',
     '<button class="jarvis-tool-link" data-tool-action="launchers"><strong>Quick launchers</strong><small>Your saved website shortcuts</small></button>',
+    '<button class="jarvis-tool-link" data-tool-action="new-chat"><strong>New conversation</strong><small>Start with a clean chat</small></button>',
+    '<button class="jarvis-tool-link" data-tool-action="export-chat"><strong>Export conversation</strong><small>Save this chat as a text file</small></button>',
     '</div></div></header>',
     '<div class="jarvis-layout"><nav class="jarvis-rail" aria-label="Jarvis spaces">',
     '<button class="jarvis-rail-button active" type="button" data-jarvis-destination="chat" aria-label="Chat"><span class="jarvis-rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-8.5A7.5 7.5 0 0 1 10.5 5h2A7.5 7.5 0 0 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span><span>CHAT</span><small>01</small></button>',
@@ -202,7 +208,7 @@
     '<button class="jarvis-rail-button" type="button" data-jarvis-destination="signals" aria-label="Activity"><span class="jarvis-rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-7 5 14 3-7h6"/></svg></span><span>SIGNALS</span><small>04</small></button>',
     '<span class="jarvis-rail-bottom">SYS<br>ONLINE</span></nav><div class="jarvis-deck" id="jarvisDeck" tabindex="0" aria-label="Jarvis panels; scroll horizontally">',
     '<section class="jarvis-panel jarvis-panel-chat" data-jarvis-panel="chat"><main class="jarvis-chat"><div class="jarvis-chat-head"><div><div class="jarvis-section-title" id="jarvisPanelTitle">CHAT // READY</div><div class="jarvis-section-sub" id="jarvisPanelSubtitle">Ask something, or use a local command.</div></div><div class="jarvis-usage" id="jarvisUsage">0 AI requests · 0 tokens</div></div>',
-    '<div class="jarvis-messages" id="jarvisMessages" aria-live="polite"><div class="jarvis-welcome" id="jarvisWelcome"><div class="jarvis-welcome-kicker">SYSTEM READY / LOCAL ROUTER ACTIVE</div><h2>What are we working on?</h2><p>One prompt bar for chat, image search and creating things. Existing workspace tools run directly without calling Gemini.</p><div class="jarvis-suggestions"><button class="jarvis-suggestion" type="button" data-prompt="Show my tasks">Show my tasks</button><button class="jarvis-suggestion" type="button" data-prompt="Open the GitHub tracker">Open GitHub tracker</button><button class="jarvis-suggestion" type="button" data-prompt="Format JSON: {&quot;ready&quot;:true,&quot;version&quot;:1}">Format JSON locally</button><button class="jarvis-suggestion" type="button" data-prompt="What tools are available?">What tools are available?</button></div></div></div>',
+    '<div class="jarvis-messages" id="jarvisMessages" aria-live="polite"><div class="jarvis-welcome" id="jarvisWelcome"><div class="jarvis-welcome-kicker">SYSTEM READY / LOCAL ROUTER ACTIVE</div><h2>What are we working on?</h2><p>One prompt bar for chat, image search and creating things. Existing workspace tools run directly without calling Gemini.</p><div class="jarvis-suggestions"><button class="jarvis-suggestion" type="button" data-prompt="Show my tasks">Show my tasks</button><button class="jarvis-suggestion" type="button" data-prompt="Help me plan a project">Plan a project</button><button class="jarvis-suggestion" type="button" data-prompt="Review this code and find bugs">Review code</button><button class="jarvis-suggestion" type="button" data-prompt="Explain this concept step by step">Learn a concept</button><button class="jarvis-suggestion" type="button" data-prompt="Open the GitHub tracker">Open GitHub tracker</button><button class="jarvis-suggestion" type="button" data-prompt="Format JSON: {&quot;ready&quot;:true,&quot;version&quot;:1}">Format JSON locally</button><button class="jarvis-suggestion" type="button" data-prompt="What tools are available?">What tools are available?</button></div></div></div>',
     '<div class="jarvis-composer"><div class="jarvis-mode-row" role="tablist" aria-label="Assistant mode"><button class="jarvis-mode active" type="button" data-jarvis-mode="chat" role="tab" aria-selected="true">CHAT</button><button class="jarvis-mode" type="button" data-jarvis-mode="image" role="tab" aria-selected="false">IMAGE</button><button class="jarvis-mode" type="button" data-jarvis-mode="create" role="tab" aria-selected="false">CREATE</button><span class="jarvis-mode-help" id="jarvisModeHelp">CHAT · LOCAL COMMANDS RUN FIRST</span></div>',
     '<form id="jarvisForm"><div class="jarvis-composer-row"><input type="file" id="jarvisFile" accept="image/*" hidden><button class="jarvis-icon-btn" id="jarvisAttach" type="button" title="Attach an image" aria-label="Attach an image"><svg viewBox="0 0 24 24"><path d="m8 12.5 7.1-7.1a3 3 0 0 1 4.2 4.2l-9 9a5 5 0 0 1-7.1-7.1l9.2-9.2"/></svg></button><textarea id="jarvisInput" class="jarvis-input" rows="1" placeholder="Message Jarvis…" aria-label="Message Jarvis"></textarea><button class="jarvis-icon-btn" id="jarvisMic" type="button" title="Voice input" aria-label="Start voice input"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8 22h8"/></svg></button><button class="jarvis-icon-btn jarvis-send" id="jarvisSend" type="submit" aria-label="Send prompt"><svg viewBox="0 0 24 24"><path d="m4 4 17 8-17 8 3-8zM7 12h14"/></svg></button></div>',
     '<div class="jarvis-attachment" id="jarvisAttachment"><img id="jarvisAttachmentPreview" alt=""><span id="jarvisAttachmentName"></span><button id="jarvisRemoveAttachment" type="button">REMOVE</button></div><div class="jarvis-composer-foot"><span id="jarvisComposerHint">ENTER TO SEND · SHIFT + ENTER FOR A NEW LINE</span><span id="jarvisProviderHint">LOCAL TOOLS FIRST · GEMINI OPTIONAL</span></div></form></div></main></section>',
@@ -476,17 +482,21 @@
   }
 
   function chooseMode(next) {
+    const selected = next === "jarvis" ? "jarvis" : "standard";
     picker.hidden = true;
-    if (next === "jarvis") {
-      dashboard.hidden = true; dashboard.style.display = "none";
+    picker.setAttribute("aria-hidden","true");
+    if (selected === "jarvis") {
+      dashboard.hidden = true; dashboard.style.setProperty("display","none","important");
       if (academy) academy.hidden = true;
       jarvis.hidden = false; document.body.classList.add("jarvis-active"); document.body.classList.remove("sidebar-open"); setSidebarOpen(false);
-      input.focus({ preventScroll: true });
+      window.requestAnimationFrame(() => { jarvisDeck && jarvisDeck.scrollTo({left:0,behavior:"instant"}); input.focus({ preventScroll:true }); });
     } else {
-      jarvis.hidden = true; document.body.classList.remove("jarvis-active"); dashboard.hidden = false; dashboard.style.display = "";
+      jarvis.hidden = true; document.body.classList.remove("jarvis-active");
+      dashboard.hidden = false; dashboard.style.removeProperty("display");
       if (academy) academy.hidden = true;
+      setSidebarOpen(false);
     }
-    try { localStorage.setItem("bp26_last_mode", next); } catch (e) {}
+    try { localStorage.setItem("bp26_last_mode",selected); } catch (e) {}
   }
   const launchJarvis = document.createElement("button");
   launchJarvis.type = "button"; launchJarvis.className = "side-link jarvis-launch-link";
@@ -495,8 +505,21 @@
   const sidebarInsert = sidebar && $(".sidebar-progress", sidebar);
   if (sidebarInsert) sidebar.insertBefore(launchJarvis, sidebarInsert); else if (sidebar) sidebar.appendChild(launchJarvis);
 
-  picker.addEventListener("click", function (e) { const button = e.target.closest("[data-start-mode]"); if (button) chooseMode(button.dataset.startMode); });
-  $("#jarvisSwitchMode").addEventListener("click", function () { document.body.classList.remove("jarvis-active"); picker.hidden = false; jarvis.hidden = true; dashboard.hidden = false; dashboard.style.display = ""; });
+  picker.querySelectorAll("[data-start-mode]").forEach(function (button) {
+    button.addEventListener("click",function (e) { e.preventDefault(); e.stopPropagation(); chooseMode(button.dataset.startMode); });
+    button.addEventListener("pointerup",function (e) { if (e.pointerType === "touch") { e.preventDefault(); chooseMode(button.dataset.startMode); } });
+  });
+  picker.addEventListener("click",function (e) {
+    const button = e.target.closest && e.target.closest("[data-start-mode]");
+    if (button) { e.preventDefault(); e.stopPropagation(); chooseMode(button.dataset.startMode); }
+  },true);
+  $("#jarvisSwitchMode").addEventListener("click",function () {
+    jarvis.hidden = true; document.body.classList.remove("jarvis-active");
+    dashboard.hidden = false; dashboard.style.removeProperty("display");
+    picker.hidden = false; picker.setAttribute("aria-hidden","false");
+    const firstChoice = picker.querySelector('[data-start-mode="standard"]');
+    if (firstChoice) firstChoice.focus({preventScroll:true});
+  });
   toolsToggle.addEventListener("click", function () {
     const open = toolsPop.classList.toggle("open"); toolsToggle.setAttribute("aria-expanded", String(open));
   });
@@ -772,6 +795,19 @@
       else if (action === "github-home") window.open("https://github.com","_blank","noopener,noreferrer");
       else if (action === "settings") window.location.href = "settings.html";
       else if (action === "launchers") appendMessage("assistant",goFeature("#launchGrid","Quick Launchers",false));
+      else if (action === "new-chat") {
+        history.length = 0; apiHistory.length = 0; messages.innerHTML = "";
+        try { localStorage.removeItem(historyKey); } catch (e) {}
+        appendMessage("assistant","New conversation started. Your saved learning profile and workspace settings are unchanged.");
+      }
+      else if (action === "export-chat") {
+        const transcript = history.map(item => (item.role === "user" ? "YOU" : "JARVIS") + "\\n" + item.text).join("\\n\\n");
+        const file = new Blob([transcript || "No messages yet."],{type:"text/plain;charset=utf-8"});
+        const url = URL.createObjectURL(file), link = document.createElement("a");
+        link.href = url; link.download = "jarvis-conversation.txt"; link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url),1000);
+        appendMessage("assistant","Conversation export prepared as a text file.");
+      }
     });
   });
 
