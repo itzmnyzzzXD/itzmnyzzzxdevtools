@@ -965,6 +965,172 @@ body:before{opacity:.8}
 body .shell > section.grid > article.card.mode-hidden,body .shell > section.extended-grid > article.card.mode-hidden{display:none!important}
 body .shell > section.extended-grid.mode-hidden{display:none!important}
 #dashboardView .section-intro.mode-hidden{display:none!important}
+
+  /* BLUEPRINT BLUE RESTORE — remove the near-black redesign palette. */
+  :root {
+    --bg-1:#0a73f5;
+    --bg-2:#0547c7;
+    --bg-3:#082985;
+    --grid-minor:rgba(255,255,255,.075);
+    --grid-major:rgba(255,255,255,.17);
+    --glass-bg:rgba(255,255,255,.105);
+    --glass-hover:rgba(255,255,255,.17);
+    --glass-border:rgba(255,255,255,.25);
+    --accent:#72e4ff;
+    --mint:#64f0bd;
+    --text-main:#fff;
+    --text-dim:rgba(255,255,255,.72);
+    --pill-bg:rgba(0,24,92,.28);
+  }
+  :root[data-theme="midnight"] {
+    --bg-1:#0a73f5;--bg-2:#0547c7;--bg-3:#082985;
+    --grid-minor:rgba(255,255,255,.075);--grid-major:rgba(255,255,255,.17);
+    --glass-bg:rgba(255,255,255,.105);--glass-hover:rgba(255,255,255,.17);
+    --glass-border:rgba(255,255,255,.25);--accent:#72e4ff;--mint:#64f0bd;
+    --pill-bg:rgba(0,24,92,.28);
+  }
+  body {
+    padding:0 !important;
+    background:
+      radial-gradient(ellipse at 16% 3%,rgba(91,190,255,.44),transparent 34%),
+      radial-gradient(ellipse at 88% 84%,rgba(0,31,130,.34),transparent 38%),
+      linear-gradient(145deg,#0a73f5 0%,#0758d8 48%,#082985 100%) !important;
+    background-attachment:fixed !important;
+  }
+  body::before { opacity:.92; }
+  body::after {
+    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.7;
+    background:radial-gradient(ellipse at 70% 0%,rgba(255,255,255,.13),transparent 44%);
+  }
+  .app-layout { display:block !important;min-height:100vh; }
+  .sidebar {
+    position:fixed !important;top:0;left:0;bottom:0;width:min(292px,calc(100vw - 48px));
+    height:100vh;height:100dvh;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+    padding:25px 17px 18px !important;
+    display:flex !important;flex-direction:column !important;
+    background:linear-gradient(180deg,rgba(5,83,197,.98),rgba(4,43,137,.98)) !important;
+    border-right:1px solid rgba(255,255,255,.23) !important;
+    box-shadow:22px 0 70px rgba(0,20,91,.35),inset -1px 0 rgba(255,255,255,.09);
+    backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+    transform:translateX(-108%);visibility:hidden;pointer-events:none;
+    transition:transform .38s cubic-bezier(.22,.8,.22,1),visibility .38s;
+    z-index:130;
+  }
+  body.sidebar-open .sidebar {
+    transform:translateX(0);visibility:visible;pointer-events:auto;
+  }
+  .sidebar-backdrop {
+    position:fixed;inset:0;display:block;visibility:hidden;opacity:0;pointer-events:none;
+    border:0;padding:0;background:rgba(0,20,72,.48);
+    backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+    transition:opacity .28s ease,visibility .28s;z-index:120;cursor:default;
+  }
+  body.sidebar-open .sidebar-backdrop { visibility:visible;opacity:1;pointer-events:auto; }
+  .sidebar-brand { gap:10px; }
+  .sidebar-close {
+    display:grid;place-items:center;flex:none;width:34px;height:34px;margin-left:auto;
+    border:1px solid rgba(255,255,255,.2);border-radius:10px;
+    background:rgba(255,255,255,.1);color:#fff;cursor:pointer;
+    transition:background .2s ease,transform .2s ease;
+  }
+  .sidebar-close:hover { background:rgba(255,255,255,.2);transform:rotate(90deg); }
+  .sidebar-close svg { width:17px;height:17px; }
+  .sidebar-divider { background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent); }
+  .nav-section-label { color:rgba(239,248,255,.62); }
+  .side-link { color:rgba(255,255,255,.78); }
+  .side-link:hover { background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.16); }
+  .side-link.active { background:linear-gradient(110deg,rgba(255,255,255,.2),rgba(255,255,255,.09));border-color:rgba(255,255,255,.29); }
+  .side-link.active:before { background:#fff;box-shadow:0 0 12px rgba(255,255,255,.8); }
+  .side-icon { background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.19);color:#d7f1ff; }
+  .side-link.active .side-icon { color:#fff;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.32); }
+  .side-link-copy small { color:rgba(235,246,255,.68); }
+  .sidebar-progress { background:rgba(0,35,115,.25);border-color:rgba(255,255,255,.2); }
+  .sidebar-progress-top span,.sidebar-progress-bottom span { color:rgba(238,247,255,.65); }
+  .sidebar-progress-top strong,.sidebar-progress-bottom button { color:#fff; }
+  .sidebar-xp-track { background:rgba(255,255,255,.2); }
+  .sidebar-xp-track span { background:linear-gradient(90deg,#fff,#81eeff); }
+  .sidebar-settings { color:rgba(255,255,255,.8); }
+  .sidebar-settings:hover { color:#fff;background:rgba(255,255,255,.1); }
+  .sidebar-footer { color:rgba(238,247,255,.6); }
+  .workspace {
+    display:block !important;min-width:0;width:100%;max-width:none;margin:0 auto;
+    padding:22px clamp(14px,3vw,42px) 60px !important;
+  }
+  .shell { width:100%;max-width:1460px;margin:0 auto;gap:18px; }
+  .topbar {
+    display:flex;align-items:center;gap:14px;justify-content:flex-start;flex-wrap:wrap;
+    padding:12px 15px;border-radius:16px;
+    background:linear-gradient(110deg,rgba(255,255,255,.18),rgba(0,48,155,.16)) !important;
+    border:1px solid rgba(255,255,255,.28) !important;
+    box-shadow:0 12px 40px rgba(0,35,125,.14),inset 0 1px rgba(255,255,255,.17);
+  }
+  .sidebar-toggle {
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;
+    min-height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.28);
+    border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.23),rgba(5,69,172,.35));
+    color:#fff;font:800 9px var(--mono);letter-spacing:.1em;cursor:pointer;
+    box-shadow:inset 0 1px rgba(255,255,255,.18),0 4px 15px rgba(0,27,112,.12);
+    transition:transform .2s ease,background .2s ease,border-color .2s ease;
+  }
+  .sidebar-toggle:hover { transform:translateY(-1px);background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.5); }
+  .sidebar-toggle:active { transform:scale(.97); }
+  .sidebar-toggle svg { width:17px;height:17px; }
+  .topbar .brand { min-width:0;flex:1; }
+  .topbar .top-actions { margin-left:auto; }
+  .mode-hero {
+    background:linear-gradient(115deg,rgba(255,255,255,.2),rgba(3,68,179,.23) 62%,rgba(3,39,135,.24)) !important;
+    border-color:rgba(255,255,255,.28) !important;
+    box-shadow:0 18px 50px rgba(0,30,112,.15),inset 0 1px rgba(255,255,255,.18);
+  }
+  .mode-hero:before { background:radial-gradient(ellipse at 85% 30%,rgba(255,255,255,.22),transparent 42%),linear-gradient(110deg,transparent,rgba(255,255,255,.08),transparent); }
+  .mode-hero h1,.academy-hero h1 { text-shadow:0 2px 18px rgba(0,29,105,.18); }
+  .mode-hero p,.academy-hero p { color:rgba(255,255,255,.82); }
+  .mode-kicker,.academy-eyebrow { color:#c6f0ff; }
+  .mode-date-value { color:#e5f8ff; }
+  .mode-date-label,.mode-date-sub { color:rgba(255,255,255,.7); }
+  .card {
+    background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(5,61,161,.27)) !important;
+    border-color:rgba(255,255,255,.27) !important;
+    box-shadow:0 12px 34px rgba(0,31,114,.16),inset 0 1px rgba(255,255,255,.15) !important;
+  }
+  .card:hover { border-color:rgba(255,255,255,.43) !important;box-shadow:0 17px 40px rgba(0,26,100,.22),inset 0 1px rgba(255,255,255,.2) !important; }
+  .section-intro { background:rgba(255,255,255,.14) !important;border-color:rgba(255,255,255,.22) !important;color:#d9f5ff !important; }
+  .spec-cell,.gh-commit,.heatmap-wrap,.github-kpi,.tracked-repo,.workflow-row,.commit-row,.issue-row,.delivery-row,.tool-mini {
+    background:rgba(0,31,111,.23) !important;border-color:rgba(255,255,255,.19) !important;
+  }
+  .tool-mini,.course-card,.course-sidebar,.lesson-panel,.quiz-panel {
+    background:linear-gradient(145deg,rgba(9,69,164,.45),rgba(3,34,110,.52)) !important;
+    border-color:rgba(255,255,255,.22);
+  }
+  .academy-hero {
+    background:linear-gradient(112deg,rgba(255,255,255,.21),rgba(4,65,169,.28) 60%,rgba(4,37,127,.34)) !important;
+    border-color:rgba(255,255,255,.27) !important;
+  }
+  .academy-stat,.course-sidebar,.lesson-panel { background-color:rgba(0,36,124,.3);border-color:rgba(255,255,255,.2); }
+  .course-card { box-shadow:0 13px 35px rgba(0,31,108,.14); }
+  .course-card p,.lesson-body,.lesson-task p { color:rgba(255,255,255,.8); }
+  .lesson-code,.full-tool-input,.regex-result { background:rgba(0,20,79,.4);border-color:rgba(255,255,255,.2); }
+  .quiz-option { background:rgba(0,23,89,.26);border-color:rgba(255,255,255,.2);color:#fff; }
+  .quiz-option.selected,.quiz-option.correct { background:rgba(255,255,255,.18); }
+  @media(max-width:760px) {
+    .workspace { padding:12px 10px 36px !important; }
+    .topbar { gap:9px;align-items:center; }
+    .topbar .brand { flex:1 1 calc(100% - 120px); }
+    .topbar .top-actions { width:auto;margin-left:auto; }
+    .topbar .top-actions .status-pill { display:none; }
+    .topbar .top-actions .btn-settings { padding:7px 9px;font-size:9px; }
+    .sidebar { padding:22px 15px 16px !important; }
+    .sidebar-divider,.nav-section-label,.sidebar-spacer,.sidebar-progress,.sidebar-settings,.sidebar-footer { display:block !important; }
+    .sidebar-nav { flex-direction:column !important;overflow:visible;padding:0; }
+    .side-link { width:100%;min-height:54px;flex:none; }
+    .side-link-copy { flex:1; }
+    .side-link-copy small { display:block; }
+    .side-active-dot { display:block; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .sidebar,.sidebar-backdrop,.sidebar-close,.sidebar-toggle { transition:none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -976,10 +1142,11 @@ body .shell > section.extended-grid.mode-hidden{display:none!important}
 
   
 <div class="app-layout" id="appLayout">
-  <aside class="sidebar" aria-label="Workspace navigation">
+  <aside class="sidebar" id="workspaceSidebar" aria-label="Workspace navigation" aria-hidden="true">
     <div class="sidebar-brand">
       <div class="brand-symbol"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3 36 12v16L20 37 4 28V12L20 3Z" stroke="currentColor" stroke-width="1.7"/><path d="m12 15 8-5 8 5v10l-8 5-8-5V15Z" stroke="currentColor" stroke-width="1.5"/><path d="M20 10v20M12 15l16 10M28 15 12 25" stroke="currentColor" stroke-width="1.2" opacity=".65"/></svg></div>
       <div class="brand-copy"><strong>DEV.BLUEPRINT</strong><span>BUILD · LEARN · SHIP</span></div>
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close navigation"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <div class="sidebar-divider"></div>
     <div class="nav-section-label">WORKSPACE MODES</div>
@@ -996,10 +1163,12 @@ body .shell > section.extended-grid.mode-hidden{display:none!important}
     <a href="settings.html" class="sidebar-settings"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" stroke="currentColor" stroke-width="1.7"/><path d="M19 12a7 7 0 1 0-14 0 7 7 0 0 0 14 0Z" stroke="currentColor" stroke-width="1.2"/></svg><span>Workspace settings</span><span class="settings-shortcut">↗</span></a>
     <div class="sidebar-footer"><span class="sidebar-status-dot"></span><span>LOCAL WORKSPACE</span><span class="sidebar-version">v2.0</span></div>
   </aside>
+  <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
   <div class="workspace">
 <main class="shell dashboard-view" id="dashboardView" data-mode="medium">
     <!-- Top Navigation Bar -->
     <header class="topbar">
+      <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-controls="workspaceSidebar" aria-expanded="false" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>MENU</span></button>
       <div class="brand">
         <span class="brand-badge">CAD.26</span>
         <span id="headerTitle">DEVELOPER WORKSPACE // IPADOS</span>
@@ -1288,9 +1457,7 @@ npm run build</textarea><div id="markdownPreview" class="markdown-preview"><p>Pr
   const config = loadConfig();
 
   // Apply Theme & Metadata
-  if (config.theme === "midnight") {
-    document.documentElement.setAttribute("data-theme", "midnight");
-  }
+  document.documentElement.removeAttribute("data-theme");
   document.getElementById("headerTitle").textContent = config.title;
   document.getElementById("handleBadge").textContent = "@" + config.handle.replace(/^@/, "").toUpperCase();
   document.getElementById("specDevice").textContent = config.device;
