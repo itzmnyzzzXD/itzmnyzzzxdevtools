@@ -146,6 +146,10 @@
     '@media(max-width:700px){body.jarvis-active .jarvis-shell{padding:10px!important}}',
   ].join("\n");
   document.head.appendChild(style);
+  const adaptiveStyle = document.createElement("style");
+  adaptiveStyle.id = "jarvisAdaptiveStyles";
+  adaptiveStyle.textContent = "#jarvisView.jarvis-shell{height:100dvh!important;min-height:100dvh!important;max-width:1540px!important;width:100%!important;padding:16px clamp(10px,2vw,28px)!important;gap:14px!important;overflow:hidden!important}\n#jarvisView .jarvis-topbar{flex:none;min-height:58px;padding:8px 14px!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:17px!important;background:rgba(7,7,9,.72)!important;backdrop-filter:blur(28px) saturate(150%)!important;-webkit-backdrop-filter:blur(28px) saturate(150%)!important;box-shadow:0 12px 50px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.1)!important}\n#jarvisView .jarvis-brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#fff,rgba(255,255,255,.64))!important;color:#000!important;box-shadow:0 0 26px rgba(255,255,255,.16)}\n#jarvisView .jarvis-brand-copy strong{letter-spacing:.24em;font-size:13px}\n#jarvisView .jarvis-status{padding:8px 11px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.035)}\n#jarvisView .jarvis-context-chip{display:inline-flex;align-items:center;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 10px;border:1px solid rgba(255,255,255,.13);border-radius:999px;color:rgba(255,255,255,.72);font:8px ui-monospace,monospace;letter-spacing:.1em}\n#jarvisView .jarvis-layout{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;flex:1;min-height:0}\n#jarvisView .jarvis-rail{display:flex;flex-direction:column;align-items:center;gap:9px;padding:10px 7px;border:1px solid rgba(255,255,255,.16);border-radius:19px;background:rgba(255,255,255,.025);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}\n#jarvisView .jarvis-rail-button{width:100%;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:13px;background:transparent;color:rgba(255,255,255,.48);font:700 7px ui-monospace,monospace;letter-spacing:.1em;cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .25s}\n#jarvisView .jarvis-rail-button:hover{background:rgba(255,255,255,.07);color:#fff;transform:translateY(-2px)}\n#jarvisView .jarvis-rail-button.active{background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.045));border-color:rgba(255,255,255,.24);color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.12),0 8px 25px rgba(0,0,0,.22)}\n#jarvisView .jarvis-rail-icon{font:22px/1 -apple-system,BlinkMacSystemFont,sans-serif}\n#jarvisView .jarvis-rail-button small{font:7px ui-monospace,monospace;opacity:.42}\n#jarvisView .jarvis-rail-bottom{margin-top:auto;color:rgba(255,255,255,.28);font:7px/1.65 ui-monospace,monospace;text-align:center;letter-spacing:.15em}\n#jarvisView .jarvis-deck{display:flex;gap:14px;min-width:0;min-height:0;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}\n#jarvisView .jarvis-deck::-webkit-scrollbar{display:none}\n#jarvisView .jarvis-panel{position:relative;flex:0 0 100%;width:100%;height:100%;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;border:1px solid rgba(255,255,255,.17);border-radius:22px;background:radial-gradient(ellipse at 50% -20%,rgba(255,255,255,.07),transparent 54%),rgba(4,4,6,.88);box-shadow:inset 0 1px rgba(255,255,255,.065),0 18px 55px rgba(0,0,0,.3);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transition:filter .32s ease,opacity .32s ease,transform .32s ease}\n#jarvisView .jarvis-panel:before{content:\"\";position:absolute;inset:0;pointer-events:none;opacity:.11;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 75%)}\n#jarvisView .jarvis-panel-chat{overflow:hidden}\n#jarvisView .jarvis-chat{position:relative;width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;border:0!important;border-radius:0!important;background:#000!important;box-shadow:none!important}\n#jarvisView .jarvis-chat-head{background:rgba(255,255,255,.018)!important}\n#jarvisView .jarvis-messages{max-height:none!important;min-height:0!important;background:transparent!important}\n#jarvisView .jarvis-message{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}\n#jarvisView .jarvis-composer{background:rgba(0,0,0,.72)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}\n#jarvisView .jarvis-panel-scroll{position:relative;z-index:1;width:min(100%,1080px);min-height:100%;margin:0 auto;padding:clamp(20px,3vw,42px);display:flex;flex-direction:column;gap:22px}\n#jarvisView .jarvis-panel-eyebrow,#jarvisView .jarvis-micro-label{color:rgba(255,255,255,.46);font:8px ui-monospace,monospace;letter-spacing:.2em}\n#jarvisView .jarvis-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}\n#jarvisView .jarvis-panel-heading h2{margin-top:8px;color:#fff;font:650 clamp(27px,4vw,42px)/1.04 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.06em}\n#jarvisView .jarvis-panel-heading p{margin-top:9px;color:rgba(255,255,255,.52);font:12px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}\n#jarvisView .jarvis-live-pill,#jarvisView .jarvis-private-pill{flex:none;margin-top:5px;padding:8px 11px;border:1px solid rgba(255,255,255,.16);border-radius:999px;color:rgba(255,255,255,.7);font:8px ui-monospace,monospace;letter-spacing:.1em}\n#jarvisView .jarvis-live-pill i{display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}\n#jarvisView .jarvis-context-card{position:relative;display:flex;align-items:center;gap:20px;padding:25px;border:1px solid rgba(255,255,255,.2);border-radius:19px;background:linear-gradient(110deg,rgba(255,255,255,.085),rgba(255,255,255,.018));overflow:hidden}\n#jarvisView .jarvis-context-card:after{content:\"\";position:absolute;width:240px;height:240px;right:-80px;top:-120px;border-radius:50%;background:rgba(255,255,255,.08);filter:blur(48px)}\n#jarvisView .jarvis-context-orbit{width:68px;height:68px;flex:none;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:50%;box-shadow:0 0 38px rgba(255,255,255,.08),inset 0 0 24px rgba(255,255,255,.08)}\n#jarvisView .jarvis-context-orbit span{position:absolute;width:82px;height:82px;border:1px dashed rgba(255,255,255,.2);border-radius:50%;animation:jarvisOrbit 16s linear infinite}\n#jarvisView .jarvis-context-orbit b{font:700 24px ui-monospace,monospace}\n#jarvisView .jarvis-context-card h3,#jarvisView .jarvis-signal-card h3,#jarvisView .jarvis-memory-hero h3{margin-top:7px;color:#fff;font:650 19px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.03em}\n#jarvisView .jarvis-context-card p,#jarvisView .jarvis-memory-hero p,#jarvisView .jarvis-signal-card p{margin-top:6px;max-width:620px;color:rgba(255,255,255,.53);font:11px/1.65 -apple-system,BlinkMacSystemFont,sans-serif}\n#jarvisView .jarvis-context-index{margin-left:auto;align-self:flex-start;color:rgba(255,255,255,.33);font:9px ui-monospace,monospace;letter-spacing:.18em}\n#jarvisView .jarvis-metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}\n#jarvisView .jarvis-metric{padding:18px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.025)}\n#jarvisView .jarvis-metric span{display:block;color:rgba(255,255,255,.45);font:8px ui-monospace,monospace;letter-spacing:.14em}\n#jarvisView .jarvis-metric strong{display:block;margin-top:10px;color:#fff;font:650 27px ui-monospace,monospace}\n#jarvisView .jarvis-metric small{display:block;margin-top:4px;color:rgba(255,255,255,.38);font:9px ui-monospace,monospace}\n#jarvisView .jarvis-section-row{display:flex;justify-content:space-between;align-items:end;gap:12px}\n#jarvisView .jarvis-section-row h3{margin-top:6px;color:#fff;font:600 17px -apple-system,BlinkMacSystemFont,sans-serif}\n#jarvisView .jarvis-subtle{color:rgba(255,255,255,.35);font:8px ui-monospace,monospace;letter-spacing:.12em}\n#jarvisView .jarvis-launch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}\n#jarvisView .jarvis-launch-card{min-height:112px;padding:15px;text-align:left;border:1px solid rgba(255,255,255,.13);border-radius:15px;background:rgba(255,255,255,.025);color:#fff;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}\n#jarvisView .jarvis-launch-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.07)}\n#jarvisView .jarvis-launch-card>span{display:block;margin-bottom:13px;font:20px ui-monospace,monospace}\n#jarvisView .jarvis-launch-card strong{display:block;font:600 11px -apple-system,BlinkMacSystemFont,sans-serif}\n#jarvisView .jarvis-launch-card small{display:block;margin-top:5px;color:rgba(255,255,255,.42);font:9px ui-monospace,monospace}\n#jarvisView .jarvis-hub-foot{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:15px;border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.32);font:8px ui-monospace,monospace;letter-spacing:.1em}\n#jarvisView .jarvis-memory-hero{display:flex;align-items:center;gap:18px;padding:23px;border:1px solid rgba(255,255,255,.16);border-radius:17px;background:rgba(255,255,255,.035)}\n#jarvisView .jarvis-memory-symbol{width:56px;height:56px;flex:none;display:grid;place-items:center;border:1px solid rgba(255,255,255,.27);border-radius:17px;font:28px ui-monospace,monospace}\n#jarvisView .jarvis-setting-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid rgba(255,255,255,.1)}\n#jarvisView .jarvis-setting-row strong{display:block;color:#fff;font:600 12px -apple-system,BlinkMacSystemFont,sans-serif}\n#jarvisView .jarvis-setting-row small{display:block;margin-top:5px;color:rgba(255,255,255,.42);font:10px/1.5 ui-monospace,monospace}\n#jarvisView .jarvis-switch{position:relative;width:44px;height:25px;flex:none}\n#jarvisView .jarvis-switch input{position:absolute;opacity:0;width:1px;height:1px}\n#jarvisView .jarvis-switch span{position:absolute;inset:0;border:1px solid rgba(255,255,255,.25);border-radius:99px;background:#141414;cursor:pointer;transition:.2s}\n#jarvisView .jarvis-switch span:before{content:\"\";position:absolute;width:17px;height:17px;left:3px;top:3px;border-radius:50%;background:#777;transition:.2s}\n#jarvisView .jarvis-switch input:checked+span{background:#eee}\n#jarvisView .jarvis-switch input:checked+span:before{transform:translateX(19px);background:#000}\n#jarvisView .jarvis-switch input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}\n#jarvisView .jarvis-select{min-width:130px;padding:9px 11px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:#080808;color:#fff;font:10px ui-monospace,monospace}\n#jarvisView .jarvis-memory-list{padding:17px;border:1px solid rgba(255,255,255,.13);border-radius:15px;background:rgba(255,255,255,.025)}\n#jarvisView .jarvis-learning-summary{margin-top:12px;color:rgba(255,255,255,.75);font:11px/1.8 ui-monospace,monospace}\n#jarvisView .jarvis-privacy-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}\n#jarvisView .jarvis-outline-button{min-height:38px;padding:0 13px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:transparent;color:#fff;font:8px ui-monospace,monospace;letter-spacing:.1em;cursor:pointer}\n#jarvisView .jarvis-privacy-actions>span{color:rgba(255,255,255,.36);font:9px ui-monospace,monospace}\n#jarvisView .jarvis-signal-card{padding:24px;border:1px solid rgba(255,255,255,.17);border-radius:17px;background:linear-gradient(120deg,rgba(255,255,255,.075),rgba(255,255,255,.02))}\n#jarvisView .jarvis-signal-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:10px;height:120px;margin-top:24px}\n#jarvisView .jarvis-signal-bar{display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px;color:rgba(255,255,255,.5);font:8px ui-monospace,monospace}\n#jarvisView .jarvis-signal-bar i{display:block;width:min(28px,70%);height:var(--bar-height,8%);min-height:3px;border-radius:5px 5px 2px 2px;background:linear-gradient(to top,#777,#fff);box-shadow:0 0 18px rgba(255,255,255,.12)}\n#jarvisView .jarvis-recent-patterns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}\n#jarvisView .jarvis-pattern-chip{padding:13px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.025);color:rgba(255,255,255,.72);font:9px ui-monospace,monospace}\n#jarvisView .jarvis-empty-state{padding:18px;border:1px dashed rgba(255,255,255,.16);border-radius:12px;color:rgba(255,255,255,.42);font:10px ui-monospace,monospace}\n#jarvisView .jarvis-signal-note{display:flex;gap:12px;align-items:center;padding:14px;border-radius:12px;background:rgba(255,255,255,.035);color:rgba(255,255,255,.45)}\n#jarvisView .jarvis-signal-note>span{font-size:22px;color:#fff}\n#jarvisView .jarvis-signal-note p{font:10px/1.6 ui-monospace,monospace}\n#jarvisView .jarvis-deck.is-shifting .jarvis-panel{filter:blur(8px);opacity:.7;transform:scale(.988)}\n@keyframes jarvisOrbit{to{transform:rotate(360deg)}}\n@media(max-width:800px){#jarvisView.jarvis-shell{padding:9px!important;gap:9px!important}#jarvisView .jarvis-layout{grid-template-columns:56px minmax(0,1fr);gap:8px}#jarvisView .jarvis-rail{padding:7px 4px;gap:6px;border-radius:15px}#jarvisView .jarvis-rail-button{min-height:59px;font-size:6px}#jarvisView .jarvis-rail-icon{font-size:19px}#jarvisView .jarvis-topbar{gap:7px;padding:7px 9px!important}#jarvisView .jarvis-context-chip{display:none}#jarvisView .jarvis-status{display:none}#jarvisView .jarvis-panel-heading{flex-direction:column}#jarvisView .jarvis-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#jarvisView .jarvis-metric-grid{gap:7px}#jarvisView .jarvis-metric{padding:12px}#jarvisView .jarvis-metric strong{font-size:20px}#jarvisView .jarvis-panel-scroll{padding:20px 15px}#jarvisView .jarvis-hub-foot{font-size:7px}}\n@media(max-width:430px){#jarvisView .jarvis-brand-copy small{display:none}#jarvisView .jarvis-top-action{min-height:30px;padding:0 7px;font-size:7px}#jarvisView .jarvis-layout{grid-template-columns:50px minmax(0,1fr)}#jarvisView .jarvis-rail-button{min-height:55px}#jarvisView .jarvis-context-card{gap:12px;padding:17px}#jarvisView .jarvis-context-orbit{width:48px;height:48px}#jarvisView .jarvis-context-orbit span{width:60px;height:60px}}\n@media(prefers-reduced-motion:reduce){#jarvisView .jarvis-context-orbit span{animation:none}#jarvisView .jarvis-panel{transition:none}#jarvisView .jarvis-deck{scroll-behavior:auto}#jarvisView .jarvis-deck.is-shifting .jarvis-panel{filter:none;transform:none;opacity:1}}";
+  document.head.appendChild(adaptiveStyle);
 
   function setSidebarOpen(open) {
     if (!sidebar || !menu) return;
@@ -172,6 +176,7 @@
     '<header class="jarvis-topbar">',
     '<div class="jarvis-brand"><span class="jarvis-brand-mark"><svg viewBox="0 0 24 24"><path d="M12 2.8 19.8 7v10L12 21.2 4.2 17V7zM12 6v12M7.2 8.6l9.6 6.8M16.8 8.6l-9.6 6.8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></span><span class="jarvis-brand-copy"><strong>J.A.R.V.I.S.</strong><small>DEV.BLUEPRINT ASSISTANT</small></span></div>',
     '<span class="jarvis-status"><i></i><span id="jarvisStatus">LOCAL MODE READY</span></span>',
+    '<span class="jarvis-context-chip" id="jarvisIntentPill">AUTO / READY</span>',
     '<button class="jarvis-top-action" id="jarvisToolsToggle" type="button" aria-expanded="false">TOOLS +</button>',
     '<button class="jarvis-top-action" id="jarvisConnect" type="button">CONNECT AI</button>',
     '<button class="jarvis-top-action" id="jarvisSwitchMode" type="button">WORKSPACE</button>',
@@ -189,12 +194,44 @@
     '<button class="jarvis-tool-link" data-tool-action="settings"><strong>Settings</strong><small>Configure this workspace</small></button>',
     '<button class="jarvis-tool-link" data-tool-action="launchers"><strong>Quick launchers</strong><small>Your saved website shortcuts</small></button>',
     '</div></div></header>',
-    '<main class="jarvis-chat"><div class="jarvis-chat-head"><div><div class="jarvis-section-title" id="jarvisPanelTitle">CHAT // READY</div><div class="jarvis-section-sub" id="jarvisPanelSubtitle">Ask something, or use a local command.</div></div><div class="jarvis-usage" id="jarvisUsage">0 AI requests · 0 tokens</div></div>',
+    '<div class="jarvis-layout"><nav class="jarvis-rail" aria-label="Jarvis spaces">',
+    '<button class="jarvis-rail-button active" type="button" data-jarvis-destination="chat" aria-label="Chat"><span class="jarvis-rail-icon">◉</span><span>CHAT</span><small>01</small></button>',
+    '<button class="jarvis-rail-button" type="button" data-jarvis-destination="hub" aria-label="Command center"><span class="jarvis-rail-icon">⌘</span><span>HUB</span><small>02</small></button>',
+    '<button class="jarvis-rail-button" type="button" data-jarvis-destination="memory" aria-label="Personalization"><span class="jarvis-rail-icon">◎</span><span>MEMORY</span><small>03</small></button>',
+    '<button class="jarvis-rail-button" type="button" data-jarvis-destination="signals" aria-label="Activity"><span class="jarvis-rail-icon">⌁</span><span>SIGNALS</span><small>04</small></button>',
+    '<span class="jarvis-rail-bottom">SYS<br>ONLINE</span></nav><div class="jarvis-deck" id="jarvisDeck" tabindex="0" aria-label="Jarvis panels; scroll horizontally">',
+    '<section class="jarvis-panel jarvis-panel-chat" data-jarvis-panel="chat"><main class="jarvis-chat"><div class="jarvis-chat-head"><div><div class="jarvis-section-title" id="jarvisPanelTitle">CHAT // READY</div><div class="jarvis-section-sub" id="jarvisPanelSubtitle">Ask something, or use a local command.</div></div><div class="jarvis-usage" id="jarvisUsage">0 AI requests · 0 tokens</div></div>',
     '<div class="jarvis-messages" id="jarvisMessages" aria-live="polite"><div class="jarvis-welcome" id="jarvisWelcome"><div class="jarvis-welcome-kicker">SYSTEM READY / LOCAL ROUTER ACTIVE</div><h2>What are we working on?</h2><p>One prompt bar for chat, image search and creating things. Existing workspace tools run directly without calling Gemini.</p><div class="jarvis-suggestions"><button class="jarvis-suggestion" type="button" data-prompt="Show my tasks">Show my tasks</button><button class="jarvis-suggestion" type="button" data-prompt="Open the GitHub tracker">Open GitHub tracker</button><button class="jarvis-suggestion" type="button" data-prompt="Format JSON: {&quot;ready&quot;:true,&quot;version&quot;:1}">Format JSON locally</button><button class="jarvis-suggestion" type="button" data-prompt="What tools are available?">What tools are available?</button></div></div></div>',
     '<div class="jarvis-composer"><div class="jarvis-mode-row" role="tablist" aria-label="Assistant mode"><button class="jarvis-mode active" type="button" data-jarvis-mode="chat" role="tab" aria-selected="true">CHAT</button><button class="jarvis-mode" type="button" data-jarvis-mode="image" role="tab" aria-selected="false">IMAGE</button><button class="jarvis-mode" type="button" data-jarvis-mode="create" role="tab" aria-selected="false">CREATE</button><span class="jarvis-mode-help" id="jarvisModeHelp">CHAT · LOCAL COMMANDS RUN FIRST</span></div>',
     '<form id="jarvisForm"><div class="jarvis-composer-row"><input type="file" id="jarvisFile" accept="image/*" hidden><button class="jarvis-icon-btn" id="jarvisAttach" type="button" title="Attach an image" aria-label="Attach an image"><svg viewBox="0 0 24 24"><path d="m8 12.5 7.1-7.1a3 3 0 0 1 4.2 4.2l-9 9a5 5 0 0 1-7.1-7.1l9.2-9.2"/></svg></button><textarea id="jarvisInput" class="jarvis-input" rows="1" placeholder="Message Jarvis…" aria-label="Message Jarvis"></textarea><button class="jarvis-icon-btn" id="jarvisMic" type="button" title="Voice input" aria-label="Start voice input"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8 22h8"/></svg></button><button class="jarvis-icon-btn jarvis-send" id="jarvisSend" type="submit" aria-label="Send prompt"><svg viewBox="0 0 24 24"><path d="m4 4 17 8-17 8 3-8zM7 12h14"/></svg></button></div>',
-    '<div class="jarvis-attachment" id="jarvisAttachment"><img id="jarvisAttachmentPreview" alt=""><span id="jarvisAttachmentName"></span><button id="jarvisRemoveAttachment" type="button">REMOVE</button></div><div class="jarvis-composer-foot"><span id="jarvisComposerHint">ENTER TO SEND · SHIFT + ENTER FOR A NEW LINE</span><span id="jarvisProviderHint">LOCAL TOOLS FIRST · GEMINI OPTIONAL</span></div></form></div></main>'
-  ].join("");
+    '<div class="jarvis-attachment" id="jarvisAttachment"><img id="jarvisAttachmentPreview" alt=""><span id="jarvisAttachmentName"></span><button id="jarvisRemoveAttachment" type="button">REMOVE</button></div><div class="jarvis-composer-foot"><span id="jarvisComposerHint">ENTER TO SEND · SHIFT + ENTER FOR A NEW LINE</span><span id="jarvisProviderHint">LOCAL TOOLS FIRST · GEMINI OPTIONAL</span></div></form></div></main></section>',
+    '<section class="jarvis-panel jarvis-panel-hub" data-jarvis-panel="hub"><div class="jarvis-panel-scroll">',
+    '<div class="jarvis-panel-eyebrow">01 / CONTROL SURFACE</div><div class="jarvis-panel-heading"><div><h2>Command center</h2><p>Your workspace, adjusted to the task in front of you.</p></div><span class="jarvis-live-pill"><i></i> LIVE CONTEXT</span></div>',
+    '<div class="jarvis-context-card"><div class="jarvis-context-orbit"><span></span><b>J</b></div><div><div class="jarvis-micro-label">CURRENT TASK SIGNATURE</div><h3 id="jarvisAutoContext">General workspace</h3><p id="jarvisAutoContextHint">Jarvis will recognize broad task types locally as you work.</p></div><span class="jarvis-context-index">AUTO</span></div>',
+    '<div class="jarvis-metric-grid"><article class="jarvis-metric"><span>AI REQUESTS</span><strong id="jarvisHubRequests">0</strong><small>Gemini calls this session</small></article><article class="jarvis-metric"><span>LOCAL ACTIONS</span><strong id="jarvisHubLocal">0</strong><small>Handled without AI</small></article><article class="jarvis-metric"><span>LEARNED SIGNALS</span><strong id="jarvisHubSignals">0</strong><small>Broad patterns on this device</small></article></div>',
+    '<div class="jarvis-section-row"><div><div class="jarvis-micro-label">QUICK ACCESS</div><h3>Jump into a tool</h3></div><span class="jarvis-subtle">LOCAL FIRST</span></div>',
+    '<div class="jarvis-launch-grid">',
+    '<button class="jarvis-launch-card" type="button" data-tool-action="tasks"><span>▤</span><strong>Scratchpad</strong><small>Tasks and notes</small></button>',
+    '<button class="jarvis-launch-card" type="button" data-tool-action="github"><span>⌘</span><strong>GitHub tracker</strong><small>Projects and builds</small></button>',
+    '<button class="jarvis-launch-card" type="button" data-tool-action="api"><span>↗</span><strong>API Lab</strong><small>Request inspector</small></button>',
+    '<button class="jarvis-launch-card" type="button" data-tool-action="toolbox"><span>{ }</span><strong>Dev toolbox</strong><small>Format and decode</small></button>',
+    '<button class="jarvis-launch-card" type="button" data-tool-action="snippets"><span>⌘</span><strong>Snippet vault</strong><small>Saved code</small></button>',
+    '<button class="jarvis-launch-card" type="button" data-tool-action="sandbox"><span>◫</span><strong>HTML sandbox</strong><small>Live page preview</small></button>',
+    '</div><div class="jarvis-hub-foot"><span>VERTICAL DOCK / SWITCH SPACES</span><span>SWIPE LEFT OR RIGHT →</span></div></div></section>',
+    '<section class="jarvis-panel jarvis-panel-memory" data-jarvis-panel="memory"><div class="jarvis-panel-scroll">',
+    '<div class="jarvis-panel-eyebrow">02 / ADAPTIVE PROFILE</div><div class="jarvis-panel-heading"><div><h2>Personalization</h2><p>Jarvis can learn your workflow without keeping your messages.</p></div><span class="jarvis-private-pill">DEVICE ONLY</span></div>',
+    '<div class="jarvis-memory-hero"><div class="jarvis-memory-symbol">◎</div><div><div class="jarvis-micro-label">LOCAL LEARNING</div><h3>Your workflow, not your private content.</h3><p>Only broad task categories, selected modes and tool-use counts are saved in this browser. Prompts and message contents are not added to this profile.</p></div></div>',
+    '<div class="jarvis-setting-row"><div><strong>Adaptive learning</strong><small>Remember broad usage patterns on this device.</small></div><label class="jarvis-switch"><input id="jarvisLearningToggle" type="checkbox" checked><span></span></label></div>',
+    '<div class="jarvis-setting-row"><div><strong>Response style</strong><small>Choose how Jarvis should format its answers.</small></div><select id="jarvisResponseStyle" class="jarvis-select"><option value="balanced">Balanced</option><option value="concise">Concise</option><option value="detailed">Detailed</option></select></div>',
+    '<div class="jarvis-memory-list"><div class="jarvis-micro-label">WHAT IT HAS LEARNED</div><div id="jarvisLearningSummary" class="jarvis-learning-summary">No patterns recorded yet.</div></div>',
+    '<div class="jarvis-privacy-actions"><button class="jarvis-outline-button" id="jarvisClearLearning" type="button">CLEAR LEARNED PATTERNS</button><span>Nothing here is sent to Gemini.</span></div></div></section>',
+    '<section class="jarvis-panel jarvis-panel-signals" data-jarvis-panel="signals"><div class="jarvis-panel-scroll">',
+    '<div class="jarvis-panel-eyebrow">03 / WORKFLOW TELEMETRY</div><div class="jarvis-panel-heading"><div><h2>Activity signals</h2><p>A lightweight view of how you use this workspace.</p></div><span class="jarvis-live-pill"><i></i> LOCAL</span></div>',
+    '<div class="jarvis-signal-card"><div class="jarvis-micro-label">MOST USED WORKFLOW</div><h3 id="jarvisMostUsed">Waiting for activity</h3><p id="jarvisMostUsedHint">As you work, broad categories will appear here.</p><div id="jarvisSignalBars" class="jarvis-signal-bars"></div></div>',
+    '<div class="jarvis-section-row"><div><div class="jarvis-micro-label">RECENT PATTERNS</div><h3>What you have been doing</h3></div><span class="jarvis-subtle">NO PROMPT LOG</span></div>',
+    '<div id="jarvisRecentPatterns" class="jarvis-recent-patterns"><div class="jarvis-empty-state">No activity recorded yet.</div></div>',
+    '<div class="jarvis-signal-note"><span>◈</span><p>Signals are summarized locally. This panel never displays or stores the text of your prompts.</p></div></div></section>',
+    '</div></div>'  ].join("");
   workspace.appendChild(jarvis);
 
   const picker = document.createElement("div");
@@ -217,6 +254,137 @@
   let apiKey = "", modelName = "gemini-3.5-flash-lite", currentMode = "chat", busy = false, pendingImage = null, recognition = null;
   let requestCount = 0, tokenCount = 0, speechReplies = false;
   let previousInteractionId = ""; const history = [], historyKey = "devblueprint_jarvis_history_v2";
+  const learningKey = "devblueprint_jarvis_learning_v1";
+  const emptyLearningProfile = () => ({ enabled: true, responseStyle: "balanced", categories: {}, modes: {}, features: {}, recent: [] });
+  function loadLearningProfile() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(learningKey) || "null");
+      if (!saved || typeof saved !== "object") return emptyLearningProfile();
+      const base = emptyLearningProfile();
+      ["categories","modes","features"].forEach(key => {
+        if (saved[key] && typeof saved[key] === "object" && !Array.isArray(saved[key])) Object.keys(saved[key]).slice(0,20).forEach(name => {
+          const count = Number(saved[key][name]);
+          if (/^[a-z-]{1,32}$/.test(name) && Number.isFinite(count) && count > 0) base[key][name] = Math.min(9999,Math.floor(count));
+        });
+      });
+      base.enabled = saved.enabled !== false;
+      base.responseStyle = ["balanced","concise","detailed"].includes(saved.responseStyle) ? saved.responseStyle : "balanced";
+      base.recent = Array.isArray(saved.recent) ? saved.recent.filter(x => /^[a-z-]{1,32}$/.test(x)).slice(0,8) : [];
+      return base;
+    } catch (e) { return emptyLearningProfile(); }
+  }
+  const learningProfile = loadLearningProfile();
+  let lastDetectedIntent = "general", localActionCount = 0;
+  const intentNames = { coding:"Development", writing:"Writing", design:"Design", learning:"Learning", research:"Research", planning:"Planning", images:"Image search", workspace:"Workspace tools", general:"General" };
+  function detectIntent(value) {
+    const t = String(value || "").toLowerCase();
+    if (/\b(image|images|photo|photos|picture|pictures|wallpaper|visual reference)\b/.test(t) && /\b(find|search|show|look|browse)\b/.test(t)) return "images";
+    if (/\b(css|html|javascript|typescript|swift|python|luau|react|next\.js|api|bug|debug|compiler|code|coding|function|component|website|app|build|deploy|git|github|repository|error|script)\b/.test(t)) return "coding";
+    if (/\b(design|layout|interface|ui|ux|animation|motion|prototype|visual|style|theme)\b/.test(t)) return "design";
+    if (/\b(write|rewrite|draft|email|memo|story|description|document|copy|caption)\b/.test(t)) return "writing";
+    if (/\b(learn|teach|explain|lesson|study|practice|quiz|understand|how does|what is)\b/.test(t)) return "learning";
+    if (/\b(research|compare|sources|evidence|latest|investigate|analyze|analysis)\b/.test(t)) return "research";
+    if (/\b(plan|roadmap|schedule|organize|prioritize|workflow|steps|strategy)\b/.test(t)) return "planning";
+    if (/\b(open|show|launch|go to|switch|settings|toolbox|scratchpad|tracker|academy)\b/.test(t)) return "workspace";
+    return "general";
+  }
+  function saveLearningProfile() { try { localStorage.setItem(learningKey,JSON.stringify(learningProfile)); } catch (e) {} }
+  function topLearningCategory() { return Object.entries(learningProfile.categories).sort((a,b)=>b[1]-a[1])[0] || null; }
+  function renderLearningPanels() {
+    const toggle = $("#jarvisLearningToggle"), styleSelect = $("#jarvisResponseStyle");
+    if (toggle) toggle.checked = learningProfile.enabled;
+    if (styleSelect) styleSelect.value = learningProfile.responseStyle;
+    const total = Object.values(learningProfile.categories).reduce((a,b)=>a+b,0);
+    const featureTotal = Object.values(learningProfile.features).reduce((a,b)=>a+b,0), top = topLearningCategory();
+    const summary = $("#jarvisLearningSummary");
+    if (summary) summary.textContent = !learningProfile.enabled ? "Learning is paused. No new patterns will be saved." : total
+      ? "Most frequent: " + intentNames[top[0]] + " (" + top[1] + ") · " + total + " task signals · " + featureTotal + " tool launches. No prompt text stored."
+      : "No patterns recorded yet. Use Jarvis normally and broad workflow categories will appear here.";
+    const hubSignals = $("#jarvisHubSignals"); if (hubSignals) hubSignals.textContent = learningProfile.enabled ? String(total) : "OFF";
+    const recent = $("#jarvisRecentPatterns");
+    if (recent) recent.innerHTML = learningProfile.enabled && learningProfile.recent.length
+      ? learningProfile.recent.map(name => '<div class="jarvis-pattern-chip">' + (intentNames[name] || "Workspace") + '</div>').join("")
+      : '<div class="jarvis-empty-state">' + (learningProfile.enabled ? "No activity recorded yet." : "Learning is paused.") + '</div>';
+    const most = $("#jarvisMostUsed"), hint = $("#jarvisMostUsedHint");
+    if (most) most.textContent = top ? intentNames[top[0]] : "Waiting for activity";
+    if (hint) hint.textContent = top ? top[1] + " signals recorded on this device." : "As you work, broad categories will appear here.";
+    const bars = $("#jarvisSignalBars");
+    if (bars) {
+      const ranked = Object.entries(learningProfile.categories).sort((a,b)=>b[1]-a[1]).slice(0,7), max = Math.max(1,...ranked.map(x=>x[1]));
+      bars.innerHTML = ranked.length ? ranked.map(([name,count]) => '<div class="jarvis-signal-bar"><i style="--bar-height:' + Math.max(5,Math.round(count/max*100)) + '%"></i><span>' + (intentNames[name] || name) + '</span></div>').join("") : '<div class="jarvis-empty-state">Signals will appear after you start using Jarvis.</div>';
+    }
+    const hubReq = $("#jarvisHubRequests"); if (hubReq) hubReq.textContent = String(requestCount);
+    const hubLocal = $("#jarvisHubLocal"); if (hubLocal) hubLocal.textContent = String(localActionCount);
+  }
+  function recordLearning(intent, mode) {
+    lastDetectedIntent = intent || "general";
+    const pill = $("#jarvisIntentPill"), context = $("#jarvisAutoContext"), hint = $("#jarvisAutoContextHint");
+    if (pill) pill.textContent = "AUTO / " + (intentNames[lastDetectedIntent] || "GENERAL").toUpperCase();
+    if (context) context.textContent = intentNames[lastDetectedIntent] || "General workspace";
+    if (hint) hint.textContent = "Context detected locally. Suggestions adapt without storing your message.";
+    if (learningProfile.enabled) {
+      learningProfile.categories[lastDetectedIntent] = (learningProfile.categories[lastDetectedIntent] || 0) + 1;
+      learningProfile.modes[mode] = (learningProfile.modes[mode] || 0) + 1;
+      learningProfile.recent.unshift(lastDetectedIntent); learningProfile.recent = learningProfile.recent.slice(0,8);
+      saveLearningProfile();
+    }
+    renderLearningPanels();
+  }
+  function recordFeature(name) {
+    localActionCount++;
+    if (learningProfile.enabled) { learningProfile.features[name] = (learningProfile.features[name] || 0) + 1; saveLearningProfile(); }
+    renderLearningPanels();
+  }
+
+  const jarvisDeck = $("#jarvisDeck");
+  let jarvisScrollTimer = 0;
+  function setActiveJarvisPanel(name) {
+    $(".jarvis-rail-button").forEach(button => {
+      const active = button.dataset.jarvisDestination === name;
+      button.classList.toggle("active",active); button.setAttribute("aria-current",active ? "page" : "false");
+    });
+  }
+  function navigateJarvisPanel(name) {
+    const panel = $('.jarvis-panel[data-jarvis-panel="' + name + '"]',jarvisDeck);
+    if (!panel || !jarvisDeck) return;
+    jarvisDeck.classList.add("is-shifting");
+    jarvisDeck.scrollTo({ left: panel.offsetLeft - jarvisDeck.offsetLeft, behavior: "smooth" });
+    setActiveJarvisPanel(name);
+    window.setTimeout(() => jarvisDeck.classList.remove("is-shifting"),430);
+  }
+  $(".jarvis-rail-button").forEach(button => button.addEventListener("click",() => navigateJarvisPanel(button.dataset.jarvisDestination)));
+  if (jarvisDeck) {
+    jarvisDeck.addEventListener("scroll",function(){
+      jarvisDeck.classList.add("is-shifting"); window.clearTimeout(jarvisScrollTimer);
+      jarvisScrollTimer = window.setTimeout(function(){
+        jarvisDeck.classList.remove("is-shifting");
+        const panels = $(".jarvis-panel",jarvisDeck), center = jarvisDeck.scrollLeft + jarvisDeck.clientWidth * .5;
+        let closest = panels[0], distance = Infinity;
+        panels.forEach(panel => {
+          const nextDistance = Math.abs(center - (panel.offsetLeft - jarvisDeck.offsetLeft + panel.clientWidth * .5));
+          if (nextDistance < distance) { distance = nextDistance; closest = panel; }
+        });
+        if (closest) setActiveJarvisPanel(closest.dataset.jarvisPanel);
+      },150);
+    },{passive:true});
+    jarvisDeck.addEventListener("wheel",function(e){
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || e.target.closest(".jarvis-messages,textarea,input,select,button,a,[data-vertical-scroll]")) return;
+      e.preventDefault(); jarvisDeck.scrollLeft += e.deltaY;
+    },{passive:false});
+    jarvisDeck.addEventListener("keydown",function(e){
+      if (!["ArrowLeft","ArrowRight"].includes(e.key) || e.target.matches("input,textarea,select,button")) return;
+      e.preventDefault(); navigateJarvisPanel(e.key === "ArrowRight" ? "hub" : "chat");
+    });
+  }
+  const learningToggle = $("#jarvisLearningToggle"), responseStyle = $("#jarvisResponseStyle");
+  if (learningToggle) learningToggle.addEventListener("change",function(){ learningProfile.enabled = learningToggle.checked; saveLearningProfile(); renderLearningPanels(); });
+  if (responseStyle) responseStyle.addEventListener("change",function(){ learningProfile.responseStyle = ["balanced","concise","detailed"].includes(responseStyle.value) ? responseStyle.value : "balanced"; saveLearningProfile(); });
+  const clearLearningButton = $("#jarvisClearLearning");
+  if (clearLearningButton) clearLearningButton.addEventListener("click",function(){
+    const enabled = learningProfile.enabled, style = learningProfile.responseStyle;
+    Object.assign(learningProfile,emptyLearningProfile(),{enabled,responseStyle:style}); saveLearningProfile(); renderLearningPanels();
+  });
+  renderLearningPanels();
 
   function saveHistory() {
     try { localStorage.setItem(historyKey, JSON.stringify(history.slice(-30))); } catch (e) {}
@@ -462,9 +630,9 @@
   }
 
   async function sendToGemini(text) {
-    const modePrompt = currentMode === "create"
-      ? "CREATE MODE: Produce the requested deliverable directly. Prefer complete, copy-ready output.\\n\\n" + text
-      : "CHAT MODE: Answer the user directly.\\n\\n" + text;
+    const styleInstruction = learningProfile.responseStyle === "concise" ? "Prefer compact, direct answers." : learningProfile.responseStyle === "detailed" ? "Give thorough, structured answers when useful." : "Use a balanced level of detail.";
+    const modePrompt = "LOCAL TASK CONTEXT: " + (intentNames[lastDetectedIntent] || "General") + ". " + styleInstruction + "\\n\\n" +
+      (currentMode === "create" ? "CREATE MODE: Produce the requested deliverable directly. Prefer complete, copy-ready output.\\n\\n" : "CHAT MODE: Answer the user directly.\\n\\n") + text;
     const interactionInput = pendingImage
       ? [
           { type: "text", text: modePrompt },
@@ -510,6 +678,8 @@
   async function sendMessage(value) {
     const text = String(value || "").trim(); if (!text || busy) return;
     input.value = ""; appendMessage("user",text);
+    const detectedIntent = currentMode === "image" ? "images" : detectIntent(text);
+    recordLearning(detectedIntent,currentMode);
     if (currentMode === "image") { await searchImages(text); return; }
     const direct = localCommand(text);
     if (direct !== null) { appendMessage("assistant",direct); return; }
@@ -561,7 +731,7 @@
 
   $$(".jarvis-tool-link").forEach(function (button) {
     button.addEventListener("click",function () {
-      const action = button.dataset.toolAction; toolsPop.classList.remove("open"); toolsToggle.setAttribute("aria-expanded","false");
+      const action = button.dataset.toolAction; recordFeature(action || "other"); toolsPop.classList.remove("open"); toolsToggle.setAttribute("aria-expanded","false");
       if (action === "tasks") appendMessage("assistant",showTasks());
       else if (action === "github") appendMessage("assistant",goFeature("#githubRepoInput","GitHub Project Tracker",false));
       else if (action === "api") appendMessage("assistant",goFeature("#apiUrl","API Lab",false));
@@ -582,7 +752,7 @@
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && !jarvis.hidden) { e.preventDefault(); input.focus(); }
   });
 
-  renderHistory(); updateUsage(); connected(false); setMode("chat");
+  renderHistory(); updateUsage(); connected(false); setMode("chat"); renderLearningPanels();
   picker.hidden = false; jarvis.hidden = true; dashboard.hidden = false; dashboard.style.display = "";
   if (academy) academy.hidden = true;
   const first = $('[data-start-mode="standard"]',picker); if (first) first.focus({ preventScroll:true });
