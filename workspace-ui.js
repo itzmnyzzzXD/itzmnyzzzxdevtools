@@ -253,9 +253,9 @@
   const modeHelp = $("#jarvisModeHelp"), fileInput = $("#jarvisFile"), attachment = $("#jarvisAttachment");
   let apiKey = "", modelName = "gemini-3.5-flash-lite", currentMode = "chat", busy = false, pendingImage = null, recognition = null;
   let requestCount = 0, tokenCount = 0, speechReplies = false;
-  let previousInteractionId = ""; const history = [], historyKey = "devblueprint_jarvis_history_v2";
+  const history = [], apiHistory = [], historyKey = "devblueprint_jarvis_history_v2";
   const learningKey = "devblueprint_jarvis_learning_v1";
-  const emptyLearningProfile = () => ({ enabled: true, responseStyle: "balanced", categories: {}, modes: {}, features: {}, recent: [] });
+  const emptyLearningProfile = () => ({ enabled: true, responseStyle: "balanced", lastMode: "chat", categories: {}, modes: {}, features: {}, recent: [] });
   function loadLearningProfile() {
     try {
       const saved = JSON.parse(localStorage.getItem(learningKey) || "null");
@@ -269,6 +269,7 @@
       });
       base.enabled = saved.enabled !== false;
       base.responseStyle = ["balanced","concise","detailed"].includes(saved.responseStyle) ? saved.responseStyle : "balanced";
+      base.lastMode = ["chat","image","create"].includes(saved.lastMode) ? saved.lastMode : "chat";
       base.recent = Array.isArray(saved.recent) ? saved.recent.filter(x => /^[a-z-]{1,32}$/.test(x)).slice(0,8) : [];
       return base;
     } catch (e) { return emptyLearningProfile(); }
@@ -416,7 +417,9 @@
     saved.slice(-20).forEach(function (item) {
       if (!item || (item.role !== "user" && item.role !== "assistant") || typeof item.text !== "string") return;
       appendMessage(item.role, item.text, false);
+      apiHistory.push({ type: item.role === "assistant" ? "model_output" : "user_input", content: [{ type: "text", text: item.text }] });
     });
+    if (apiHistory.length > 24) apiHistory.splice(0,apiHistory.length - 24);
   }
   function updateUsage() { usageLabel.textContent = requestCount + " AI requests · " + tokenCount.toLocaleString() + " tokens"; }
   function connected(on) {
@@ -426,7 +429,7 @@
   }
 
   function setMode(mode) {
-    currentMode = mode;
+    currentMode = mode; learningProfile.lastMode = mode; saveLearningProfile();
     $$(".jarvis-mode").forEach(function (button) {
       const active = button.dataset.jarvisMode === mode;
       button.classList.toggle("active", active); button.setAttribute("aria-selected", String(active));
@@ -639,17 +642,18 @@
           { type: "image", data: pendingImage.data, mime_type: pendingImage.mimeType }
         ]
       : modePrompt;
+    apiHistory.push({ type: "user_input", content: Array.isArray(interactionInput) ? interactionInput : [{ type: "text", text: interactionInput }] });
+    if (apiHistory.length > 24) apiHistory.splice(0,apiHistory.length - 24);
     const typing = appendMessage("assistant","",true); busy = true; $("#jarvisSend").disabled = true; statusLabel.textContent = "GEMINI WORKING";
     try {
       const systemText = "You are Jarvis, a precise assistant inside a browser-based developer workspace. Be helpful, direct and clear. Do not claim to control the user\u0027s device, see their screen, access accounts, inspect private files or browse the entire internet. For create-mode requests, produce the requested deliverable directly: complete code, a document, a plan, a prompt, a UI specification, or structured content. Never claim to change website files unless a tool actually did so. Keep responses age-appropriate.";
       const requestBody = {
         model: modelName,
-        input: interactionInput,
-        store: true,
+        input: apiHistory,
+        store: false,
+        system_instruction: systemText,
         generation_config: { max_output_tokens: 1200, thinking_level: "minimal" }
       };
-      if (previousInteractionId) requestBody.previous_interaction_id = previousInteractionId;
-      else requestBody.system_instruction = systemText;
       const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey, "Api-Revision": "2026-05-20" },
@@ -663,7 +667,8 @@
       const answer = outputParts.filter(part => part && part.type === "text" && typeof part.text === "string")
         .map(part => part.text).join("\\n").trim() || (typeof data.output_text === "string" ? data.output_text.trim() : "");
       if (!answer) throw new Error("Gemini returned an empty response. Check the API key, model and interaction status.");
-      if (typeof data.id === "string" && data.id) previousInteractionId = data.id;
+      if (Array.isArray(data.steps)) data.steps.forEach(step => apiHistory.push(step));
+      if (apiHistory.length > 32) apiHistory.splice(0,apiHistory.length - 32);
       const usedTokens = data.usage && Number.isFinite(data.usage.total_tokens) ? data.usage.total_tokens :
         data.usageMetadata && Number.isFinite(data.usageMetadata.totalTokenCount) ? data.usageMetadata.totalTokenCount : 0;
       tokenCount += usedTokens;
@@ -680,11 +685,12 @@
     input.value = ""; appendMessage("user",text);
     const detectedIntent = currentMode === "image" ? "images" : detectIntent(text);
     recordLearning(detectedIntent,currentMode);
-    if (currentMode === "image") { await searchImages(text); return; }
+    if (currentMode === "image") { recordFeature("image-search"); await searchImages(text); return; }
     const direct = localCommand(text);
-    if (direct !== null) { recordFeature("local-command"); appendMessage("assistant",direct); return; }
+    if (direct !== null) { recordFeature("local-command"); apiHistory.push({type:"user_input",content:[{type:"text",text:text}]},{type:"model_output",content:[{type:"text",text:direct}]}); if(apiHistory.length>32)apiHistory.splice(0,apiHistory.length-32); appendMessage("assistant",direct); return; }
     if (!apiKey) {
       modal.hidden = false; $("#jarvisKey").focus();
+      apiHistory.push({type:"user_input",content:[{type:"text",text:text}]},{type:"model_output",content:[{type:"text",text:"This request needs Gemini. Connect your Google AI Studio key to continue."}]}); if(apiHistory.length>32)apiHistory.splice(0,apiHistory.length-32);
       appendMessage("assistant","This request needs Gemini. Connect your Google AI Studio key to continue. Built-in commands do not need a key.");
       input.value = text; return;
     }
@@ -711,7 +717,7 @@
   });
 
   connectButton.addEventListener("click",function () {
-    if (apiKey) { apiKey = ""; modelName = "gemini-3.5-flash-lite"; previousInteractionId = ""; connected(false); appendMessage("assistant","Gemini disconnected. Local tools and Image mode remain available."); return; }
+    if (apiKey) { apiKey = ""; modelName = "gemini-3.5-flash-lite"; apiHistory.splice(0); connected(false); appendMessage("assistant","Gemini disconnected. Local tools and Image mode remain available."); return; }
     modal.hidden = false; $("#jarvisKey").focus();
   });
   $("#jarvisCancelConnect").addEventListener("click",function () { modal.hidden = true; $("#jarvisKey").value = ""; });
@@ -720,7 +726,7 @@
     e.preventDefault(); const key = $("#jarvisKey").value.trim(), model = $("#jarvisModel").value.trim();
     if (!key) return;
     if (!/^[a-zA-Z0-9._-]+$/.test(model)) { appendMessage("assistant","The model name contains invalid characters."); return; }
-    apiKey = key; if (modelName !== model) previousInteractionId = ""; modelName = model; $("#jarvisKey").value = ""; modal.hidden = true; connected(true);
+    apiKey = key; if (modelName !== model) apiHistory.splice(0); modelName = model; $("#jarvisKey").value = ""; modal.hidden = true; connected(true);
     appendMessage("assistant","Gemini is connected for this page session. Your key has not been saved. Local commands still run first and use zero Gemini tokens.");
   });
   messages.addEventListener("click",function (e) {
@@ -752,7 +758,7 @@
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && !jarvis.hidden) { e.preventDefault(); input.focus(); }
   });
 
-  renderHistory(); updateUsage(); connected(false); setMode("chat"); renderLearningPanels();
+  renderHistory(); updateUsage(); connected(false); setMode(learningProfile.lastMode || "chat"); renderLearningPanels();
   picker.hidden = false; jarvis.hidden = true; dashboard.hidden = false; dashboard.style.display = "";
   if (academy) academy.hidden = true;
   const first = $('[data-start-mode="standard"]',picker); if (first) first.focus({ preventScroll:true });
