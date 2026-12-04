@@ -137,6 +137,13 @@
     '.mode-choice{background:#050505!important;color:#fff!important;border-color:rgba(255,255,255,.24)!important}',
     '.mode-choice-icon{background:#000!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important}',
     '.mode-choice small{color:rgba(255,255,255,.68)!important}',
+    'html{background:#000!important}',
+    'body.jarvis-active{background:transparent!important;background-image:none!important;padding:0!important;min-height:100dvh!important}',
+    'body.jarvis-active:before,body.jarvis-active:after{display:none!important;background:none!important;content:none!important}',
+    'body.jarvis-active .crosshair,body.jarvis-active .ch-tl,body.jarvis-active .ch-tr,body.jarvis-active .ch-bl,body.jarvis-active .ch-br{display:none!important}',
+    'body.jarvis-active .workspace{padding:0!important;min-height:100dvh!important;width:100%!important}',
+    'body.jarvis-active .jarvis-shell{min-height:100dvh!important;padding:16px!important}',
+    '@media(max-width:700px){body.jarvis-active .jarvis-shell{padding:10px!important}}',
   ].join("\n");
   document.head.appendChild(style);
 
@@ -281,10 +288,10 @@
     if (next === "jarvis") {
       dashboard.hidden = true; dashboard.style.display = "none";
       if (academy) academy.hidden = true;
-      jarvis.hidden = false; document.body.classList.remove("sidebar-open"); setSidebarOpen(false);
+      jarvis.hidden = false; document.body.classList.add("jarvis-active"); document.body.classList.remove("sidebar-open"); setSidebarOpen(false);
       input.focus({ preventScroll: true });
     } else {
-      jarvis.hidden = true; dashboard.hidden = false; dashboard.style.display = "";
+      jarvis.hidden = true; document.body.classList.remove("jarvis-active"); dashboard.hidden = false; dashboard.style.display = "";
       if (academy) academy.hidden = true;
     }
     try { localStorage.setItem("bp26_last_mode", next); } catch (e) {}
