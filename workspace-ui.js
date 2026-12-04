@@ -169,13 +169,13 @@
   const modal = document.createElement("div");
   modal.className = "jarvis-modal";
   modal.hidden = true;
-  modal.innerHTML = '<form class="jarvis-modal-card" id="jarvisConnectForm"><h2>Connect Google AI Studio</h2><p>Paste a Gemini API key from Google AI Studio. The key stays in this page memory and is not written to local storage.</p><label class="jarvis-key-label" for="jarvisKey">GEMINI API KEY</label><input class="jarvis-key-input" id="jarvisKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key" required><label class="jarvis-key-label" for="jarvisModel">TEXT MODEL</label><input class="jarvis-key-input" id="jarvisModel" type="text" value="gemini-2.5-flash-lite" autocomplete="off" spellcheck="false"><p class="jarvis-modal-note">This is a static website, so the key is visible to the browser while requests run. Do not use a key with billing enabled on a public site. AI Studio free-tier models still have rate limits.</p><div class="jarvis-modal-actions"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">GET API KEY ↗</a><button type="button" id="jarvisCancelConnect">CANCEL</button><button class="primary" type="submit">CONNECT</button></div></form>';
+  modal.innerHTML = '<form class="jarvis-modal-card" id="jarvisConnectForm"><h2>Connect Google AI Studio</h2><p>Paste a Gemini API key from Google AI Studio. The key stays in this page memory and is not written to local storage.</p><label class="jarvis-key-label" for="jarvisKey">GEMINI API KEY</label><input class="jarvis-key-input" id="jarvisKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key" required><label class="jarvis-key-label" for="jarvisModel">TEXT MODEL</label><input class="jarvis-key-input" id="jarvisModel" type="text" value="gemini-3.5-flash-lite" autocomplete="off" spellcheck="false"><p class="jarvis-modal-note">This is a static website, so the key is visible to the browser while requests run. Do not use a key with billing enabled on a public site. AI Studio free-tier models still have rate limits.</p><div class="jarvis-modal-actions"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">GET API KEY ↗</a><button type="button" id="jarvisCancelConnect">CANCEL</button><button class="primary" type="submit">CONNECT</button></div></form>';
   document.body.appendChild(modal);
 
   const input = $("#jarvisInput"), messages = $("#jarvisMessages"), connectButton = $("#jarvisConnect");
   const statusLabel = $("#jarvisStatus"), usageLabel = $("#jarvisUsage"), toolsPop = $("#jarvisToolsPop"), toolsToggle = $("#jarvisToolsToggle");
   const modeHelp = $("#jarvisModeHelp"), fileInput = $("#jarvisFile"), attachment = $("#jarvisAttachment");
-  let apiKey = "", modelName = "gemini-2.5-flash-lite", currentMode = "chat", busy = false, pendingImage = null, recognition = null;
+  let apiKey = "", modelName = "gemini-3.5-flash-lite", currentMode = "chat", busy = false, pendingImage = null, recognition = null;
   let requestCount = 0, tokenCount = 0, speechReplies = false;
   const contents = [], history = [], historyKey = "devblueprint_jarvis_history_v2";
 
@@ -487,7 +487,7 @@
   });
 
   connectButton.addEventListener("click",function () {
-    if (apiKey) { apiKey = ""; modelName = "gemini-2.5-flash-lite"; contents.splice(0); connected(false); appendMessage("assistant","Gemini disconnected. Local tools and Image mode remain available."); return; }
+    if (apiKey) { apiKey = ""; modelName = "gemini-3.5-flash-lite"; contents.splice(0); connected(false); appendMessage("assistant","Gemini disconnected. Local tools and Image mode remain available."); return; }
     modal.hidden = false; $("#jarvisKey").focus();
   });
   $("#jarvisCancelConnect").addEventListener("click",function () { modal.hidden = true; $("#jarvisKey").value = ""; });
