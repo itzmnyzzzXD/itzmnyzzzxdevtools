@@ -474,16 +474,17 @@
     const typing = appendMessage("assistant","",true); busy = true; $("#jarvisSend").disabled = true; statusLabel.textContent = "GEMINI WORKING";
     try {
       const systemText = "You are Jarvis, a precise assistant inside a browser-based developer workspace. Be helpful, direct and clear. Do not claim to control the user\u0027s device, see their screen, access accounts, inspect private files or browse the entire internet. For create-mode requests, produce the requested deliverable directly: complete code, a document, a plan, a prompt, a UI specification, or structured content. Never claim to change website files unless a tool actually did so. Keep responses age-appropriate.";
+      const requestBody = {
+        model: modelName,
+        input: interactionInput,
+        generation_config: { max_output_tokens: 1200, thinking_level: "minimal" }
+      };
+      if (previousInteractionId) requestBody.previous_interaction_id = previousInteractionId;
+      else requestBody.system_instruction = systemText;
       const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey, "Api-Revision": "2026-05-20" },
-        body: JSON.stringify({
-          model: modelName,
-          input: interactionInput,
-          system_instruction: systemText,
-          generation_config: { temperature: currentMode === "create" ? 0.55 : 0.7, max_output_tokens: 1200 },
-          ...(previousInteractionId ? { previous_interaction_id: previousInteractionId } : {})
-        })
+        body: JSON.stringify(requestBody)
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error && data.error.message ? data.error.message : "HTTP " + response.status);
