@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
 const files = ["index.html", "main.html", "settings.html"];
-const javascriptFiles = ["app.js"];
+const javascriptFiles = ["app.js", "workspace-ui.js"];
 let failures = 0;
 
 for (const file of files) {
