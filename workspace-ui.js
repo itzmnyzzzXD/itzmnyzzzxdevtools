@@ -218,6 +218,9 @@
     '<button class="jarvis-launch-card jarvis-tool-link" type="button" data-tool-action="toolbox"><span>{ }</span><strong>Dev toolbox</strong><small>Format and decode</small></button>',
     '<button class="jarvis-launch-card jarvis-tool-link" type="button" data-tool-action="snippets"><span>⌘</span><strong>Snippet vault</strong><small>Saved code</small></button>',
     '<button class="jarvis-launch-card jarvis-tool-link" type="button" data-tool-action="sandbox"><span>◫</span><strong>HTML sandbox</strong><small>Live page preview</small></button>',
+    '<button class="jarvis-launch-card jarvis-tool-link" type="button" data-tool-action="markdown"><span>¶</span><strong>Markdown editor</strong><small>Write and preview</small></button>',
+    '<button class="jarvis-launch-card jarvis-tool-link" type="button" data-tool-action="academy"><span>⌁</span><strong>Code Academy</strong><small>Guided learning</small></button>',
+    '<button class="jarvis-launch-card jarvis-tool-link" type="button" data-tool-action="contrast"><span>◐</span><strong>Contrast check</strong><small>Accessible colors</small></button>',
     '</div><div class="jarvis-hub-foot"><span>VERTICAL DOCK / SWITCH SPACES</span><span>SWIPE LEFT OR RIGHT →</span></div></div></section>',
     '<section class="jarvis-panel jarvis-panel-memory" data-jarvis-panel="memory"><div class="jarvis-panel-scroll">',
     '<div class="jarvis-panel-eyebrow">02 / ADAPTIVE PROFILE</div><div class="jarvis-panel-heading"><div><h2>Personalization</h2><p>Jarvis can learn your workflow without keeping your messages.</p></div><span class="jarvis-private-pill">DEVICE ONLY</span></div>',
@@ -315,6 +318,22 @@
       const ranked = Object.entries(learningProfile.categories).sort((a,b)=>b[1]-a[1]).slice(0,7), max = Math.max(1,...ranked.map(x=>x[1]));
       bars.innerHTML = ranked.length ? ranked.map(([name,count]) => '<div class="jarvis-signal-bar"><i style="--bar-height:' + Math.max(5,Math.round(count/max*100)) + '%"></i><span>' + (intentNames[name] || name) + '</span></div>').join("") : '<div class="jarvis-empty-state">Signals will appear after you start using Jarvis.</div>';
     }
+    const orderMap = {
+      coding:["toolbox","github","api","sandbox","snippets","tasks","academy","markdown","contrast"],
+      design:["sandbox","contrast","markdown","snippets","toolbox","api","github","academy","tasks"],
+      writing:["markdown","snippets","tasks","academy","toolbox","github","api","contrast","sandbox"],
+      learning:["academy","tasks","markdown","toolbox","github","api","snippets","sandbox","contrast"],
+      planning:["tasks","github","api","toolbox","markdown","academy","snippets","sandbox","contrast"],
+      research:["api","github","toolbox","markdown","tasks","academy","snippets","sandbox","contrast"],
+      images:["sandbox","markdown","snippets","contrast","toolbox","api","github","tasks","academy"],
+      workspace:["tasks","github","api","toolbox","snippets","sandbox","markdown","academy","contrast"],
+      general:["tasks","toolbox","github","api","sandbox","snippets","markdown","academy","contrast"]
+    };
+    const launchOrder = orderMap[lastDetectedIntent] || orderMap.general;
+    $(".jarvis-launch-card").forEach(card => {
+      const position = launchOrder.indexOf(card.dataset.toolAction);
+      card.style.order = String(position < 0 ? 99 : position);
+    });
     const hubReq = $("#jarvisHubRequests"); if (hubReq) hubReq.textContent = String(requestCount);
     const hubLocal = $("#jarvisHubLocal"); if (hubLocal) hubLocal.textContent = String(localActionCount);
   }
