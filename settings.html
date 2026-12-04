@@ -321,6 +321,33 @@
   @media(max-width:600px){body{padding:14px 12px 35px}.wrap{gap:12px}.card{padding:16px}}
   @media(prefers-reduced-motion:reduce){.back-link,.btn-secondary,.settings-reveal{transition:none!important;transform:none!important;filter:none!important}}
 
+
+  /* Restore the original saturated blueprint-blue glass theme in settings too. */
+  :root {
+    --bg-1:#0a73f5;--bg-2:#0547c7;--bg-3:#082985;
+    --glass-bg:rgba(255,255,255,.12);--glass-border:rgba(255,255,255,.27);
+    --accent:#72e4ff;--mint:#64f0bd;
+  }
+  body {
+    color:#fff;
+    background:
+      radial-gradient(ellipse at 16% 3%,rgba(91,190,255,.42),transparent 34%),
+      radial-gradient(ellipse at 88% 84%,rgba(0,31,130,.32),transparent 38%),
+      linear-gradient(145deg,#0a73f5 0%,#0758d8 48%,#082985 100%) !important;
+    background-attachment:fixed !important;
+  }
+  body::before { opacity:.92; }
+  .card {
+    background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(5,61,161,.29)) !important;
+    border-color:rgba(255,255,255,.28) !important;
+    box-shadow:0 14px 40px rgba(0,31,114,.16),inset 0 1px rgba(255,255,255,.16) !important;
+  }
+  .settings-control,.repo-settings-row { background:rgba(0,31,111,.22) !important;border-color:rgba(255,255,255,.22) !important; }
+  input,select { background:rgba(0,28,104,.28) !important;border-color:rgba(255,255,255,.25) !important; }
+  .head,.settings-section-title { color:#fff !important; }
+  .settings-description,.settings-control small { color:rgba(255,255,255,.76) !important; }
+  .settings-progress { background:linear-gradient(90deg,#72e4ff,#fff) !important; }
+
 </style>
 </head>
 <body>
@@ -337,7 +364,6 @@
           <label class="field-label-with-icon"><svg class="settings-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/></svg><span>Blueprint Theme</span></label>
           <select id="fTheme">
             <option value="wwdc">WWDC26 Blueprint Blue</option>
-            <option value="midnight">Midnight CAD Dark</option>
           </select>
         </div>
         <div class="field">
@@ -459,7 +485,7 @@
     } catch (e) {}
   }
 
-  document.getElementById("fTheme").value = cfg.theme;
+  document.getElementById("fTheme").value = "wwdc";
   document.getElementById("fTitle").value = cfg.title;
   document.getElementById("fHandle").value = cfg.handle;
   document.getElementById("fDevice").value = cfg.device;
