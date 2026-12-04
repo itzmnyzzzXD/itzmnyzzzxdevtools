@@ -349,19 +349,21 @@
     finally{if(button){button.disabled=false;button.textContent="LOAD MODELS";}}
   }
   let openRouterModels=[],modelTier="budget";
-  function pricePerMillion(value){const amount=Number(value||0)*1000000;return amount<.005?"Free":"$"+amount.toFixed(amount<1?3:2);}
+  function pricePerMillion(value){if(value===null||value===undefined||!Number.isFinite(Number(value)))return "Not listed";const amount=Number(value)*1000000;return amount===0?"Free":"$"+amount.toFixed(amount<1?3:2);}
   function renderModelCatalog(){
     const results=$("#jarvisModelCatalogResults"),status=$("#jarvisModelCatalogStatus"),search=(($("#jarvisModelSearch")||{}).value||"").toLowerCase().trim();
     if(!results)return;
     let rows=openRouterModels.map(item=>{
-      const input=Number(item.pricing&&item.pricing.prompt||0),output=Number(item.pricing&&item.pricing.completion||0);
-      return {item,input,output,average:(input+output)/2};
+      const inputRaw=item.pricing&&item.pricing.prompt,outputRaw=item.pricing&&item.pricing.completion;
+      const input=inputRaw==null?null:Number(inputRaw),output=outputRaw==null?null:Number(outputRaw);
+      const average=input===null||output===null||!Number.isFinite(input)||!Number.isFinite(output)?null:(input+output)/2;
+      return {item,input,output,average};
     }).filter(row=>{
       const id=String(row.item.id||""),name=String(row.item.name||"");
       if(search&&!(id+" "+name).toLowerCase().includes(search))return false;
-      if(modelTier==="budget")return row.average<.0000005;
-      if(modelTier==="balanced")return row.average>=.0000005&&row.average<.000005;
-      if(modelTier==="premium")return row.average>=.000005;
+      if(modelTier==="budget")return row.average!==null&&row.average<.0000005;
+      if(modelTier==="balanced")return row.average!==null&&row.average>=.0000005&&row.average<.000005;
+      if(modelTier==="premium")return row.average!==null&&row.average>=.000005;
       return true;
     });
     rows.sort((a,b)=>modelTier==="premium"?b.average-a.average:a.average-b.average);rows=rows.slice(0,48);
