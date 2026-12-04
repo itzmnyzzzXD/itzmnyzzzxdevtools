@@ -216,7 +216,7 @@
   const modeHelp = $("#jarvisModeHelp"), fileInput = $("#jarvisFile"), attachment = $("#jarvisAttachment");
   let apiKey = "", modelName = "gemini-3.5-flash-lite", currentMode = "chat", busy = false, pendingImage = null, recognition = null;
   let requestCount = 0, tokenCount = 0, speechReplies = false;
-  const contents = [], history = [], historyKey = "devblueprint_jarvis_history_v2";
+  let previousInteractionId = ""; const history = [], historyKey = "devblueprint_jarvis_history_v2";
 
   function saveHistory() {
     try { localStorage.setItem(historyKey, JSON.stringify(history.slice(-30))); } catch (e) {}
@@ -248,7 +248,6 @@
     saved.slice(-20).forEach(function (item) {
       if (!item || (item.role !== "user" && item.role !== "assistant") || typeof item.text !== "string") return;
       appendMessage(item.role, item.text, false);
-      contents.push({ role: item.role === "assistant" ? "model" : "user", parts: [{ text: item.text }] });
     });
   }
   function updateUsage() { usageLabel.textContent = requestCount + " AI requests · " + tokenCount.toLocaleString() + " tokens"; }
@@ -463,35 +462,49 @@
   }
 
   async function sendToGemini(text) {
-    const parts = [{ text: text }];
-    if (pendingImage) parts.push({ inlineData: { mimeType: pendingImage.mimeType, data: pendingImage.data } });
-    contents.push({ role: "user", parts: parts }); while (contents.length > 16) contents.shift();
+    const modePrompt = currentMode === "create"
+      ? "CREATE MODE: Produce the requested deliverable directly. Prefer complete, copy-ready output.\\n\\n" + text
+      : "CHAT MODE: Answer the user directly.\\n\\n" + text;
+    const interactionInput = pendingImage
+      ? [
+          { type: "text", text: modePrompt },
+          { type: "image", data: pendingImage.data, mime_type: pendingImage.mimeType }
+        ]
+      : modePrompt;
     const typing = appendMessage("assistant","",true); busy = true; $("#jarvisSend").disabled = true; statusLabel.textContent = "GEMINI WORKING";
     try {
-      const systemText = currentMode === "create"
-        ? "You are Jarvis Create, a careful builder in a developer workspace. Produce the requested deliverable directly: complete code, a document, a plan, a prompt, a UI specification, or structured content. Prefer finished, copy-ready output over generic advice. Never claim to change website files unless a tool actually did so. Keep responses age-appropriate."
-        : "You are Jarvis, a precise assistant inside a browser-based developer workspace. Be helpful, direct and clear. Do not claim to control the user's device, see their screen, access accounts, inspect private files or browse the entire internet. The website runs built-in local actions before calling you. Keep responses age-appropriate.";
-      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelName) + ":generateContent", {
+      const systemText = "You are Jarvis, a precise assistant inside a browser-based developer workspace. Be helpful, direct and clear. Do not claim to control the user\u0027s device, see their screen, access accounts, inspect private files or browse the entire internet. For create-mode requests, produce the requested deliverable directly: complete code, a document, a plan, a prompt, a UI specification, or structured content. Never claim to change website files unless a tool actually did so. Keep responses age-appropriate.";
+      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: systemText }] }, contents: contents, generationConfig: { temperature: currentMode === "create" ? 0.55 : 0.7, maxOutputTokens: 1200 } })
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey, "Api-Revision": "2026-05-20" },
+        body: JSON.stringify({
+          model: modelName,
+          input: interactionInput,
+          system_instruction: systemText,
+          generation_config: { temperature: currentMode === "create" ? 0.55 : 0.7, max_output_tokens: 1200 },
+          ...(previousInteractionId ? { previous_interaction_id: previousInteractionId } : {})
+        })
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error && data.error.message ? data.error.message : "HTTP " + response.status);
-      const responseParts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
-      const answer = responseParts.filter(part => typeof part.text === "string").map(part => part.text).join("\n").trim();
-      if (!answer) throw new Error("Gemini returned an empty response. Check the API key and selected model.");
-      contents.push({ role: "model", parts: [{ text: answer }] }); while (contents.length > 16) contents.shift();
-      if (data.usageMetadata && Number.isFinite(data.usageMetadata.totalTokenCount)) tokenCount += data.usageMetadata.totalTokenCount;
+      const outputParts = (Array.isArray(data.steps) ? data.steps : [])
+        .filter(step => step && step.type === "model_output" && Array.isArray(step.content))
+        .flatMap(step => step.content);
+      const answer = outputParts.filter(part => part && part.type === "text" && typeof part.text === "string")
+        .map(part => part.text).join("\\n").trim() || (typeof data.output_text === "string" ? data.output_text.trim() : "");
+      if (!answer) throw new Error("Gemini returned an empty response. Check the API key, model and interaction status.");
+      if (typeof data.id === "string" && data.id) previousInteractionId = data.id;
+      const usedTokens = data.usage && Number.isFinite(data.usage.total_tokens) ? data.usage.total_tokens :
+        data.usageMetadata && Number.isFinite(data.usageMetadata.totalTokenCount) ? data.usageMetadata.totalTokenCount : 0;
+      tokenCount += usedTokens;
       requestCount += 1; updateUsage(); typing.remove(); appendMessage("assistant",answer); if (speechReplies) speak(answer);
     } catch (error) {
-      typing.remove(); appendMessage("assistant","Gemini request failed: " + error.message + "\n\nLocal commands and Image mode still work without Gemini.");
+      typing.remove(); appendMessage("assistant","Gemini request failed: " + error.message + "\\n\\nLocal commands and Image mode still work without Gemini.");
     } finally {
       busy = false; $("#jarvisSend").disabled = false; statusLabel.textContent = apiKey ? "GEMINI CONNECTED" : "LOCAL MODE READY";
       if (pendingImage) { pendingImage = null; $("#jarvisAttachment").classList.remove("visible"); $("#jarvisAttachmentPreview").removeAttribute("src"); $("#jarvisAttachmentName").textContent = ""; fileInput.value = ""; }
     }
   }
-
   async function sendMessage(value) {
     const text = String(value || "").trim(); if (!text || busy) return;
     input.value = ""; appendMessage("user",text);
@@ -526,7 +539,7 @@
   });
 
   connectButton.addEventListener("click",function () {
-    if (apiKey) { apiKey = ""; modelName = "gemini-3.5-flash-lite"; contents.splice(0); connected(false); appendMessage("assistant","Gemini disconnected. Local tools and Image mode remain available."); return; }
+    if (apiKey) { apiKey = ""; modelName = "gemini-3.5-flash-lite"; previousInteractionId = ""; connected(false); appendMessage("assistant","Gemini disconnected. Local tools and Image mode remain available."); return; }
     modal.hidden = false; $("#jarvisKey").focus();
   });
   $("#jarvisCancelConnect").addEventListener("click",function () { modal.hidden = true; $("#jarvisKey").value = ""; });
@@ -535,7 +548,7 @@
     e.preventDefault(); const key = $("#jarvisKey").value.trim(), model = $("#jarvisModel").value.trim();
     if (!key) return;
     if (!/^[a-zA-Z0-9._-]+$/.test(model)) { appendMessage("assistant","The model name contains invalid characters."); return; }
-    apiKey = key; modelName = model; $("#jarvisKey").value = ""; modal.hidden = true; connected(true);
+    apiKey = key; if (modelName !== model) previousInteractionId = ""; modelName = model; $("#jarvisKey").value = ""; modal.hidden = true; connected(true);
     appendMessage("assistant","Gemini is connected for this page session. Your key has not been saved. Local commands still run first and use zero Gemini tokens.");
   });
   messages.addEventListener("click",function (e) {
