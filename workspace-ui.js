@@ -298,6 +298,7 @@
   const history = [], apiHistory = [], historyKey = "devblueprint_jarvis_history_v2";
   const learningKey = "devblueprint_jarvis_learning_v1";
 
+  function escapeHtml(value){return String(value==null?"":value).replace(/[&<>"\']/g,function(char){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[char];});}
   const providerConfigs={
     google:{label:"Google Gemini",kind:"google",endpoint:"https://generativelanguage.googleapis.com/v1beta/models/",modelsEndpoint:"https://generativelanguage.googleapis.com/v1beta/models",defaultModel:"gemini-3.5-flash-lite",models:["gemini-3.5-flash-lite","gemini-3.5-flash"]},
     openai:{label:"OpenAI",kind:"chat",endpoint:"https://api.openai.com/v1/chat/completions",modelsEndpoint:"https://api.openai.com/v1/models",defaultModel:"gpt-4.1-mini",models:["gpt-4.1-nano","gpt-4.1-mini","gpt-4.1"]},
