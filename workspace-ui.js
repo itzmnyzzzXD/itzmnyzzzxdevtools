@@ -380,7 +380,7 @@
   }
   function openModelCatalog(){
     modelCatalog.hidden=false;modelTier="budget";
-    $("#jarvisModelCatalog [data-model-tier]").forEach(button=>button.classList.toggle("active",button.dataset.modelTier===modelTier));
+    $$("#jarvisModelCatalog [data-model-tier]").forEach(button=>button.classList.toggle("active",button.dataset.modelTier===modelTier));
     renderModelCatalog();if(!openRouterModels.length)loadOpenRouterCatalog();
     const search=$("#jarvisModelSearch");if(search)search.focus();
   }
