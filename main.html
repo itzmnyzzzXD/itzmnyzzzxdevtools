@@ -230,6 +230,7 @@ h1{font-size:clamp(25px,3vw,37px);line-height:1.07;letter-spacing:-.055em;margin
 }
 @media(max-width:430px){.hero-art{display:none}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-value{font-size:22px}.panel{padding:13px}.run-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.import-field{align-items:stretch;flex-direction:column}.modal{padding:16px}.quick-grid{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body.no-motion *,body.no-motion *:before,body.no-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 </style>
 </head>
 <body>
@@ -376,7 +377,7 @@ h1{font-size:clamp(25px,3vw,37px);line-height:1.07;letter-spacing:-.055em;margin
 <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
  <div class="modal">
   <div class="modal-head"><div><h2 id="settingsTitle">Workspace settings</h2><p>Local preferences for this browser.</p></div><button class="modal-close" data-close="settingsModal" aria-label="Close">×</button></div>
-  <div class="setting-row"><div><strong>Automatic refresh</strong><small>Refresh tracked repositories every 60 seconds while this page is open.</small></div><input type="checkbox" class="toggle" id="autoRefreshToggle" checked></div>
+  <div class="setting-row"><div><strong>Automatic refresh</strong><small>Check for new workflow runs every few minutes while this page is open.</small></div><input type="checkbox" class="toggle" id="autoRefreshToggle" checked></div>
   <div class="setting-row"><div><strong>Animations</strong><small>Use motion effects and animated transitions. Reduced-motion system settings are respected.</small></div><input type="checkbox" class="toggle" id="motionToggle" checked></div>
   <div class="setting-row"><div><strong>Clear local dashboard data</strong><small>Remove tracked repositories, notes and tasks from this browser.</small></div><button class="button small danger" id="clearLocalData">Clear data</button></div>
   <div class="notice">The dashboard uses the public GitHub REST API without a sign-in flow. GitHub may rate-limit anonymous API requests. Your tracked repository list, tasks and notes remain in local browser storage.</div>
@@ -393,7 +394,7 @@ h1{font-size:clamp(25px,3vw,37px);line-height:1.07;letter-spacing:-.055em;margin
  const NOTE_KEY="devverse_notes_v1";
  const SETTINGS_KEY="devverse_settings_v1";
  const DEFAULT_REPO="itzmnyzzzXD/itzmnyzzzxdevtools";
- const state={repos:[],rateRemaining:null,rateReset:null,lastSync:null,runProgress:{},selectedRun:null,selectedRepo:null,focus:{duration:25*60,remaining:25*60,running:false,mode:"focus",timer:null}};
+ const state={repos:[],rateRemaining:null,rateReset:null,lastSync:null,runProgress:{},selectedRun:null,selectedRepo:null,autoRefreshTimer:null,focus:{duration:25*60,remaining:25*60,running:false,mode:"focus",timer:null}};
  const $=id=>document.getElementById(id);
  const safe=(v)=>String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const timeAgo=(value)=>{if(!value)return"—";const ms=Date.now()-new Date(value).getTime();if(!Number.isFinite(ms))return"—";const s=Math.max(0,Math.floor(ms/1000));if(s<60)return s+"s ago";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";return Math.floor(s/86400)+"d ago"};
@@ -650,7 +651,30 @@ h1{font-size:clamp(25px,3vw,37px);line-height:1.07;letter-spacing:-.055em;margin
   $("clearLocalData").addEventListener("click",()=>{if(!confirm("Clear tracked repositories, tasks and notes from this browser?"))return;localStorage.removeItem(REPO_KEY);localStorage.removeItem(TASK_KEY);localStorage.removeItem(NOTE_KEY);state.repos=[];closeModal("settingsModal");renderAll();toast("Local dashboard data cleared.")});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-backdrop.open").forEach(m=>m.classList.remove("open"));if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();showModal("importModal");$("repoUrl").focus()}});
  }
- function saveSettings(){const data={autoRefresh:$("autoRefreshToggle").checked,motion:$("motionToggle").checked};localStorage.setItem(SETTINGS_KEY,JSON.stringify(data));document.body.classList.toggle("no-motion",!data.motion)}
+
+ async function pollRunStatuses(){
+  if(!state.repos.length)return;
+  setApiStatus("POLLING");
+  for(const repo of state.repos){
+   try{
+    const result=await api("/repos/"+encodeURIComponent(repo.owner)+"/"+encodeURIComponent(repo.name)+"/actions/runs?per_page=10");
+    repo.runs=result.workflow_runs||[];
+    const active=(repo.runs||[]).find(run=>run.status==="in_progress"||run.status==="queued");
+    if(active&&!state.runProgress[String(active.id)])await fetchProgress(repo,active);
+   }catch(error){repo.runsError=error.message}
+  }
+  state.lastSync=new Date().toISOString();
+  persistRepos();renderAll();setApiStatus("READY");
+ }
+ function configureAutoRefresh(){
+  clearInterval(state.autoRefreshTimer);
+  const settings=readJson(SETTINGS_KEY,{autoRefresh:true,motion:true});
+  if(settings.autoRefresh===false)return;
+  const intervalMinutes=Math.max(5,Math.ceil(Math.max(1,state.repos.length)/4)*5);
+  state.autoRefreshTimer=setInterval(()=>{if(!document.hidden)pollRunStatuses()},intervalMinutes*60000);
+ }
+
+ function saveSettings(){const data={autoRefresh:$("autoRefreshToggle").checked,motion:$("motionToggle").checked};localStorage.setItem(SETTINGS_KEY,JSON.stringify(data));document.body.classList.toggle("no-motion",!data.motion);configureAutoRefresh()}
  function tickClock(){
   const d=new Date();$("heroDate").textContent=d.toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}).toUpperCase();
  }
@@ -662,8 +686,9 @@ h1{font-size:clamp(25px,3vw,37px);line-height:1.07;letter-spacing:-.055em;margin
   initEvents();initTodos();initFocus();initStudio();tickClock();setInterval(tickClock,30000);
   renderAll();
   for(const repo of state.repos){await refreshRepo(repo,true)}
+  if(new URLSearchParams(window.location.search).get("settings")==="1")showModal("settingsModal");
   const settings=readJson(SETTINGS_KEY,{autoRefresh:true,motion:true});
-  if(settings.autoRefresh!==false)setInterval(()=>{if(!document.hidden&&state.repos.some(r=>(r.runs||[]).some(x=>x.status==="in_progress"||x.status==="queued")))refreshAll()},60000);
+  configureAutoRefresh();
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-(state.lastSync?new Date(state.lastSync).getTime():0)>120000)refreshAll()});
   if(settings.motion===false)document.body.classList.add("no-motion");
  }
