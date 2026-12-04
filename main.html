@@ -746,6 +746,38 @@
     .spec-grid,.tool-grid-blueprint { grid-template-columns:minmax(0,1fr); }
   }
 
+  /* Live site identities, repository delivery feeds and developer utilities. */
+  .launch-tile { display:grid; grid-template-columns:42px minmax(0,1fr); grid-template-rows:auto auto; column-gap:11px; align-items:center; min-height:66px; }
+  .site-icon { grid-row:1 / span 2; width:42px; height:42px; display:grid; place-items:center; position:relative; border-radius:12px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.2); overflow:hidden; transition:transform .28s ease,border-color .28s ease; }
+  .site-icon img { width:26px; height:26px; object-fit:contain; border-radius:6px; position:relative; z-index:1; }
+  .site-icon:after { content:attr(data-initial); position:absolute; inset:0; display:grid; place-items:center; color:#fff; font:800 13px var(--mono); }
+  .site-icon.favicon-loaded:after { display:none; }
+  .launch-title { align-self:end; display:flex; align-items:center; gap:6px; min-width:0; } .launch-url { align-self:start; }
+  .tracked-repo-icon { overflow:hidden; } .tracked-repo-icon img { width:100%; height:100%; object-fit:cover; display:block; border-radius:inherit; }
+  .delivery-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .delivery-column { min-width:0; display:flex; flex-direction:column; gap:9px; }
+  .delivery-heading { color:var(--text-dim); font:700 10px var(--mono); letter-spacing:.08em; } .delivery-list { display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .delivery-row { min-width:0; padding:10px 11px; border:1px solid rgba(255,255,255,.13); border-radius:11px; background:rgba(0,0,0,.16); }
+  .delivery-title { color:#fff; font:700 11px/1.45 var(--mono); overflow-wrap:anywhere; text-decoration:none; } .delivery-title:hover { color:var(--accent); } .delivery-meta { color:var(--text-dim); font:9px/1.5 var(--mono); margin-top:5px; }
+  .api-request-top { display:grid; grid-template-columns:110px minmax(0,1fr) auto; gap:8px; }
+  .api-request-top select,.api-request-top input,.api-editor textarea { min-width:0; width:100%; padding:10px 11px; color:#fff; background:rgba(0,0,0,.24); border:1px solid var(--glass-border); border-radius:10px; font:11px var(--mono); outline:none; }
+  .api-request-top option { background:#073b8b; color:#fff; } .api-editor-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .api-editor { display:flex; flex-direction:column; gap:7px; color:var(--text-dim); font:700 9px var(--mono); letter-spacing:.08em; } .api-editor textarea { min-height:94px; resize:vertical; line-height:1.5; }
+  .api-response-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; } .api-response-meta { display:inline-block; margin-left:10px; color:var(--accent); font:10px var(--mono); }
+  .api-response { max-height:360px; min-height:100px; overflow:auto; padding:12px; border-radius:11px; border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.25); color:#dff9ff; font:10px/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+  .tool-actions { display:flex; flex-wrap:wrap; gap:6px; } .tool-mini .tool-actions button { padding:7px 9px; } .tool-mini input { min-height:34px; } .tool-mini textarea { min-height:88px; line-height:1.5; }
+  .code-output { min-height:90px; max-height:260px; overflow:auto; tab-size:2; } .diff-output { max-height:300px; } .diff-add { color:#a6ffd5; display:block; } .diff-remove { color:#ffd0d0; display:block; } .diff-context { color:rgba(255,255,255,.62); display:block; }
+  .tool-grid-blueprint { grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); align-items:stretch; } .tool-mini { transition:transform .25s ease,border-color .25s ease,background .25s ease; } .tool-mini:focus-within { border-color:rgba(89,224,255,.7); background:rgba(0,0,0,.24); }
+  .card { position:relative; isolation:isolate; transition:transform .35s cubic-bezier(.2,.75,.2,1),border-color .3s ease,box-shadow .35s ease; }
+  .card:before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; opacity:0; pointer-events:none; background:radial-gradient(480px circle at var(--pointer-x,50%) var(--pointer-y,0%),rgba(89,224,255,.12),transparent 62%); transition:opacity .3s ease; }
+  .card:hover { border-color:rgba(150,235,255,.48); box-shadow:0 14px 36px rgba(0,15,55,.2),inset 0 1px 0 rgba(255,255,255,.12); } .card:hover:before { opacity:1; }
+  .scroll-reveal { opacity:0; transform:translate3d(0,25px,0) scale(.985); filter:blur(4px); transition:opacity .72s cubic-bezier(.16,1,.3,1),transform .72s cubic-bezier(.16,1,.3,1),filter .72s cubic-bezier(.16,1,.3,1); }
+  .scroll-reveal.in-view { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); } .no-scroll-reveal .scroll-reveal { opacity:1; transform:none; filter:none; transition:none; }
+  .card-heading .section-icon { transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s ease; } .card:hover .card-heading .section-icon { transform:translateY(-2px) rotate(-4deg); filter:drop-shadow(0 0 7px rgba(89,224,255,.65)); }
+  .launch-tile:hover .site-icon { transform:translateY(-2px) scale(1.05); border-color:rgba(255,255,255,.48); } .github-action-btn:active,.tool-mini button:active,.mini-action:active { transform:scale(.97); }
+  @keyframes blueprintSweep { 0% { background-position:-160% 0; } 100% { background-position:160% 0; } }
+  .workflow-progress span { background-size:200% 100%; } .workflow-row:has(.workflow-state.running) .workflow-progress span { animation:blueprintSweep 2.1s linear infinite; }
+  @media(max-width:700px) { .delivery-grid,.api-editor-grid { grid-template-columns:1fr; } .api-request-top { grid-template-columns:90px minmax(0,1fr); } .api-request-top #apiSendBtn { grid-column:1/-1; } }
+  @media(prefers-reduced-motion:reduce) { .card,.tool-mini,.site-icon,.scroll-reveal,.card-heading .section-icon { transition:none !important; animation:none !important; transform:none !important; filter:none !important; } }
 </style>
 </head>
 <body>
@@ -918,34 +950,38 @@
       </article>
 
       <article class="card span-12 scroll-reveal">
+        <div class="card-head"><span class="card-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM18 3v18M6 6h12"/></svg><span>DELIVERY // PULL REQUESTS & RELEASES</span></span><span class="card-tag" id="deliveryCount">0 PRs · 0 RELEASES</span></div>
+        <div class="delivery-grid">
+          <section class="delivery-column"><div class="delivery-heading">OPEN PULL REQUESTS</div><div class="delivery-list" id="trackedPullStream"><div class="tracker-empty">Import repositories to load open pull requests.</div></div></section>
+          <section class="delivery-column"><div class="delivery-heading">LATEST RELEASES</div><div class="delivery-list" id="trackedReleaseStream"><div class="tracker-empty">Published releases will appear here.</div></div></section>
+        </div>
+      </article>
+
+      <article class="card span-12 scroll-reveal">
+        <div class="card-head"><span class="card-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16M8 5v4m4-4v4m-4 4 2 2 4-4"/></svg><span>API LAB // REQUEST & RESPONSE</span></span><span class="card-tag">BROWSER-NATIVE · NO PROXY</span></div>
+        <div class="api-request-top"><select id="apiMethod" aria-label="HTTP method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select><input id="apiUrl" type="url" value="https://api.github.com/repos/itzmnyzzzXD/itzmnyzzzxdevtools" placeholder="https://api.example.com/endpoint"><button id="apiSendBtn" class="github-action-btn">SEND REQUEST</button></div>
+        <div class="api-editor-grid"><label class="api-editor">HEADERS // JSON<textarea id="apiHeaders" spellcheck="false">{"Accept":"application/vnd.github+json"}</textarea></label><label class="api-editor">BODY // JSON OR TEXT<textarea id="apiBody" spellcheck="false" placeholder='{"name":"example"}'></textarea></label></div>
+        <div class="api-response-head"><div><span class="delivery-heading">RESPONSE</span><span id="apiResponseMeta" class="api-response-meta">No request sent</span></div><div class="tool-actions"><button id="apiCopyResponse">COPY RESPONSE</button><button id="apiCopyCurl">COPY CURL</button></div></div>
+        <pre id="apiResponse" class="api-response">Send a request to inspect HTTP status, duration and response data.</pre>
+        <div class="github-help">Requests run directly from this browser. Some APIs block cross-origin requests (CORS); this tool does not bypass that restriction. Requests are not saved. Do not paste credentials or private tokens into a shared device.</div>
+      </article>
+
+      <article class="card span-12 scroll-reveal">
         <div class="card-head">
           <span class="card-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3z"/></svg><span>DEVELOPER TOOLBOX // QUICK UTILITIES</span></span>
           <span class="card-tag">LOCAL • NO UPLOADS</span>
         </div>
         <div class="tool-grid-blueprint">
-          <div class="tool-mini">
-            <div class="tool-mini-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M8 4H6a2 2 0 0 0-2 2v3a3 3 0 0 1-2 3 3 3 0 0 1 2 3v3a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v3a3 3 0 0 0 2 3 3 3 0 0 0-2 3v3a2 2 0 0 1-2 2h-2"/></svg><span>JSON FORMATTER</span></div>
-            <textarea id="jsonToolInput" placeholder='{"build":"ready","version":1}' spellcheck="false"></textarea>
-            <button id="jsonToolRun">FORMAT JSON</button>
-            <div class="tool-mini-output" id="jsonToolOutput"></div>
-          </div>
-          <div class="tool-mini">
-            <div class="tool-mini-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="m8 12 2 2 6-6M8 7h.01M16 17h.01"/></svg><span>UUID GENERATOR</span></div>
-            <div class="tool-mini-output" id="uuidToolOutput">Generate a new UUID.</div>
-            <button id="uuidToolRun">GENERATE UUID</button>
-          </div>
-          <div class="tool-mini">
-            <div class="tool-mini-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="M12 7v5l-3 2M8 2h8"/></svg><span>TIMESTAMP CONVERTER</span></div>
-            <input id="timestampToolInput" inputmode="numeric" placeholder="Unix timestamp" />
-            <button id="timestampToolRun">CONVERT</button>
-            <div class="tool-mini-output" id="timestampToolOutput"></div>
-          </div>
-          <div class="tool-mini">
-            <div class="tool-mini-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 7h16M4 12h16M4 17h16"/><path d="m8 4-3 3 3 3m8 4 3 3-3 3"/></svg><span>BASE64 ENCODER</span></div>
-            <input id="base64ToolInput" placeholder="Text to encode" />
-            <button id="base64ToolRun">ENCODE</button>
-            <div class="tool-mini-output" id="base64ToolOutput"></div>
-          </div>
+          <div class="tool-mini"><div class="tool-mini-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4H6a2 2 0 0 0-2 2v3a3 3 0 0 1-2 3 3 3 0 0 1 2 3v3a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v3a3 3 0 0 0 2 3 3 3 0 0 0-2 3v3a2 2 0 0 1-2 2h-2"/></svg><span>JSON WORKBENCH</span></div>
+            <textarea id="jsonToolInput" placeholder='{"build":"ready","version":1}' spellcheck="false"></textarea><div class="tool-actions"><button id="jsonToolRun">FORMAT</button><button id="jsonToolMinify">MINIFY</button><button id="jsonToolCopy">COPY</button></div><pre class="tool-mini-output code-output" id="jsonToolOutput">Paste JSON to validate, format, or minify it.</pre></div>
+          <div class="tool-mini"><div class="tool-mini-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 10h16M4 15h9M4 20h7"/><path d="m16 16 2 2 4-4"/></svg><span>JSON → TYPESCRIPT</span></div>
+            <textarea id="tsToolInput" placeholder='{"user":{"id":1,"name":"Ada"},"active":true}' spellcheck="false"></textarea><input id="tsToolName" value="Root" aria-label="Root interface name" placeholder="Interface name"><div class="tool-actions"><button id="tsToolRun">GENERATE TYPES</button><button id="tsToolCopy">COPY</button></div><pre class="tool-mini-output code-output" id="tsToolOutput">Generate TypeScript interfaces from a JSON sample.</pre></div>
+          <div class="tool-mini"><div class="tool-mini-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="m8 9 3 3-3 3m5 0h3"/></svg><span>JWT INSPECTOR</span></div>
+            <textarea id="jwtToolInput" placeholder="Paste a JWT (header.payload.signature)" spellcheck="false"></textarea><div class="tool-actions"><button id="jwtToolRun">DECODE TOKEN</button><button id="jwtToolCopy">COPY</button></div><pre class="tool-mini-output code-output" id="jwtToolOutput">Decodes the header and payload locally. It does not verify the signature.</pre></div>
+          <div class="tool-mini"><div class="tool-mini-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span>URL INSPECTOR</span></div>
+            <input id="urlToolInput" placeholder="https://example.com/path?a=1"><div class="tool-actions"><button id="urlToolRun">INSPECT URL</button><button id="urlToolCopy">COPY</button></div><pre class="tool-mini-output code-output" id="urlToolOutput">Inspect origin, path, query parameters and hash.</pre></div>
+          <div class="tool-mini"><div class="tool-mini-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h7v7H4zM13 13h7v7h-7z"/><path d="m13 4 7 7m-7 0 7-7"/></svg><span>TEXT DIFF</span></div>
+            <textarea id="diffBefore" placeholder="Original text" spellcheck="false"></textarea><textarea id="diffAfter" placeholder="Updated text" spellcheck="false"></textarea><div class="tool-actions"><button id="diffToolRun">COMPARE</button><button id="diffToolCopy">COPY DIFF</button></div><pre class="tool-mini-output code-output diff-output" id="diffToolOutput">Compare two text or configuration versions (up to 250 lines each).</pre></div>
         </div>
       </article>
     </section>
@@ -1051,9 +1087,19 @@
     a.href = safeUrl;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.innerHTML = `<span class="launch-title">${escapeHtml(item.name)}</span>
-                   <span class="launch-url">${escapeHtml(item.url.replace(/^https?:\/\//, ""))}</span>`;
-    launchGrid.appendChild(a);
+    let domain = "";
+    try { if (safeUrl !== "#") domain = new URL(safeUrl).hostname; } catch (e) {}
+    const logo = document.createElement("span"); logo.className = "site-icon";
+    logo.dataset.initial = String(item.name || "?").trim().slice(0,1).toUpperCase();
+    if (domain) {
+      const image = document.createElement("img"); image.alt = ""; image.loading = "lazy"; image.referrerPolicy = "no-referrer";
+      image.src = "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(domain) + "&sz=64";
+      image.addEventListener("load", () => logo.classList.add("favicon-loaded"), { once:true });
+      logo.appendChild(image);
+    }
+    const title = document.createElement("span"); title.className = "launch-title"; title.textContent = item.name;
+    const urlLabel = document.createElement("span"); urlLabel.className = "launch-url"; urlLabel.textContent = String(item.url).replace(/^https?:\/\//, "");
+    a.append(logo, title, urlLabel); launchGrid.appendChild(a);
   });
 
   // Scratchpad Todo List
@@ -1211,6 +1257,7 @@
     renderWorkflowRuns();
     renderProjectSignals();
     renderCommitStream();
+    renderDeliveryStreams();
   }
 
   function parseGitHubRepository(value) {
@@ -1326,17 +1373,20 @@
 
     try {
       const base = "/repos/" + encodeURIComponent(repo.owner) + "/" + encodeURIComponent(repo.name);
-      const [metaResult, runsResult, commitsResult, issuesResult] = await Promise.allSettled([
+      const [metaResult, runsResult, commitsResult, issuesResult, releasesResult, pullsResult] = await Promise.allSettled([
         githubApi(base),
         githubApi(base + "/actions/runs?per_page=8"),
         githubApi(base + "/commits?per_page=6"),
-        githubApi(base + "/issues?state=open&per_page=8&sort=updated")
+        githubApi(base + "/issues?state=open&per_page=8&sort=updated"),
+        githubApi(base + "/releases?per_page=5"),
+        githubApi(base + "/pulls?state=open&per_page=5&sort=updated")
       ]);
 
       if (metaResult.status !== "fulfilled") throw metaResult.reason;
       const meta = metaResult.value;
       repo.meta = {
         description: meta.description,
+        ownerAvatar: meta.owner && meta.owner.avatar_url || "",
         default_branch: meta.default_branch,
         language: meta.language,
         stars: meta.stargazers_count,
@@ -1354,6 +1404,8 @@
       if (issuesResult.status === "fulfilled") {
         repo.issues = (issuesResult.value || []).filter(issue => !issue.pull_request);
       }
+      if (releasesResult.status === "fulfilled") repo.releases = releasesResult.value || [];
+      if (pullsResult.status === "fulfilled") repo.pullRequests = pullsResult.value || [];
 
       repo.lastFetched = new Date().toISOString();
       repo.error = "";
@@ -1442,8 +1494,9 @@
     list.innerHTML = trackedRepos.map(repo => {
       const meta = repo.meta || {};
       const status = repo.error ? "ERROR" : repo.loading ? "SYNCING" : (repo.runs || []).length ? workflowStateLabel(repo.runs[0]) : "NO ACTIONS";
+      const avatar = repo.ownerAvatar ? '<img src="' + escapeHtml(repo.ownerAvatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : escapeHtml(repo.name.slice(0, 1).toUpperCase());
       return '<div class="tracked-repo"><div class="tracked-repo-main"><div class="tracked-repo-icon">' +
-        escapeHtml(repo.name.slice(0, 1).toUpperCase()) + '</div><div style="min-width:0"><div class="tracked-repo-name">' +
+        avatar + '</div><div style="min-width:0"><div class="tracked-repo-name">' +
         escapeHtml(repo.fullName) + '</div><div class="tracked-repo-meta">' +
         escapeHtml(meta.language || "Language n/a") + ' · ★ ' + escapeHtml(meta.stars == null ? "—" : meta.stars) +
         ' · ' + escapeHtml(status) + (repo.error ? " · " + escapeHtml(repo.error) : "") +
@@ -1530,6 +1583,14 @@
       '" target="_blank" rel="noopener noreferrer">OPEN ISSUE ↗</a></div></div>').join("");
   }
 
+  function renderDeliveryStreams() {
+    const pulls = trackedRepos.flatMap(repo => (repo.pullRequests || []).map(item => ({ ...item, _repo: repo.fullName }))).sort((a,b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0)).slice(0,8);
+    const releases = trackedRepos.flatMap(repo => (repo.releases || []).map(item => ({ ...item, _repo: repo.fullName }))).sort((a,b) => new Date(b.published_at || b.created_at || 0) - new Date(a.published_at || a.created_at || 0)).slice(0,8);
+    document.getElementById("deliveryCount").textContent = pulls.length + " PRs · " + releases.length + " RELEASES";
+    document.getElementById("trackedPullStream").innerHTML = pulls.length ? pulls.map(item => '<div class="delivery-row"><a class="delivery-title" href="' + escapeHtml(item.html_url) + '" target="_blank" rel="noopener noreferrer">#' + escapeHtml(item.number) + " · " + escapeHtml(item.title) + '</a><div class="delivery-meta">' + escapeHtml(item._repo) + " · " + escapeHtml(item.user && item.user.login || "contributor") + " · UPDATED " + escapeHtml(relativeTime(item.updated_at)) + '</div></div>').join("") : '<div class="tracker-empty">No open pull requests in the imported repositories.</div>';
+    document.getElementById("trackedReleaseStream").innerHTML = releases.length ? releases.map(item => '<div class="delivery-row"><a class="delivery-title" href="' + escapeHtml(item.html_url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.name || item.tag_name || "Release") + '</a><div class="delivery-meta">' + escapeHtml(item._repo) + " · " + escapeHtml(item.tag_name || "untagged") + " · " + escapeHtml(relativeTime(item.published_at || item.created_at)) + '</div></div>').join("") : '<div class="tracker-empty">No published releases found for the imported repositories.</div>';
+  }
+
   async function openWorkflowDetails(fullName, runId) {
     const repo = findTrackedRepo(fullName);
     if (!repo) return;
@@ -1578,6 +1639,8 @@
       ...repo, runs: Array.isArray(repo.runs) ? repo.runs : [],
       commits: Array.isArray(repo.commits) ? repo.commits : [],
       issues: Array.isArray(repo.issues) ? repo.issues : [],
+      releases: Array.isArray(repo.releases) ? repo.releases : [],
+      pullRequests: Array.isArray(repo.pullRequests) ? repo.pullRequests : [],
       loading: false
     }));
 
@@ -1630,44 +1693,54 @@
     configureTrackedAutoRefresh();
   }
 
-  function initDeveloperTools() {
-    document.getElementById("jsonToolRun").addEventListener("click", () => {
-      try {
-        document.getElementById("jsonToolOutput").textContent =
-          JSON.stringify(JSON.parse(document.getElementById("jsonToolInput").value), null, 2);
-      } catch (error) {
-        document.getElementById("jsonToolOutput").textContent = "JSON ERROR: " + error.message;
-      }
-    });
-    document.getElementById("uuidToolRun").addEventListener("click", () => {
-      const value = window.crypto && crypto.randomUUID ? crypto.randomUUID() :
-        "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
-          const r = Math.random() * 16 | 0;
-          return (c === "x" ? r : (r & 3 | 8)).toString(16);
-        });
-      document.getElementById("uuidToolOutput").textContent = value;
-    });
-    document.getElementById("timestampToolRun").addEventListener("click", () => {
-      const raw = document.getElementById("timestampToolInput").value.trim();
-      if (!/^-?\d+(\.\d+)?$/.test(raw)) {
-        document.getElementById("timestampToolOutput").textContent = "Enter a numeric Unix timestamp.";
-        return;
-      }
-      let numeric = Number(raw);
-      if (Math.abs(numeric) < 100000000000) numeric *= 1000;
-      const date = new Date(numeric);
-      document.getElementById("timestampToolOutput").textContent =
-        Number.isNaN(date.getTime()) ? "Invalid timestamp." : date.toLocaleString();
-    });
-    document.getElementById("base64ToolRun").addEventListener("click", () => {
-      const value = document.getElementById("base64ToolInput").value;
-      const bytes = new TextEncoder().encode(value);
-      let binary = "";
-      bytes.forEach(byte => { binary += String.fromCharCode(byte); });
-      document.getElementById("base64ToolOutput").textContent = btoa(binary);
-    });
+  let lastApiResponse = "";
+  let lastCurlCommand = "";
+  function copyOutput(id) { const value = document.getElementById(id).textContent || ""; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).catch(() => {}); }
+  function jsonToTypeScript(value, rootName) {
+    const declarations = []; const used = new Set();
+    const cleanName = value => String(value || "Generated").replace(/[^a-zA-Z0-9_$]/g, " ").replace(/\s+(.)/g, (_,c) => c.toUpperCase()).replace(/^(.)/, c => c.toUpperCase()).replace(/[^a-zA-Z0-9_$]/g, "") || "Generated";
+    function getType(item, name) {
+      if (item === null) return "null";
+      if (Array.isArray(item)) { if (!item.length) return "unknown[]"; const types = Array.from(new Set(item.map(entry => getType(entry, name + "Item")))); return (types.length > 1 ? "(" + types.join(" | ") + ")" : types[0]) + "[]"; }
+      if (typeof item === "object") { const typeName = cleanName(name); if (!used.has(typeName)) { used.add(typeName); const fields = Object.entries(item).map(([key,child]) => "  " + JSON.stringify(key) + ": " + getType(child, typeName + cleanName(key)) + ";"); declarations.push("export interface " + typeName + " {\n" + fields.join("\n") + "\n}"); } return typeName; }
+      if (typeof item === "string") return "string"; if (typeof item === "number") return "number"; if (typeof item === "boolean") return "boolean"; return "unknown";
+    }
+    getType(value, rootName || "Root"); return declarations.join("\n\n");
   }
-
+  function base64UrlDecode(input) { let value = input.replace(/-/g, "+").replace(/_/g, "/"); while (value.length % 4) value += "="; const binary = atob(value); const bytes = Uint8Array.from(binary, char => char.charCodeAt(0)); return new TextDecoder().decode(bytes); }
+  function initDeveloperTools() {
+    document.getElementById("jsonToolRun").addEventListener("click", () => { try { document.getElementById("jsonToolOutput").textContent = JSON.stringify(JSON.parse(document.getElementById("jsonToolInput").value), null, 2); } catch (error) { document.getElementById("jsonToolOutput").textContent = "JSON ERROR: " + error.message; } });
+    document.getElementById("jsonToolMinify").addEventListener("click", () => { try { document.getElementById("jsonToolOutput").textContent = JSON.stringify(JSON.parse(document.getElementById("jsonToolInput").value)); } catch (error) { document.getElementById("jsonToolOutput").textContent = "JSON ERROR: " + error.message; } });
+    document.getElementById("jsonToolCopy").addEventListener("click", () => copyOutput("jsonToolOutput"));
+    document.getElementById("tsToolRun").addEventListener("click", () => { try { document.getElementById("tsToolOutput").textContent = jsonToTypeScript(JSON.parse(document.getElementById("tsToolInput").value), document.getElementById("tsToolName").value || "Root"); } catch (error) { document.getElementById("tsToolOutput").textContent = "JSON ERROR: " + error.message; } });
+    document.getElementById("tsToolCopy").addEventListener("click", () => copyOutput("tsToolOutput"));
+    document.getElementById("jwtToolRun").addEventListener("click", () => { const output = document.getElementById("jwtToolOutput"); try { const parts = document.getElementById("jwtToolInput").value.trim().split("."); if (parts.length !== 3) throw new Error("A JWT must contain three dot-separated parts."); const header = JSON.parse(base64UrlDecode(parts[0])); const payload = JSON.parse(base64UrlDecode(parts[1])); const exp = payload.exp ? new Date(Number(payload.exp) * 1000).toLocaleString() : "Not present"; output.textContent = "HEADER\n" + JSON.stringify(header,null,2) + "\n\nPAYLOAD\n" + JSON.stringify(payload,null,2) + "\n\nEXPIRES\n" + exp + "\n\nSIGNATURE\n" + parts[2].length + " encoded characters. Signature NOT verified."; } catch (error) { output.textContent = "JWT ERROR: " + error.message; } });
+    document.getElementById("jwtToolCopy").addEventListener("click", () => copyOutput("jwtToolOutput"));
+    document.getElementById("urlToolRun").addEventListener("click", () => { const output = document.getElementById("urlToolOutput"); try { const url = new URL(document.getElementById("urlToolInput").value.trim()); const params = Array.from(url.searchParams.entries()).map(([key,value]) => "  " + key + " = " + value).join("\n") || "  (none)"; output.textContent = "ORIGIN\n" + url.origin + "\n\nPROTOCOL\n" + url.protocol + "\n\nHOST\n" + url.host + "\n\nPATH\n" + url.pathname + "\n\nQUERY PARAMETERS\n" + params + "\n\nHASH\n" + (url.hash || "(none)"); } catch (error) { output.textContent = "URL ERROR: Enter a valid absolute URL."; } });
+    document.getElementById("urlToolCopy").addEventListener("click", () => copyOutput("urlToolOutput"));
+    document.getElementById("diffToolRun").addEventListener("click", () => { const before = document.getElementById("diffBefore").value.split("\n"); const after = document.getElementById("diffAfter").value.split("\n"); const output = document.getElementById("diffToolOutput"); if (before.length > 250 || after.length > 250) { output.textContent = "Diff is limited to 250 lines per side to keep the browser responsive."; return; } const dp = Array.from({length:before.length+1}, () => new Uint16Array(after.length+1)); for (let i=before.length-1;i>=0;i--) for (let j=after.length-1;j>=0;j--) dp[i][j] = before[i]===after[j] ? dp[i+1][j+1]+1 : Math.max(dp[i+1][j],dp[i][j+1]); const rows=[]; let i=0,j=0; while (i<before.length || j<after.length) { if (i<before.length && j<after.length && before[i]===after[j]) { rows.push({kind:"context",text:"  "+before[i]});i++;j++; } else if (j<after.length && (i>=before.length || dp[i][j+1]>=dp[i+1][j])) rows.push({kind:"add",text:"+ "+after[j++]}); else rows.push({kind:"remove",text:"- "+before[i++]}); } output.innerHTML = rows.map(row => '<span class="diff-' + row.kind + '">' + escapeHtml(row.text) + '</span>').join(""); output.dataset.plain = rows.map(row => row.text).join("\n"); });
+    document.getElementById("diffToolCopy").addEventListener("click", () => { const output=document.getElementById("diffToolOutput"); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(output.dataset.plain || output.textContent).catch(() => {}); });
+    document.getElementById("apiSendBtn").addEventListener("click", sendApiRequest);
+    document.getElementById("apiCopyResponse").addEventListener("click", () => { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastApiResponse).catch(() => {}); });
+    document.getElementById("apiCopyCurl").addEventListener("click", () => { if (navigator.clipboard && navigator.clipboard.writeText && lastCurlCommand) navigator.clipboard.writeText(lastCurlCommand).catch(() => {}); });
+  }
+  async function sendApiRequest() {
+    const button=document.getElementById("apiSendBtn"), output=document.getElementById("apiResponse"), meta=document.getElementById("apiResponseMeta");
+    const method=document.getElementById("apiMethod").value, body=document.getElementById("apiBody").value;
+    let url,headers;
+    try { url=new URL(document.getElementById("apiUrl").value.trim()); if (!["http:","https:"].includes(url.protocol)) throw new Error("Only HTTP and HTTPS URLs are supported."); } catch(error) { output.textContent="REQUEST ERROR: "+error.message; return; }
+    try { headers=JSON.parse(document.getElementById("apiHeaders").value || "{}"); if (!headers || Array.isArray(headers) || typeof headers!=="object") throw new Error("Headers must be a JSON object."); } catch(error) { output.textContent="HEADERS ERROR: "+error.message; return; }
+    const options={method,headers,mode:"cors",credentials:"omit",redirect:"follow"};
+    if (body && !["GET","HEAD"].includes(method)) options.body=body;
+    if (options.body && !Object.keys(headers).some(key=>key.toLowerCase()==="content-type")) headers["Content-Type"]="application/json";
+    const shellQuote=value => "'" + String(value).replace(/'/g, "'\\''") + "'";
+    lastCurlCommand="curl -X "+method+" "+shellQuote(url.href)+Object.entries(headers).map(([key,value])=>" -H "+shellQuote(key+": "+value)).join("")+(options.body?" --data "+shellQuote(options.body):"");
+    button.disabled=true;button.textContent="SENDING…";meta.textContent="Request in progress";output.textContent="Waiting for response…";
+    const started=performance.now(),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
+    try { const response=await fetch(url.href,{...options,signal:controller.signal}); const raw=await response.text(); const elapsed=Math.round(performance.now()-started); let formatted=raw; try { formatted=JSON.stringify(JSON.parse(raw),null,2); } catch(e) {} lastApiResponse=formatted; meta.textContent=response.status+" "+response.statusText+" · "+elapsed+" ms · "+raw.length+" chars"; output.textContent=formatted.slice(0,50000)+(formatted.length>50000?"\n\n[Response truncated at 50,000 characters]":""); output.dataset.plain=lastApiResponse; }
+    catch(error) { const elapsed=Math.round(performance.now()-started); const message=error.name==="AbortError"?"Request timed out after 20 seconds.":error.message+". The server may block browser requests with CORS."; lastApiResponse=message;meta.textContent="FAILED · "+elapsed+" ms";output.textContent="REQUEST FAILED: "+message; }
+    finally { clearTimeout(timeout);button.disabled=false;button.textContent="SEND REQUEST"; }
+  }
   function applyWorkspacePreferences() {
     document.body.classList.toggle("no-scroll-reveal", !preferences.revealAnimations);
     document.body.classList.toggle("hide-grid", !preferences.showGrid);
@@ -1683,8 +1756,15 @@
   function initScrollAnimations() {
     document.querySelectorAll(".card, .section-intro").forEach((element, index) => {
       element.classList.add("scroll-reveal");
-      element.style.transitionDelay = (index % 3) * 65 + "ms";
+      element.style.transitionDelay = (index % 4) * 75 + "ms";
     });
+    if (window.matchMedia("(hover:hover) and (pointer:fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll(".card").forEach(card => card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--pointer-x", (event.clientX - rect.left) + "px");
+        card.style.setProperty("--pointer-y", (event.clientY - rect.top) + "px");
+      }));
+    }
     if (!preferences.revealAnimations || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.querySelectorAll(".scroll-reveal").forEach(element => element.classList.add("in-view"));
     } else if ("IntersectionObserver" in window) {
