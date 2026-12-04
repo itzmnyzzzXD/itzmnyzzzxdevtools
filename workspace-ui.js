@@ -149,6 +149,7 @@
     'body.jarvis-active .jarvis-shell{min-height:100dvh!important;padding:16px!important}',
     '@media(max-width:700px){body.jarvis-active .jarvis-shell{padding:10px!important}}',
   ].join("\n");
+  style.textContent += "\n\n    .jarvis-setup-card,.jarvis-recommendation-card{position:relative;z-index:1;padding:18px;border:1px solid rgba(255,255,255,.17);border-radius:17px;background:rgba(255,255,255,.035)}\n    .jarvis-setup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}\n    .jarvis-setup-field{display:block;min-width:0}.jarvis-setup-field span{display:block;margin-bottom:7px;color:rgba(255,255,255,.55);font:8px ui-monospace,monospace;letter-spacing:.13em}\n    .jarvis-setup-field input,.jarvis-setup-field select,.jarvis-setup-field textarea,.jarvis-library-toolbar input{width:100%;min-width:0;padding:11px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:#080808;color:#fff;font:11px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;outline:none}\n    .jarvis-setup-field textarea{resize:vertical}.jarvis-setup-field input:focus,.jarvis-setup-field select:focus,.jarvis-setup-field textarea:focus,.jarvis-library-toolbar input:focus{border-color:#fff}\n    .jarvis-setup-wide{margin-top:14px}.jarvis-setup-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.jarvis-setup-actions>span,.jarvis-library-note{max-width:570px;color:rgba(255,255,255,.45);font:9px/1.6 ui-monospace,monospace}\n    .jarvis-setup-primary,.jarvis-approve-bar button{min-height:39px;padding:0 14px;border:1px solid #fff;border-radius:9px;background:#fff;color:#000;font:800 9px ui-monospace,monospace;cursor:pointer}\n    .jarvis-setup-primary:disabled,.jarvis-approve-bar button:disabled{opacity:.35;cursor:not-allowed}\n    .jarvis-recommendations{min-height:90px;color:rgba(255,255,255,.8);font:11px/1.8 -apple-system,BlinkMacSystemFont,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}\n    .jarvis-library-toolbar{display:flex;gap:8px}.jarvis-library-toolbar input{flex:1}.jarvis-library-toolbar button,.jarvis-model-entry button{min-height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.3);border-radius:9px;background:#080808;color:#fff;font:8px ui-monospace,monospace;cursor:pointer}\n    .jarvis-ui-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}\n    .jarvis-ui-card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:#050505}\n    .jarvis-ui-card-head{display:flex;align-items:center;gap:8px;padding:11px 12px}.jarvis-ui-card-head input{accent-color:#fff}\n    .jarvis-ui-card-head strong{font:700 10px ui-monospace,monospace;color:#fff}.jarvis-ui-card-head small{margin-left:auto;color:rgba(255,255,255,.42);font:8px ui-monospace,monospace}\n    .jarvis-ui-preview{height:115px;margin:0 11px 10px;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:linear-gradient(140deg,#181818,#050505);display:flex;align-items:center;justify-content:center;gap:8px}\n    .jarvis-preview-block{display:block;border:1px solid rgba(255,255,255,.23);border-radius:7px;background:linear-gradient(140deg,#303030,#101010)}\n    .jarvis-preview-sidebar{width:28%;height:86%}.jarvis-preview-main{flex:1;height:86%;display:flex;flex-direction:column;gap:7px;padding:8px}\n    .jarvis-preview-line{height:7px;width:70%;border-radius:8px;background:rgba(255,255,255,.65)}.jarvis-preview-line.short{width:40%;opacity:.5}\n    .jarvis-preview-stat{width:31%;height:62px;border:1px solid rgba(255,255,255,.3);border-radius:9px;background:linear-gradient(145deg,#303030,#080808)}\n    .jarvis-preview-input{width:90%;height:30px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:#0b0b0b}\n    .jarvis-ui-card p{padding:0 12px;color:rgba(255,255,255,.58);font:9px/1.55 -apple-system,BlinkMacSystemFont,sans-serif}\n    .jarvis-ui-card details{margin:10px 12px}.jarvis-ui-card summary{color:#fff;font:8px ui-monospace,monospace;cursor:pointer}\n    .jarvis-ui-card pre{max-height:180px;overflow:auto;padding:9px;margin-top:8px;border:1px solid rgba(255,255,255,.13);border-radius:8px;background:#000;color:#eee;font:8px/1.55 ui-monospace,monospace;white-space:pre-wrap}\n    .jarvis-ui-card a{display:inline-block;margin:0 12px 12px;color:#fff;font:8px ui-monospace,monospace}\n    .jarvis-approve-bar{position:sticky;bottom:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(0,0,0,.94);backdrop-filter:blur(16px)}\n    .jarvis-approve-bar span{color:rgba(255,255,255,.7);font:9px ui-monospace,monospace}.jarvis-library-note{max-width:none}\n    .jarvis-provider-form{max-height:min(90dvh,820px);overflow:auto}.jarvis-provider-hint{margin-top:7px;color:rgba(255,255,255,.48);font:8px/1.55 ui-monospace,monospace}\n    .jarvis-model-entry{display:flex;align-items:center;gap:7px}.jarvis-model-entry .jarvis-key-input{flex:1}\n    .jarvis-modal-actions a{color:#fff}.jarvis-model-catalog{z-index:700}.jarvis-catalog-card{width:min(900px,100%);max-height:90dvh;overflow:auto}\n    .jarvis-catalog-top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.jarvis-catalog-top h2{margin-top:7px;font-size:23px}.jarvis-catalog-top p{max-width:620px}\n    .jarvis-catalog-top>button{width:34px;height:34px;border:1px solid rgba(255,255,255,.3);border-radius:9px;background:#090909;color:#fff;font-size:22px;cursor:pointer}\n    .jarvis-model-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 10px}.jarvis-model-tabs button{min-height:32px;padding:0 10px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:#090909;color:#fff;font:8px ui-monospace,monospace;cursor:pointer}\n    .jarvis-model-tabs button.active{background:#fff;color:#000;border-color:#fff}\n    .jarvis-model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}\n    .jarvis-model-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:#070707}\n    .jarvis-model-main{min-width:0}.jarvis-model-main strong,.jarvis-model-main small,.jarvis-model-main span{display:block;overflow-wrap:anywhere}.jarvis-model-main strong{color:#fff;font:700 9px ui-monospace,monospace}.jarvis-model-main small,.jarvis-model-main span{margin-top:4px;color:rgba(255,255,255,.5);font:7px/1.5 ui-monospace,monospace}\n    .jarvis-model-row button{flex:none;min-height:30px;padding:0 8px;border:1px solid #fff;border-radius:7px;background:#fff;color:#000;font:8px ui-monospace,monospace;cursor:pointer}\n    @media(max-width:700px){.jarvis-setup-grid,.jarvis-ui-grid,.jarvis-model-grid{grid-template-columns:1fr}.jarvis-setup-actions,.jarvis-library-toolbar{align-items:stretch;flex-direction:column}.jarvis-setup-primary,.jarvis-library-toolbar button{width:100%}.jarvis-approve-bar{align-items:stretch;flex-direction:column}.jarvis-model-row{align-items:flex-start}.jarvis-model-row button{align-self:center}}\n";
   document.head.appendChild(style);
   const adaptiveStyle = document.createElement("style");
   adaptiveStyle.id = "jarvisAdaptiveStyles";
@@ -184,6 +185,7 @@
     '<span class="jarvis-context-chip" id="jarvisIntentPill">AUTO / READY</span>',
     '<button class="jarvis-top-action" id="jarvisToolsToggle" type="button" aria-expanded="false">TOOLS +</button>',
     '<button class="jarvis-top-action" id="jarvisConnect" type="button">CONNECT AI</button>',
+    '<button class="jarvis-top-action" id="jarvisOpenModels" type="button">MODELS</button>',
     '<button class="jarvis-top-action" id="jarvisSwitchMode" type="button">WORKSPACE</button>',
     '<div class="jarvis-tools-pop" id="jarvisToolsPop"><div class="jarvis-tools-head"><span>WORKSPACE SHORTCUTS</span><span>LOCAL · NO AI TOKENS</span></div><div class="jarvis-tools-grid">',
     '<button class="jarvis-tool-link" data-tool-action="tasks"><strong>Scratchpad</strong><small>View or add your tasks</small></button>',
@@ -206,6 +208,8 @@
     '<button class="jarvis-rail-button" type="button" data-jarvis-destination="hub" aria-label="Command center"><span class="jarvis-rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>HUB</span><small>02</small></button>',
     '<button class="jarvis-rail-button" type="button" data-jarvis-destination="memory" aria-label="Personalization"><span class="jarvis-rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3M23 12h-3M12 23v-3M1 12h3"/></svg></span><span>MEMORY</span><small>03</small></button>',
     '<button class="jarvis-rail-button" type="button" data-jarvis-destination="signals" aria-label="Activity"><span class="jarvis-rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-7 5 14 3-7h6"/></svg></span><span>SIGNALS</span><small>04</small></button>',
+    '<button class="jarvis-rail-button" type="button" data-jarvis-destination="assistant" aria-label="AI assistant"><span class="jarvis-rail-icon">AI</span><span>ASSIST</span><small>05</small></button>',
+    '<button class="jarvis-rail-button" type="button" data-jarvis-destination="ui-library" aria-label="UI library"><span class="jarvis-rail-icon">UI</span><span>LIBRARY</span><small>06</small></button>',
     '<span class="jarvis-rail-bottom">SYS<br>ONLINE</span></nav><div class="jarvis-deck" id="jarvisDeck" tabindex="0" aria-label="Jarvis panels; scroll horizontally">',
     '<section class="jarvis-panel jarvis-panel-chat" data-jarvis-panel="chat"><main class="jarvis-chat"><div class="jarvis-chat-head"><div><div class="jarvis-section-title" id="jarvisPanelTitle">CHAT // READY</div><div class="jarvis-section-sub" id="jarvisPanelSubtitle">Ask something, or use a local command.</div></div><div class="jarvis-usage" id="jarvisUsage">0 AI requests · 0 tokens</div></div>',
     '<div class="jarvis-messages" id="jarvisMessages" aria-live="polite"><div class="jarvis-welcome" id="jarvisWelcome"><div class="jarvis-welcome-kicker">SYSTEM READY / LOCAL ROUTER ACTIVE</div><h2>What are we working on?</h2><p>One prompt bar for chat, image search and creating things. Existing workspace tools run directly without calling Gemini.</p><div class="jarvis-suggestions"><button class="jarvis-suggestion" type="button" data-prompt="Show my tasks">Show my tasks</button><button class="jarvis-suggestion" type="button" data-prompt="Help me plan a project">Plan a project</button><button class="jarvis-suggestion" type="button" data-prompt="Review this code and find bugs">Review code</button><button class="jarvis-suggestion" type="button" data-prompt="Explain this concept step by step">Learn a concept</button><button class="jarvis-suggestion" type="button" data-prompt="Open the GitHub tracker">Open GitHub tracker</button><button class="jarvis-suggestion" type="button" data-prompt="Format JSON: {&quot;ready&quot;:true,&quot;version&quot;:1}">Format JSON locally</button><button class="jarvis-suggestion" type="button" data-prompt="What tools are available?">What tools are available?</button></div></div></div>',
@@ -241,6 +245,27 @@
     '<div class="jarvis-section-row"><div><div class="jarvis-micro-label">RECENT PATTERNS</div><h3>What you have been doing</h3></div><span class="jarvis-subtle">NO PROMPT LOG</span></div>',
     '<div id="jarvisRecentPatterns" class="jarvis-recent-patterns"><div class="jarvis-empty-state">No activity recorded yet.</div></div>',
     '<div class="jarvis-signal-note"><span>◈</span><p>Signals are summarized locally. This panel never displays or stores the text of your prompts.</p></div></div></section>',
+    '<section class="jarvis-panel jarvis-panel-assistant" data-jarvis-panel="assistant"><div class="jarvis-panel-scroll">',
+    '<div class="jarvis-panel-eyebrow">04 / PROJECT TRIAGE</div><div class="jarvis-panel-heading"><div><h2>AI assistant</h2><p>Describe the issue. Jarvis can inspect a public GitHub repository and return a prioritized repair plan.</p></div><span class="jarvis-live-pill"><i></i> JARVIS POWERED</span></div>',
+    '<form id="jarvisProblemForm" class="jarvis-setup-card"><div class="jarvis-setup-grid">',
+    '<label class="jarvis-setup-field"><span>WHAT NEEDS WORK?</span><select id="jarvisProblemType" required><option value="bug">Bug or error</option><option value="build">Build / deployment failure</option><option value="ui">UI / UX redesign</option><option value="performance">Performance issue</option><option value="feature">Add a feature</option><option value="review">Full code review</option><option value="accessibility">Accessibility review</option><option value="other">Something else</option></select></label>',
+    '<label class="jarvis-setup-field"><span>GITHUB REPOSITORY URL</span><input id="jarvisRepoUrl" type="url" placeholder="https://github.com/owner/repository" autocomplete="url"></label>',
+    '<label class="jarvis-setup-field"><span>BRANCH</span><input id="jarvisRepoBranch" value="main" placeholder="main"></label>',
+    '<label class="jarvis-setup-field"><span>TECH STACK</span><input id="jarvisTechStack" placeholder="e.g. HTML, CSS, JavaScript, React, Swift"></label>',
+    '</div><label class="jarvis-setup-field jarvis-setup-wide"><span>DESCRIBE THE PROBLEM OR GOAL</span><textarea id="jarvisProblemDetails" rows="5" required placeholder="What is broken? What should happen instead? Paste errors or describe the feature."></textarea></label>',
+    '<div class="jarvis-setup-actions"><span>Public GitHub repositories can be inspected without a token. Private repositories need files pasted into the chat.</span><button type="submit" class="jarvis-setup-primary" id="jarvisDiagnose">ANALYSE WITH JARVIS ↗</button></div></form>',
+    '<div class="jarvis-recommendation-card"><div class="jarvis-section-row"><div><div class="jarvis-micro-label">DIAGNOSIS OUTPUT</div><h3>Recommended fixes</h3></div><span class="jarvis-subtle">REVIEW BEFORE APPLYING</span></div><div id="jarvisRecommendations" class="jarvis-recommendations">Your diagnosis and prioritized recommendations will appear here. Jarvis will not modify repository files automatically.</div></div>',
+    '</div></section>',
+    '<section class="jarvis-panel jarvis-panel-ui-library" data-jarvis-panel="ui-library"><div class="jarvis-panel-scroll">',
+    '<div class="jarvis-panel-eyebrow">05 / COMPONENT DISCOVERY</div><div class="jarvis-panel-heading"><div><h2>UI library</h2><p>Browse starter patterns and public UI repositories. Inspect previews and source links, select multiple references, then approve them for Jarvis.</p></div><span class="jarvis-live-pill"><i></i> SOURCE-LINKED</span></div>',
+    '<div class="jarvis-library-toolbar"><input id="jarvisUILibrarySearch" type="search" placeholder="Search cards, navigation, forms, dashboards…"><button id="jarvisUISearchGitHub" type="button">SEARCH GITHUB ↗</button></div>',
+    '<div class="jarvis-section-row"><div><div class="jarvis-micro-label">STARTER PATTERNS</div><h3>Components with source code</h3></div><span class="jarvis-subtle">SELECT ONE OR MANY</span></div>',
+    '<div id="jarvisUILibraryGrid" class="jarvis-ui-grid"></div>',
+    '<div class="jarvis-section-row"><div><div class="jarvis-micro-label">COMMUNITY SOURCES</div><h3>GitHub UI references</h3></div><span class="jarvis-subtle">LIVE SEARCH</span></div>',
+    '<div id="jarvisRemoteUIResults" class="jarvis-ui-grid"><div class="jarvis-empty-state">Search GitHub to discover public UI projects with repository previews and source links.</div></div>',
+    '<div class="jarvis-approve-bar"><span id="jarvisUISelectionCount">0 references selected</span><button id="jarvisApproveUI" type="button" disabled>APPROVE SELECTED → SEND TO JARVIS</button></div>',
+    '<p class="jarvis-library-note">Approval sends selected code snippets and source URLs into Jarvis as implementation guidance. It does not write files or commit changes.</p>',
+    '</div></section>',
     '</div></div>'  ].join("");
   workspace.appendChild(jarvis);
 
@@ -255,16 +280,113 @@
   const modal = document.createElement("div");
   modal.className = "jarvis-modal";
   modal.hidden = true;
-  modal.innerHTML = '<form class="jarvis-modal-card" id="jarvisConnectForm"><h2>Connect Google AI Studio</h2><p>Paste a Gemini API key from Google AI Studio. The key stays in this page memory and is not written to local storage.</p><label class="jarvis-key-label" for="jarvisKey">GEMINI API KEY</label><input class="jarvis-key-input" id="jarvisKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key" required><label class="jarvis-key-label" for="jarvisModel">TEXT MODEL</label><input class="jarvis-key-input" id="jarvisModel" type="text" value="gemini-3.5-flash-lite" autocomplete="off" spellcheck="false"><p class="jarvis-modal-note">This is a static website, so the key is visible to the browser while requests run. Do not use a key with billing enabled on a public site. AI Studio free-tier models still have rate limits.</p><div class="jarvis-modal-actions"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">GET API KEY ↗</a><button type="button" id="jarvisCancelConnect">CANCEL</button><button class="primary" type="submit">CONNECT</button></div></form>';
+  modal.innerHTML = '<form class="jarvis-modal-card jarvis-provider-form" id="jarvisConnectForm"><div class="jarvis-panel-eyebrow">PROVIDER CONNECTION</div><h2>Connect an AI provider</h2><p>Choose a provider, add your API key, and select a model. Keys stay in page memory only. A static website cannot hide keys from browser developer tools.</p><label class="jarvis-key-label" for="jarvisProviderSelect">PROVIDER</label><select class="jarvis-key-input" id="jarvisProviderSelect"><option value="google">Google Gemini</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic Claude</option><option value="groq">Groq</option><option value="openrouter">OpenRouter · multiple model providers</option><option value="deepseek">DeepSeek</option><option value="mistral">Mistral</option><option value="together">Together AI</option><option value="cerebras">Cerebras</option><option value="fireworks">Fireworks AI</option><option value="xai">xAI</option><option value="perplexity">Perplexity</option></select><label class="jarvis-key-label" for="jarvisModel">MODEL ID</label><div class="jarvis-model-entry"><input class="jarvis-key-input" id="jarvisModel" type="text" list="jarvisModelOptions" value="gemini-3.5-flash-lite" autocomplete="off" spellcheck="false"><datalist id="jarvisModelOptions"></datalist><button type="button" id="jarvisLoadModels">LOAD MODELS</button></div><p id="jarvisModelHelp" class="jarvis-provider-hint">Load model IDs where supported, or enter the exact model ID from the provider.</p><label class="jarvis-key-label" for="jarvisKey">API KEY</label><input class="jarvis-key-input" id="jarvisKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your provider API key" required><p class="jarvis-modal-note">Do not paste a key into GitHub or a public issue. Browser-based requests expose your key to anyone using this webpage. For a public production app, move provider calls to a secured backend. Free tiers and rate limits vary.</p><div class="jarvis-modal-actions"><button type="button" id="jarvisBrowseModels">MODEL PRICING ↗</button><a href="https://aistudio.google.com/app/apikey" id="jarvisProviderKeyLink" target="_blank" rel="noopener noreferrer">GET API KEY ↗</a><button type="button" id="jarvisCancelConnect">CANCEL</button><button class="primary" type="submit">CONNECT</button></div></form>';
   document.body.appendChild(modal);
+
+  const modelCatalog = document.createElement("div");
+  modelCatalog.className = "jarvis-modal jarvis-model-catalog";
+  modelCatalog.id = "jarvisModelCatalog";
+  modelCatalog.hidden = true;
+  modelCatalog.innerHTML = '<div class="jarvis-modal-card jarvis-catalog-card"><div class="jarvis-catalog-top"><div><div class="jarvis-panel-eyebrow">MODEL EXPLORER</div><h2>Choose by cost and capability</h2><p>Live OpenRouter model prices. Costs are USD per 1 million input and output tokens and may change.</p></div><button type="button" id="jarvisCloseModelCatalog" aria-label="Close model explorer">×</button></div><div class="jarvis-model-tabs"><button type="button" data-model-tier="budget" class="active">LOWEST COST</button><button type="button" data-model-tier="balanced">BALANCED</button><button type="button" data-model-tier="premium">PREMIUM</button><button type="button" data-model-tier="live">ALL LIVE MODELS</button></div><input id="jarvisModelSearch" class="jarvis-key-input" type="search" placeholder="Search model or provider…"><div id="jarvisModelCatalogStatus" class="jarvis-provider-hint">Loading live model pricing…</div><div id="jarvisModelCatalogResults" class="jarvis-model-grid"></div><div class="jarvis-modal-actions"><a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">OPEN MODEL DIRECTORY ↗</a><button type="button" id="jarvisCloseModelCatalogSecondary">CLOSE</button></div></div>';
+  document.body.appendChild(modelCatalog);
 
   const input = $("#jarvisInput"), messages = $("#jarvisMessages"), connectButton = $("#jarvisConnect");
   const statusLabel = $("#jarvisStatus"), usageLabel = $("#jarvisUsage"), toolsPop = $("#jarvisToolsPop"), toolsToggle = $("#jarvisToolsToggle");
   const modeHelp = $("#jarvisModeHelp"), fileInput = $("#jarvisFile"), attachment = $("#jarvisAttachment");
-  let apiKey = "", modelName = "gemini-3.5-flash-lite", currentMode = "chat", busy = false, pendingImage = null, recognition = null;
+  let apiKey = "", providerId = "google", modelName = "gemini-3.5-flash-lite", currentMode = "chat", busy = false, pendingImage = null, recognition = null, pendingPrompt = "", assistantReviewActive = false;
   let requestCount = 0, tokenCount = 0, speechReplies = false;
   const history = [], apiHistory = [], historyKey = "devblueprint_jarvis_history_v2";
   const learningKey = "devblueprint_jarvis_learning_v1";
+
+  const providerConfigs={
+    google:{label:"Google Gemini",kind:"google",endpoint:"https://generativelanguage.googleapis.com/v1beta/models/",modelsEndpoint:"https://generativelanguage.googleapis.com/v1beta/models",defaultModel:"gemini-3.5-flash-lite",models:["gemini-3.5-flash-lite","gemini-3.5-flash"]},
+    openai:{label:"OpenAI",kind:"chat",endpoint:"https://api.openai.com/v1/chat/completions",modelsEndpoint:"https://api.openai.com/v1/models",defaultModel:"gpt-4.1-mini",models:["gpt-4.1-nano","gpt-4.1-mini","gpt-4.1"]},
+    anthropic:{label:"Anthropic Claude",kind:"anthropic",endpoint:"https://api.anthropic.com/v1/messages",modelsEndpoint:"https://api.anthropic.com/v1/models",defaultModel:"claude-sonnet-4-5",models:["claude-3-5-haiku-latest","claude-sonnet-4-5","claude-opus-4-5"]},
+    groq:{label:"Groq",kind:"chat",endpoint:"https://api.groq.com/openai/v1/chat/completions",modelsEndpoint:"https://api.groq.com/openai/v1/models",defaultModel:"openai/gpt-oss-20b",models:["openai/gpt-oss-20b","openai/gpt-oss-120b"]},
+    openrouter:{label:"OpenRouter",kind:"chat",endpoint:"https://openrouter.ai/api/v1/chat/completions",modelsEndpoint:"https://openrouter.ai/api/v1/models",defaultModel:"",models:[]},
+    deepseek:{label:"DeepSeek",kind:"chat",endpoint:"https://api.deepseek.com/chat/completions",modelsEndpoint:"https://api.deepseek.com/models",defaultModel:"deepseek-chat",models:["deepseek-chat","deepseek-reasoner"]},
+    mistral:{label:"Mistral",kind:"chat",endpoint:"https://api.mistral.ai/v1/chat/completions",modelsEndpoint:"https://api.mistral.ai/v1/models",defaultModel:"mistral-small-latest",models:["mistral-small-latest","mistral-large-latest"]},
+    together:{label:"Together AI",kind:"chat",endpoint:"https://api.together.xyz/v1/chat/completions",modelsEndpoint:"https://api.together.xyz/v1/models",defaultModel:"meta-llama/Llama-3.3-70B-Instruct-Turbo",models:["meta-llama/Llama-3.3-70B-Instruct-Turbo"]},
+    cerebras:{label:"Cerebras",kind:"chat",endpoint:"https://api.cerebras.ai/v1/chat/completions",modelsEndpoint:"https://api.cerebras.ai/v1/models",defaultModel:"gpt-oss-120b",models:["gpt-oss-120b"]},
+    fireworks:{label:"Fireworks AI",kind:"chat",endpoint:"https://api.fireworks.ai/inference/v1/chat/completions",modelsEndpoint:"https://api.fireworks.ai/inference/v1/models",defaultModel:"accounts/fireworks/models/llama-v3p3-70b-instruct",models:["accounts/fireworks/models/llama-v3p3-70b-instruct"]},
+    xai:{label:"xAI",kind:"chat",endpoint:"https://api.x.ai/v1/chat/completions",modelsEndpoint:"https://api.x.ai/v1/models",defaultModel:"grok-3-mini",models:["grok-3-mini","grok-3"]},
+    perplexity:{label:"Perplexity",kind:"chat",endpoint:"https://api.perplexity.ai/chat/completions",modelsEndpoint:"",defaultModel:"sonar",models:["sonar","sonar-pro"]}
+  };
+  function fillProviderModels(id){
+    const config=providerConfigs[id]||providerConfigs.google,model=$("#jarvisModel"),list=$("#jarvisModelOptions");
+    if(model){model.value=config.defaultModel||"";model.placeholder=config.defaultModel||"Load models or enter an exact ID";}
+    if(list)list.innerHTML=(config.models||[]).map(name=>'<option value="'+escapeHtml(name)+'"></option>').join("");
+    const help=$("#jarvisModelHelp");if(help)help.textContent=config.modelsEndpoint?"Preset IDs are examples. Use LOAD MODELS for current IDs where the provider supports discovery.":"No model-list endpoint is wired for this provider; enter a current model ID manually.";
+    const urls={google:"https://aistudio.google.com/app/apikey",openai:"https://platform.openai.com/api-keys",anthropic:"https://console.anthropic.com/settings/keys",groq:"https://console.groq.com/keys",openrouter:"https://openrouter.ai/settings/keys",deepseek:"https://platform.deepseek.com/api_keys",mistral:"https://console.mistral.ai/api-keys/",together:"https://api.together.ai/settings/api-keys",cerebras:"https://cloud.cerebras.ai/",fireworks:"https://fireworks.ai/account/api-keys",xai:"https://console.x.ai/",perplexity:"https://www.perplexity.ai/settings/api"};
+    const link=$("#jarvisProviderKeyLink");if(link)link.href=urls[id]||urls.openrouter;
+    const key=$("#jarvisKey");if(key)key.placeholder="Paste your "+config.label+" API key";
+  }
+  function openProviderModal(){
+    const select=$("#jarvisProviderSelect");if(select)select.value=providerId;
+    fillProviderModels(providerId);modal.hidden=false;
+    const key=$("#jarvisKey");if(key){key.value="";key.focus();}
+  }
+  async function loadProviderModels(){
+    const config=providerConfigs[providerId],help=$("#jarvisModelHelp"),key=apiKey||($("#jarvisKey")&&$("#jarvisKey").value.trim()),button=$("#jarvisLoadModels");
+    if(!config||!config.modelsEndpoint){if(help)help.textContent="This provider does not expose model discovery here. Enter an exact model ID manually.";return;}
+    if(button){button.disabled=true;button.textContent="LOADING…";}
+    try{
+      const headers={};
+      if(providerId==="google"){if(key)headers["x-goog-api-key"]=key;}
+      else if(providerId==="anthropic"){if(key)headers["x-api-key"]=key;headers["anthropic-version"]="2023-06-01";headers["anthropic-dangerous-direct-browser-access"]="true";}
+      else if(providerId!=="openrouter"&&key)headers.Authorization="Bearer "+key;
+      const response=await fetch(config.modelsEndpoint,{headers});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error((data.error&&(data.error.message||data.error.type))||data.message||"HTTP "+response.status);
+      let items=data.data||data.models||[];
+      if(providerId==="google")items=items.filter(item=>!item.supportedGenerationMethods||item.supportedGenerationMethods.includes("generateContent"));
+      const ids=items.map(item=>String(item.id||item.name||"")).filter(Boolean).map(name=>providerId==="google"?name.replace(/^models\//,""):name);
+      if(!ids.length)throw new Error("The provider returned no model IDs.");
+      const datalist=$("#jarvisModelOptions");if(datalist)datalist.innerHTML=ids.slice(0,300).map(name=>'<option value="'+escapeHtml(name)+'"></option>').join("");
+      if(help)help.textContent=ids.length+" model IDs loaded. Choose one from the suggestions or enter an exact supported ID.";
+    }catch(error){if(help)help.textContent="Model discovery failed: "+error.message+". Some providers block browser requests; enter the ID manually or use a backend proxy.";}
+    finally{if(button){button.disabled=false;button.textContent="LOAD MODELS";}}
+  }
+  let openRouterModels=[],modelTier="budget";
+  function pricePerMillion(value){const amount=Number(value||0)*1000000;return amount<.005?"Free":"$"+amount.toFixed(amount<1?3:2);}
+  function renderModelCatalog(){
+    const results=$("#jarvisModelCatalogResults"),status=$("#jarvisModelCatalogStatus"),search=(($("#jarvisModelSearch")||{}).value||"").toLowerCase().trim();
+    if(!results)return;
+    let rows=openRouterModels.map(item=>{
+      const input=Number(item.pricing&&item.pricing.prompt||0),output=Number(item.pricing&&item.pricing.completion||0);
+      return {item,input,output,average:(input+output)/2};
+    }).filter(row=>{
+      const id=String(row.item.id||""),name=String(row.item.name||"");
+      if(search&&!(id+" "+name).toLowerCase().includes(search))return false;
+      if(modelTier==="budget")return row.average<.0000005;
+      if(modelTier==="balanced")return row.average>=.0000005&&row.average<.000005;
+      if(modelTier==="premium")return row.average>=.000005;
+      return true;
+    });
+    rows.sort((a,b)=>modelTier==="premium"?b.average-a.average:a.average-b.average);rows=rows.slice(0,48);
+    results.innerHTML=rows.length?rows.map(row=>{
+      const id=String(row.item.id||""),name=String(row.item.name||id);
+      return '<article class="jarvis-model-row"><div class="jarvis-model-main"><strong>'+escapeHtml(name)+'</strong><small>'+escapeHtml(id)+'</small><span>Input '+pricePerMillion(row.input)+' / 1M · Output '+pricePerMillion(row.output)+' / 1M</span></div><button type="button" data-use-live-model="'+escapeHtml(id)+'">USE MODEL</button></article>';
+    }).join(""):'<div class="jarvis-empty-state">No models in this tier. Try another tab or change the search.</div>';
+    if(status)status.textContent=openRouterModels.length?"Live OpenRouter catalog · "+openRouterModels.length+" models · USD per 1M tokens.":"Fetching live model prices…";
+  }
+  async function loadOpenRouterCatalog(){
+    const status=$("#jarvisModelCatalogStatus");if(status)status.textContent="Loading live model prices…";
+    try{const response=await fetch("https://openrouter.ai/api/v1/models");const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error("HTTP "+response.status);openRouterModels=Array.isArray(data.data)?data.data:[];renderModelCatalog();}
+    catch(error){if(status)status.textContent="Could not load live pricing: "+error.message+". Use the OpenRouter model directory to verify options.";}
+  }
+  function openModelCatalog(){
+    modelCatalog.hidden=false;modelTier="budget";
+    $("#jarvisModelCatalog [data-model-tier]").forEach(button=>button.classList.toggle("active",button.dataset.modelTier===modelTier));
+    renderModelCatalog();if(!openRouterModels.length)loadOpenRouterCatalog();
+    const search=$("#jarvisModelSearch");if(search)search.focus();
+  }
+  function chooseOpenRouterModel(id){
+    providerId="openrouter";modelName=id;
+    const select=$("#jarvisProviderSelect");if(select)select.value=providerId;
+    fillProviderModels(providerId);$("#jarvisModel").value=id;modelCatalog.hidden=true;openProviderModal();$("#jarvisModel").value=id;
+  }
+
   const emptyLearningProfile = () => ({ enabled: true, responseStyle: "balanced", lastMode: "chat", categories: {}, modes: {}, features: {}, recent: [] });
   function loadLearningProfile() {
     try {
