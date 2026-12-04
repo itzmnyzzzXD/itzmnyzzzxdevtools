@@ -483,7 +483,7 @@ body.no-motion *,body.no-motion *:before,body.no-motion *:after{animation:none!i
   let repo=repoByName(parsed.fullName);
   if(!repo){repo={...parsed,meta:null,runs:[],commits:[],lastUpdated:null,loading:true,error:null};state.repos.unshift(repo)}
   else{repo.loading=true;repo.error=null}
-  persistRepos();renderAll();
+  persistRepos();renderAll();configureAutoRefresh();
   try{
    await refreshRepo(repo,true);
    if(repo.error)throw new Error(repo.error);
@@ -596,7 +596,7 @@ body.no-motion *,body.no-motion *:before,body.no-motion *:after{animation:none!i
   html+='<div style="font:9px var(--mono);color:var(--muted);margin:16px 0 8px">RECENT COMMITS</div>';
   html+=commits.length?commits.map(c=>'<div class="activity-row"><div class="activity-dot"></div><div class="activity-text">'+safe((c.commit&&c.commit.message||"Commit").split("\n")[0])+'<div class="activity-time">'+safe(c.sha.slice(0,7))+' · '+safe(timeAgo(c.commit&&c.commit.author&&c.commit.author.date))+'</div></div></div>').join(""):'<div class="empty-state">No commits loaded.</div>';
   $("repoModalBody").innerHTML=html;$("openRepoGithub").onclick=()=>window.open(repo.html_url,"_blank","noopener");
-  $("removeRepoBtn").onclick=()=>{state.repos=state.repos.filter(r=>r.fullName!==repo.fullName);persistRepos();closeModal("repoModal");renderAll();toast("Removed "+repo.fullName+" from this dashboard.")};
+  $("removeRepoBtn").onclick=()=>{state.repos=state.repos.filter(r=>r.fullName!==repo.fullName);persistRepos();configureAutoRefresh();closeModal("repoModal");renderAll();toast("Removed "+repo.fullName+" from this dashboard.")};
   showModal("repoModal");
  }
  function initTodos(){
@@ -648,7 +648,7 @@ body.no-motion *,body.no-motion *:before,body.no-motion *:after{animation:none!i
   $("autoRefreshToggle").checked=readJson(SETTINGS_KEY,{autoRefresh:true,motion:true}).autoRefresh!==false;
   $("motionToggle").checked=readJson(SETTINGS_KEY,{autoRefresh:true,motion:true}).motion!==false;
   $("autoRefreshToggle").addEventListener("change",saveSettings);$("motionToggle").addEventListener("change",saveSettings);
-  $("clearLocalData").addEventListener("click",()=>{if(!confirm("Clear tracked repositories, tasks and notes from this browser?"))return;localStorage.removeItem(REPO_KEY);localStorage.removeItem(TASK_KEY);localStorage.removeItem(NOTE_KEY);state.repos=[];closeModal("settingsModal");renderAll();toast("Local dashboard data cleared.")});
+  $("clearLocalData").addEventListener("click",()=>{if(!confirm("Clear tracked repositories, tasks and notes from this browser?"))return;localStorage.removeItem(REPO_KEY);localStorage.removeItem(TASK_KEY);localStorage.removeItem(NOTE_KEY);state.repos=[];configureAutoRefresh();closeModal("settingsModal");renderAll();toast("Local dashboard data cleared.")});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-backdrop.open").forEach(m=>m.classList.remove("open"));if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();showModal("importModal");$("repoUrl").focus()}});
  }
 
