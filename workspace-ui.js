@@ -731,6 +731,7 @@
       const dx = e.clientX - mouseDrag.x, dy = e.clientY - mouseDrag.y;
       if (!mouseDrag.moved && (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(dy) * 1.15)) return;
       mouseDrag.moved = true;
+      jarvisDeck.classList.add("is-dragging");
       jarvisDeck.scrollLeft = mouseDrag.left - dx;
       e.preventDefault();
     },{passive:false});
@@ -738,9 +739,10 @@
       if (!mouseDrag || e.pointerId !== mouseDrag.id) return;
       const moved = mouseDrag.moved;
       mouseDrag = null;
+      jarvisDeck.classList.remove("is-dragging");
       if (moved) navigateJarvisPanel(jarvisPanelNames[closestJarvisPanelIndex()]);
     });
-    window.addEventListener("pointercancel",function(){ mouseDrag = null; });
+    window.addEventListener("pointercancel",function(){ mouseDrag = null; jarvisDeck.classList.remove("is-dragging"); });
 
     jarvisDeck.addEventListener("keydown",function(e){
       if (!["ArrowLeft","ArrowRight","PageUp","PageDown"].includes(e.key) || e.target.matches("input,textarea,select,button")) return;
