@@ -179,7 +179,7 @@
     <div class="card">
       <div class="head">
         <span>CONFIG // BLUEPRINT SETTINGS</span>
-        <a href="index.html" class="back-link">← BACK TO DASHBOARD</a>
+        <a href="main.html" class="back-link">← BACK TO DASHBOARD</a>
       </div>
 
       <div class="grid-2">
@@ -314,7 +314,7 @@
   }
 
   function buildShareUrl(data) {
-    const u = new URL("index.html", window.location.href);
+    const u = new URL("main.html", window.location.href);
     u.searchParams.set("theme", data.theme);
     u.searchParams.set("title", data.title);
     u.searchParams.set("handle", data.handle);
