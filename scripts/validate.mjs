@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
 const files = ["index.html", "main.html", "settings.html"];
+const javascriptFiles = ["app.js"];
 let failures = 0;
 
 for (const file of files) {
@@ -42,6 +43,17 @@ for (const file of files) {
   }
 
   console.log("✓ " + file + " (" + scripts.length + " inline scripts checked)");
+}
+
+for (const file of javascriptFiles) {
+  try {
+    const source = await readFile(file, "utf8");
+    new vm.Script(source, { filename: file });
+    console.log("✓ " + file + " (standalone JavaScript syntax checked)");
+  } catch (error) {
+    console.error("✗ JavaScript syntax error in " + file + ": " + error.message);
+    failures++;
+  }
 }
 
 if (failures) {
