@@ -1,40 +1,49 @@
-# Devverse
+# DEV.BLUEPRINT 26
 
-Devverse is a static, mobile-friendly developer command center. It runs directly in the browser with no package installation, build tool, server, or third-party JavaScript dependency.
+A static, iPad-friendly developer dashboard that keeps the original blue CAD blueprint background, grid, corner registration marks, and translucent glass-card styling.
 
-## Open it
+## Open
 
-- GitHub Pages root: open the repository's Pages URL. \`index.html\` forwards to \`main.html\`.
-- Direct: open \`main.html\`.
+Open the GitHub Pages site or index.html. The entry page forwards to main.html.
 
-## GitHub projects and build monitoring
+## Dashboard
 
-1. Open **Repositories** or choose **Import repository**.
-2. Paste a public GitHub repository URL or enter \`owner/repository\`.
-3. Devverse loads repository metadata, recent commits and recent GitHub Actions runs.
-4. Open a workflow run to inspect jobs and each job's steps.
-5. Use **Refresh status** to request the latest state.
+The original dashboard remains at the top:
 
-Tracked repository selections, notes, and tasks are saved in this browser's local storage.
+- Workstation profile and local/UTC/Unix clocks
+- GitHub public activity pulse and 48-cell activity heatmap
+- Persistent scratchpad tasks
+- Custom quick-launch links
 
-### Data and limitations
+Additional sections continue below the original cards, so the page is meant to be scrolled:
 
-- GitHub data is retrieved from the public GitHub REST API. No token, password, or GitHub secret is requested or stored.
-- Public repositories are supported. Private repositories need authentication and are not supported by this static, anonymous client.
-- GitHub Actions must be enabled and a workflow must have run before build history appears.
-- The run's state and conclusion come from GitHub. The displayed step-progress percentage is an estimate calculated from completed and in-progress job steps; GitHub does not provide a universal build percentage.
-- Anonymous API requests are rate-limited by GitHub. The remaining request count is shown in the sidebar when GitHub supplies the rate-limit headers.
-- Repository data is refreshed when the dashboard loads, when you press refresh, and periodically (every few minutes, with the interval adjusted to the number of tracked repositories).
+- **GitHub project tracker:** import a public GitHub repository URL or owner/repository, then see repository metadata, language, stars, forks, recent commits, open tickets and latest Actions runs.
+- **Actions build monitor:** inspect queued, running, passed and failed workflows. Open a run to load its jobs and individual steps. The displayed percentage is an estimate based on job-step states; GitHub does not provide a universal workflow percentage.
+- **Commit stream:** recent commit messages across imported repositories.
+- **Project health:** repository totals, stars, open ticket count and recent issue links.
+- **Developer toolbox:** JSON formatter, UUID generator, Unix timestamp converter and UTF-8 Base64 encoder.
 
-## Included tools
+## Settings
 
-- JSON formatter and minifier
-- UTF-8 Base64 encoder and decoder
-- UUID generator
-- Unix timestamp inspector
-- Color picker with HEX and RGB output
-- Focus timer, task checklist, and quick notes
+The existing settings page keeps the same blueprint appearance and includes:
 
-## Quality checks
+- Theme and workspace profile fields
+- Custom quick-launch endpoints
+- Scroll reveal animation toggle
+- CAD grid and corner crosshair toggles
+- Compact card spacing and glass blur controls
+- GitHub Actions refresh interval and automatic refresh controls
+- Imported repository management
+- Workspace JSON export/import and local reset
 
-The GitHub Actions workflow runs \`node scripts/validate.mjs\` on pushes and pull requests to \`main\`. It checks the HTML shell, duplicate element IDs, and JavaScript syntax in inline scripts. It does not compile or deploy an application bundle because Devverse is a dependency-free static site.
+## GitHub integration notes
+
+- Public repositories work without a token. Private repositories are intentionally not supported by this static client.
+- GitHub API requests are anonymous and rate-limited. The dashboard reports the remaining quota when GitHub sends that header.
+- Repository metadata, recent commits, open issues and Actions runs are fetched from GitHub's public REST API.
+- Automatic refresh checks workflow status only, to avoid repeatedly refetching every repository endpoint.
+- Job and step details are requested when a workflow is active or opened.
+
+## Validation
+
+The GitHub Actions workflow runs node scripts/validate.mjs on pushes and pull requests to main. It checks HTML structure, duplicate element IDs and inline JavaScript syntax.
