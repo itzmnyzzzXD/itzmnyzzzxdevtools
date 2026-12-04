@@ -768,7 +768,7 @@
   .code-output { min-height:90px; max-height:260px; overflow:auto; tab-size:2; } .diff-output { max-height:300px; } .diff-add { color:#a6ffd5; display:block; } .diff-remove { color:#ffd0d0; display:block; } .diff-context { color:rgba(255,255,255,.62); display:block; }
   .tool-grid-blueprint { grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); align-items:stretch; } .tool-mini { transition:transform .25s ease,border-color .25s ease,background .25s ease; } .tool-mini:focus-within { border-color:rgba(89,224,255,.7); background:rgba(0,0,0,.24); }
   .card { position:relative; isolation:isolate; transition:transform .35s cubic-bezier(.2,.75,.2,1),border-color .3s ease,box-shadow .35s ease; }
-  .card:before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; opacity:0; pointer-events:none; background:radial-gradient(480px circle at var(--pointer-x,50%) var(--pointer-y,0%),rgba(89,224,255,.12),transparent 62%); transition:opacity .3s ease; }
+  .card:before { content:""; position:absolute; inset:0; z-index:0; border-radius:inherit; opacity:0; pointer-events:none; background:radial-gradient(480px circle at var(--pointer-x,50%) var(--pointer-y,0%),rgba(89,224,255,.12),transparent 62%); transition:opacity .3s ease; }
   .card:hover { border-color:rgba(150,235,255,.48); box-shadow:0 14px 36px rgba(0,15,55,.2),inset 0 1px 0 rgba(255,255,255,.12); } .card:hover:before { opacity:1; }
   .scroll-reveal { opacity:0; transform:translate3d(0,25px,0) scale(.985); filter:blur(4px); transition:opacity .72s cubic-bezier(.16,1,.3,1),transform .72s cubic-bezier(.16,1,.3,1),filter .72s cubic-bezier(.16,1,.3,1); }
   .scroll-reveal.in-view { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); } .no-scroll-reveal .scroll-reveal { opacity:1; transform:none; filter:none; transition:none; }
@@ -778,6 +778,7 @@
   .workflow-progress span { background-size:200% 100%; } .workflow-row:has(.workflow-state.running) .workflow-progress span { animation:blueprintSweep 2.1s linear infinite; }
   @media(max-width:700px) { .delivery-grid,.api-editor-grid { grid-template-columns:1fr; } .api-request-top { grid-template-columns:90px minmax(0,1fr); } .api-request-top #apiSendBtn { grid-column:1/-1; } }
   @media(prefers-reduced-motion:reduce) { .card,.tool-mini,.site-icon,.scroll-reveal,.card-heading .section-icon { transition:none !important; animation:none !important; transform:none !important; filter:none !important; } }
+  .card > * { position:relative; z-index:1; }
 </style>
 </head>
 <body>
