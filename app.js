@@ -92,7 +92,7 @@ function completeLesson(){
  if(!done.includes(lessonIndex)){academyState.completed[id]=done.concat([lessonIndex]);academyState.xp=(Number(academyState.xp)||0)+25;markStudyDay();}
  saveAcademy();if(lessonIndex<COURSES[id].lessons.length-1)lessonIndex++;renderCourse();
 }
-function nextLesson(){const c=COURSES[academyState.activeTrack];if(c&&lessonIndex<c.lessons.length-1&&completedLessons(academyState.activeTrack).includes(lessonIndex+1)){lessonIndex++;renderCourse();}}
+function nextLesson(){const c=COURSES[academyState.activeTrack];if(c&&lessonIndex<c.lessons.length-1&&completedLessons(academyState.activeTrack).includes(lessonIndex)){lessonIndex++;renderCourse();}}
 function checkAnswer(){
  const l=COURSES[academyState.activeTrack].lessons[lessonIndex];if(answerIndex===null)return;
  const feedback=document.getElementById("quizFeedback"),button=document.getElementById("checkAnswerBtn");
