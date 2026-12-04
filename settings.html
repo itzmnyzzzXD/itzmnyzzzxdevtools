@@ -297,6 +297,30 @@
   .link-row { transition:background .2s ease,border-color .2s ease,transform .2s ease; }
   .link-row:focus-within { border-color:rgba(89,224,255,.7); background:rgba(255,255,255,.08); }
   @media(prefers-reduced-motion:reduce) { .settings-reveal,.settings-reveal .settings-heading-icon,.link-row { transition:none !important; transform:none !important; filter:none !important; } }
+
+  /* Match the redesigned workspace while keeping the existing settings controls. */
+  :root { --bg-1:#07162e;--bg-2:#071e42;--bg-3:#050d1d;--glass-bg:rgba(15,36,67,.76);--glass-border:rgba(143,194,255,.16);--accent:#78c9ff;--mint:#7ee8c3; }
+  body { padding:28px 20px 48px;background:radial-gradient(ellipse at 75% -12%,rgba(34,111,207,.3),transparent 42%),linear-gradient(140deg,#061226 0%,#081b38 48%,#040a17 100%); }
+  body::before { opacity:.58; }
+  .wrap { max-width:900px;gap:15px; }
+  .card { padding:22px;border-radius:17px;background:linear-gradient(145deg,rgba(14,35,66,.86),rgba(8,25,49,.82));border-color:rgba(145,194,247,.15);box-shadow:0 14px 40px rgba(0,0,0,.15),inset 0 1px rgba(255,255,255,.05); }
+  .head { color:#f1f7ff;font-size:11px;letter-spacing:.13em; }
+  .back-link { padding:8px 11px;border:1px solid rgba(140,195,250,.18);border-radius:9px;background:rgba(255,255,255,.05);color:#9bd8ff;transition:background .2s ease,transform .2s ease; }
+  .back-link:hover { background:rgba(90,158,222,.15);transform:translateY(-1px); }
+  .settings-section-title { color:#e9f5ff;border-color:rgba(145,194,247,.13); }
+  .settings-description,.settings-control small { color:rgba(211,229,251,.55); }
+  input,select { background:rgba(1,10,24,.48);border-color:rgba(143,194,255,.18); }
+  input:focus,select:focus { border-color:#78c9ff;box-shadow:0 0 0 3px rgba(76,162,239,.1); }
+  .settings-control,.repo-settings-row { background:rgba(1,13,29,.34);border-color:rgba(145,194,247,.13); }
+  .btn-secondary { background:rgba(120,184,245,.1);border-color:rgba(148,200,255,.18);transition:transform .2s ease,background .2s ease; }
+  .btn-secondary:hover { background:rgba(120,184,245,.19);transform:translateY(-1px); }
+  .btn-primary { background:linear-gradient(110deg,#2786df,#70caff);box-shadow:0 8px 25px rgba(38,137,218,.18); }
+  .settings-danger { background:rgba(181,75,84,.14); }
+  .settings-reveal { filter:blur(3px); }
+  .settings-reveal.visible { filter:blur(0); }
+  @media(max-width:600px){body{padding:14px 12px 35px}.wrap{gap:12px}.card{padding:16px}}
+  @media(prefers-reduced-motion:reduce){.back-link,.btn-secondary,.settings-reveal{transition:none!important;transform:none!important;filter:none!important}}
+
 </style>
 </head>
 <body>
