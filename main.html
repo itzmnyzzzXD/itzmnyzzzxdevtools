@@ -779,6 +779,186 @@
   @media(max-width:700px) { .delivery-grid,.api-editor-grid { grid-template-columns:1fr; } .api-request-top { grid-template-columns:90px minmax(0,1fr); } .api-request-top #apiSendBtn { grid-column:1/-1; } }
   @media(prefers-reduced-motion:reduce) { .card,.tool-mini,.site-icon,.scroll-reveal,.card-heading .section-icon { transition:none !important; animation:none !important; transform:none !important; filter:none !important; } }
   .card > * { position:relative; z-index:1; }
+
+:root{--bg-1:#07162e;--bg-2:#071e42;--bg-3:#050d1d;--grid-minor:rgba(115,183,255,.035);--grid-major:rgba(115,183,255,.065);--glass-bg:rgba(15,36,67,.72);--glass-hover:rgba(24,56,96,.78);--glass-border:rgba(143,194,255,.16);--accent:#78c9ff;--mint:#7ee8c3;--text-dim:rgba(220,235,255,.61);--pill-bg:rgba(3,13,29,.5)}
+body{padding:0!important;min-height:100vh;background:radial-gradient(ellipse at 75% -12%,rgba(34,111,207,.32),transparent 42%),linear-gradient(140deg,#061226 0%,#081b38 48%,#040a17 100%)!important;color:#f4f8ff}
+body:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.34;background:radial-gradient(ellipse at 12% 80%,rgba(22,106,190,.18),transparent 40%),radial-gradient(ellipse at 85% 75%,rgba(31,83,172,.14),transparent 38%)}
+body:before{opacity:.8}
+.app-layout{position:relative;z-index:3;min-height:100vh;display:grid;grid-template-columns:258px minmax(0,1fr)}
+.sidebar{min-width:0;height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:27px 17px 18px;background:rgba(4,13,28,.83);border-right:1px solid rgba(133,184,243,.14);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);box-shadow:12px 0 50px rgba(0,0,0,.13);z-index:5}
+.sidebar-brand{display:flex;align-items:center;gap:12px;padding:0 7px 4px}
+.brand-symbol{width:42px;height:42px;display:grid;place-items:center;color:#8fd5ff;border-radius:13px;background:linear-gradient(145deg,rgba(64,161,255,.23),rgba(12,67,138,.18));border:1px solid rgba(126,196,255,.25);box-shadow:0 0 28px rgba(44,147,255,.13),inset 0 1px rgba(255,255,255,.12)}
+.brand-symbol svg{width:29px;height:29px}
+.brand-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+.brand-copy strong{color:#f4f8ff;font:800 12px var(--mono);letter-spacing:.08em;white-space:nowrap}
+.brand-copy span{color:#79bce9;font:8px var(--mono);letter-spacing:.14em}
+.sidebar-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(145,192,255,.19),transparent);margin:22px 3px 19px}
+.nav-section-label{padding:0 10px 9px;color:rgba(177,207,240,.43);font:800 9px var(--mono);letter-spacing:.15em}
+.sidebar-nav{display:flex;flex-direction:column;gap:6px}
+.side-link{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-height:58px;padding:9px 10px;border:1px solid transparent;border-radius:13px;background:transparent;color:rgba(225,239,255,.72);cursor:pointer;text-align:left;transition:background .22s ease,border-color .22s ease,transform .22s ease,color .22s ease}
+.side-link:hover{background:rgba(72,137,207,.1);border-color:rgba(132,194,255,.12);color:#fff;transform:translateX(2px)}
+.side-link.active{color:#fff;background:linear-gradient(110deg,rgba(36,123,219,.25),rgba(22,68,128,.16));border-color:rgba(111,185,255,.27);box-shadow:inset 0 1px rgba(255,255,255,.055),0 8px 24px rgba(0,0,0,.12)}
+.side-link.active:before{content:"";position:absolute;left:-1px;top:13px;bottom:13px;width:2px;border-radius:3px;background:#80d0ff;box-shadow:0 0 12px #51b9ff}
+.side-icon{flex:none;width:33px;height:33px;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(173,213,255,.1);color:#9bbfe8;transition:background .25s ease,color .25s ease,transform .25s ease}
+.side-icon svg{width:18px;height:18px;stroke:currentColor}
+.side-link.active .side-icon{color:#a3ddff;background:rgba(63,155,243,.17);border-color:rgba(115,197,255,.22);transform:scale(1.04)}
+.side-link-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.side-link-copy strong{color:inherit;font:700 11px var(--mono)}
+.side-link-copy small{color:rgba(192,215,244,.48);font:9px var(--mono)}
+.side-active-dot{width:5px;height:5px;border-radius:50%;background:#82d4ff;opacity:0;box-shadow:0 0 8px #69c5ff}
+.side-link.active .side-active-dot{opacity:1}
+.sidebar-spacer{flex:1;min-height:35px}
+.sidebar-progress{padding:14px 13px 12px;border:1px solid rgba(129,187,250,.15);border-radius:14px;background:linear-gradient(145deg,rgba(31,81,139,.2),rgba(8,27,53,.26));box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.sidebar-progress-top,.sidebar-progress-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sidebar-progress-top span{color:rgba(186,216,248,.47);font:800 8px var(--mono);letter-spacing:.12em}
+.sidebar-progress-top strong{color:#a7dcff;font:800 10px var(--mono)}
+.sidebar-xp-track{height:4px;margin:11px 0 9px;border-radius:10px;background:rgba(255,255,255,.09);overflow:hidden}
+.sidebar-xp-track span{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#489bff,#8ce5ff);box-shadow:0 0 10px rgba(105,194,255,.4);transition:width .7s cubic-bezier(.16,1,.3,1)}
+.sidebar-progress-bottom span{color:rgba(186,216,248,.45);font:8px var(--mono)}
+.sidebar-progress-bottom button{border:0;background:none;color:#9ad8ff;font:800 8px var(--mono);cursor:pointer}
+.sidebar-settings{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 10px;border-radius:11px;color:rgba(216,234,255,.62);text-decoration:none;font:10px var(--mono);transition:background .2s ease,color .2s ease}
+.sidebar-settings:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sidebar-settings svg{width:17px;height:17px;stroke:currentColor}
+.settings-shortcut{margin-left:auto;color:rgba(180,218,255,.4)}
+.sidebar-footer{display:flex;align-items:center;gap:8px;padding:13px 8px 0;color:rgba(177,207,240,.38);font:8px var(--mono);letter-spacing:.1em}
+.sidebar-status-dot{width:6px;height:6px;border-radius:50%;background:#67e2b4;box-shadow:0 0 8px rgba(103,226,180,.7)}
+.sidebar-version{margin-left:auto}
+.workspace{min-width:0;padding:28px clamp(20px,3.15vw,48px) 60px}
+.shell{width:100%;max-width:1460px;margin:0 auto;gap:19px}
+.topbar{padding:12px 17px;border-radius:15px;background:rgba(10,27,52,.68);border-color:rgba(138,193,255,.17);box-shadow:0 12px 40px rgba(0,0,0,.1),inset 0 1px rgba(255,255,255,.06)}
+.brand{font-size:11px;letter-spacing:.12em}
+.brand-badge{padding:5px 8px;border-radius:7px;box-shadow:0 0 18px rgba(89,194,255,.22)}
+.status-pill{border:1px solid rgba(255,255,255,.08);padding:7px 11px}
+.btn-settings{padding:8px 12px;border-radius:9px}
+.mode-hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:188px;padding:28px 30px;border:1px solid rgba(141,196,255,.2);border-radius:20px;background:linear-gradient(112deg,rgba(17,56,107,.82),rgba(9,29,62,.79) 59%,rgba(9,27,55,.82));box-shadow:0 18px 55px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.08)}
+.mode-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 85% 30%,rgba(69,170,255,.24),transparent 42%),linear-gradient(110deg,transparent,rgba(91,177,255,.06),transparent)}
+.mode-hero-copy{position:relative;z-index:2;max-width:740px}
+.mode-kicker,.academy-eyebrow{display:flex;align-items:center;gap:8px;color:#91cfff;font:800 9px var(--mono);letter-spacing:.16em}
+.mode-kicker-dot,.academy-eyebrow span{width:6px;height:6px;display:inline-block;border-radius:50%;background:#7dd4ff;box-shadow:0 0 11px rgba(90,193,255,.8)}
+.mode-hero h1{margin:14px 0 9px;color:#f5f9ff;font-size:clamp(27px,3.1vw,42px);font-weight:700;line-height:1.08;letter-spacing:-.045em}
+.mode-hero p{max-width:580px;color:rgba(221,237,255,.65);font-size:13px;line-height:1.65}
+.mode-hero-aside{position:relative;z-index:2;flex:none;min-width:130px;padding:16px 18px;border-left:1px solid rgba(177,216,255,.19)}
+.mode-date-label{color:rgba(200,224,255,.45);font:800 8px var(--mono);letter-spacing:.16em}
+.mode-date-value{margin:8px 0 3px;color:#c3eaff;font:700 28px var(--mono);letter-spacing:-.06em}
+.mode-date-sub{color:rgba(200,224,255,.47);font:9px var(--mono)}
+.hero-orbit{position:absolute;z-index:0;border:1px solid rgba(128,204,255,.13);border-radius:50%;pointer-events:none}
+.hero-orbit-one{width:250px;height:250px;right:11%;top:-82px;animation:heroOrbit 24s linear infinite}
+.hero-orbit-two{width:360px;height:360px;right:7%;top:-137px;border-style:dashed;opacity:.45;animation:heroOrbit 38s linear infinite reverse}
+@keyframes heroOrbit{to{transform:rotate(360deg)}}
+.card{background:linear-gradient(145deg,rgba(14,35,66,.82),rgba(8,25,49,.78));border:1px solid rgba(145,194,247,.15);border-radius:17px;padding:19px;box-shadow:0 12px 34px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.045)}
+.card:hover{border-color:rgba(126,195,255,.3);box-shadow:0 17px 40px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.07)}
+.section-intro{background:rgba(13,34,64,.76);border-color:rgba(130,185,245,.14);color:#8fcbff}
+.section-icon{background:rgba(57,126,196,.13);border-color:rgba(136,197,255,.18)}
+.card-tag{border:1px solid rgba(133,194,255,.1)}
+.spec-cell,.gh-commit,.heatmap-wrap,.github-kpi,.tracked-repo,.workflow-row,.commit-row,.issue-row,.delivery-row,.tool-mini{background:rgba(3,14,30,.3);border-color:rgba(145,194,247,.13)}
+.github-action-btn.secondary,.mini-action,.tool-mini button{background:rgba(120,184,245,.1);border-color:rgba(148,200,255,.18)}
+.github-action-btn.secondary:hover,.mini-action:hover,.tool-mini button:hover{background:rgba(120,184,245,.19)}
+.mode-hidden{display:none!important}
+.academy-view{width:100%;max-width:1460px;margin:0 auto;display:flex;flex-direction:column;gap:24px;animation:academyEnter .55s cubic-bezier(.16,1,.3,1) both}
+.academy-view[hidden]{display:none!important}
+@keyframes academyEnter{from{opacity:0;transform:translateY(12px) scale(.995)}to{opacity:1;transform:none}}
+.academy-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:230px;padding:31px clamp(20px,3vw,36px);border:1px solid rgba(123,191,255,.2);border-radius:23px;background:linear-gradient(112deg,rgba(17,60,116,.88),rgba(9,30,65,.9) 60%,rgba(11,37,74,.86));box-shadow:0 25px 70px rgba(0,0,0,.19),inset 0 1px rgba(255,255,255,.08)}
+.academy-hero:after{content:"";position:absolute;z-index:-1;width:350px;height:350px;right:13%;top:-170px;border:1px solid rgba(117,204,255,.16);border-radius:50%;box-shadow:0 0 0 30px rgba(117,204,255,.025),0 0 0 70px rgba(117,204,255,.018)}
+.academy-hero-main{position:relative;z-index:1;max-width:670px}
+.academy-hero h1{margin:16px 0 10px;font-size:clamp(32px,4vw,51px);line-height:1.04;letter-spacing:-.055em;font-weight:750;color:#f7fbff}
+.academy-hero h1 em{color:#8fd6ff;font-style:normal;text-shadow:0 5px 35px rgba(83,174,255,.18)}
+.academy-hero p{max-width:600px;color:rgba(223,239,255,.65);font-size:13px;line-height:1.7}
+.academy-hero-stats{position:relative;z-index:1;display:flex;gap:11px;flex:none}
+.academy-stat{min-width:88px;padding:13px 14px;border:1px solid rgba(145,204,255,.16);border-radius:13px;background:rgba(2,16,39,.31);backdrop-filter:blur(12px)}
+.academy-stat strong{display:block;color:#c1e8ff;font:800 21px var(--mono)}
+.academy-stat span{display:block;margin-top:5px;color:rgba(203,227,255,.43);font:800 8px var(--mono);letter-spacing:.12em}
+.academy-mount{min-width:0}
+.academy-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.academy-section-head h2{color:#f3f8ff;font-size:20px;letter-spacing:-.03em}
+.academy-section-head p{color:rgba(209,228,251,.53);font-size:11px;line-height:1.5;margin-top:5px}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.course-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:15px;min-height:205px;padding:20px;border-radius:17px;border:1px solid rgba(142,195,250,.16);background:linear-gradient(145deg,rgba(15,39,72,.83),rgba(8,23,44,.88));text-align:left;color:#fff;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s ease,box-shadow .3s ease}
+.course-card:before{content:"";position:absolute;width:180px;height:180px;right:-80px;top:-90px;border-radius:50%;background:var(--course-glow,rgba(72,164,255,.22));filter:blur(30px);opacity:.55;transition:opacity .3s ease,transform .5s ease}
+.course-card:hover{transform:translateY(-5px);border-color:rgba(135,207,255,.42);box-shadow:0 18px 40px rgba(0,0,0,.2)}
+.course-card:hover:before{opacity:.9;transform:scale(1.3)}
+.course-card-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.course-mark{width:47px;height:47px;display:grid;place-items:center;border-radius:14px;background:rgba(117,190,255,.11);border:1px solid rgba(142,202,255,.18);color:#a8dcff;font:800 15px var(--mono)}
+.course-level{padding:5px 8px;border:1px solid rgba(143,200,255,.15);border-radius:100px;background:rgba(0,0,0,.13);color:rgba(221,238,255,.65);font:800 8px var(--mono);letter-spacing:.1em}
+.course-card h3{position:relative;z-index:1;font-size:17px;letter-spacing:-.025em}
+.course-card p{position:relative;z-index:1;color:rgba(210,228,251,.58);font-size:11px;line-height:1.6;max-width:420px}
+.course-card-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.course-progress-copy{color:rgba(198,221,248,.55);font:9px var(--mono)}
+.course-progress-copy strong{color:#a9dfff}
+.course-mini-track{flex:1;max-width:92px;height:4px;border-radius:9px;background:rgba(255,255,255,.09);overflow:hidden}
+.course-mini-track span{display:block;height:100%;background:linear-gradient(90deg,#4598f9,#8de4ff);border-radius:10px}
+.course-open{color:#a9dcff;font:800 9px var(--mono);white-space:nowrap}
+.academy-welcome-note{display:flex;align-items:center;gap:10px;margin-top:17px;padding:13px 15px;border:1px solid rgba(129,190,249,.13);border-radius:12px;background:rgba(8,26,51,.5);color:rgba(210,229,251,.55);font-size:10px;line-height:1.5}
+.course-layout{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.55fr);gap:15px;align-items:start}
+.course-sidebar,.lesson-panel{min-width:0;border:1px solid rgba(135,191,246,.15);border-radius:17px;background:linear-gradient(145deg,rgba(13,34,65,.85),rgba(7,21,42,.88));box-shadow:0 13px 34px rgba(0,0,0,.12)}
+.course-sidebar{padding:16px}
+.course-sidebar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.course-sidebar-top h3{color:#eff7ff;font-size:13px}
+.course-back{border:1px solid rgba(134,195,255,.16);border-radius:9px;padding:7px 9px;background:rgba(255,255,255,.045);color:#a9d9ff;font:9px var(--mono);cursor:pointer}
+.course-progress-large{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:13px 0 7px}
+.course-progress-large span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#438ff1,#8ae0ff);transition:width .55s cubic-bezier(.16,1,.3,1)}
+.course-progress-label{color:rgba(201,225,250,.52);font:9px var(--mono)}
+.lesson-map{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+.lesson-map-item{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:1px solid transparent;border-radius:10px;background:transparent;color:rgba(220,237,255,.62);text-align:left;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.lesson-map-item:hover:not(:disabled){background:rgba(84,151,218,.1);color:#fff}
+.lesson-map-item.active{border-color:rgba(123,193,255,.2);background:rgba(45,118,197,.15);color:#fff}
+.lesson-map-item:disabled{opacity:.34;cursor:not-allowed}
+.lesson-map-num{width:25px;height:25px;display:grid;place-items:center;flex:none;border:1px solid rgba(143,194,246,.17);border-radius:8px;background:rgba(0,0,0,.12);color:#9dcff4;font:10px var(--mono)}
+.lesson-map-item.done .lesson-map-num{background:rgba(61,186,151,.17);border-color:rgba(83,219,172,.3);color:#9af0ce}
+.lesson-map-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+.lesson-map-copy strong{color:inherit;font:700 10px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lesson-map-copy small{color:rgba(193,217,245,.4);font:8px var(--mono)}
+.lesson-panel{padding:clamp(17px,2.5vw,28px)}
+.lesson-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#8bcaff;font:800 9px var(--mono);letter-spacing:.12em}
+.lesson-duration{color:rgba(206,228,252,.47);font:9px var(--mono);letter-spacing:0}
+.lesson-panel h2{margin:12px 0 9px;color:#f4f9ff;font-size:clamp(22px,2.5vw,31px);letter-spacing:-.04em}
+.lesson-objective{padding:11px 13px;border-left:2px solid #71c9ff;border-radius:0 9px 9px 0;background:rgba(56,132,207,.1);color:#c5e5ff;font-size:11px;line-height:1.6}
+.lesson-body{margin:19px 0;color:rgba(219,234,252,.72);font-size:13px;line-height:1.85}
+.lesson-body p{margin:0 0 12px}
+.lesson-code-label{margin-bottom:8px;color:rgba(173,212,249,.48);font:800 8px var(--mono);letter-spacing:.14em}
+.lesson-code{overflow:auto;padding:15px;border-radius:12px;border:1px solid rgba(137,192,247,.14);background:rgba(1,9,21,.57);color:#d5edff;font:11px/1.7 var(--mono);white-space:pre}
+.lesson-task{margin-top:15px;padding:14px;border:1px solid rgba(139,193,246,.14);border-radius:12px;background:rgba(255,255,255,.035)}
+.lesson-task strong{display:block;margin-bottom:6px;color:#9dd8ff;font:800 9px var(--mono);letter-spacing:.11em}
+.lesson-task p{color:rgba(217,234,252,.67);font-size:11px;line-height:1.65}
+.quiz-panel{margin-top:18px;padding:16px;border:1px solid rgba(133,194,250,.17);border-radius:13px;background:linear-gradient(145deg,rgba(30,72,119,.23),rgba(9,26,48,.3))}
+.quiz-heading{display:flex;align-items:center;gap:8px;color:#9cd8ff;font:800 9px var(--mono);letter-spacing:.13em}
+.quiz-question{margin:11px 0 12px;color:#f0f7ff;font-size:13px;font-weight:650;line-height:1.5}
+.quiz-options{display:grid;gap:7px}
+.quiz-option{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid rgba(151,199,248,.13);border-radius:10px;background:rgba(0,7,19,.22);color:rgba(230,241,255,.75);text-align:left;font-size:11px;cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.quiz-option:hover{transform:translateX(2px);border-color:rgba(122,198,255,.35)}
+.quiz-option.selected{border-color:rgba(112,198,255,.5);background:rgba(46,126,204,.2);color:#fff}
+.quiz-option.correct{border-color:rgba(86,224,172,.48);background:rgba(48,164,126,.13)}
+.quiz-option.wrong{border-color:rgba(255,143,143,.36);background:rgba(160,58,70,.13)}
+.quiz-option-key{width:21px;height:21px;display:grid;place-items:center;flex:none;border:1px solid rgba(164,203,244,.18);border-radius:7px;color:#a9d9ff;font:9px var(--mono)}
+.quiz-feedback{min-height:17px;margin-top:10px;color:rgba(211,230,251,.66);font-size:10px;line-height:1.6}
+.academy-action-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:13px}
+.academy-primary,.academy-secondary{min-height:39px;padding:10px 14px;border-radius:10px;font:800 9px var(--mono);letter-spacing:.04em;cursor:pointer;transition:transform .2s ease,filter .2s ease,background .2s ease}
+.academy-primary{border:1px solid rgba(128,207,255,.35);background:linear-gradient(110deg,#2786df,#4eaff0);color:#02152d;box-shadow:0 8px 23px rgba(38,137,218,.18)}
+.academy-secondary{border:1px solid rgba(148,197,245,.18);background:rgba(255,255,255,.055);color:#c5e6ff}
+.academy-primary:hover,.academy-secondary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.academy-primary:disabled{opacity:.42;cursor:not-allowed;transform:none}
+@media(max-width:1050px){.app-layout{grid-template-columns:225px minmax(0,1fr)}.sidebar{padding:22px 12px 15px}.workspace{padding:22px 20px 50px}.academy-hero{align-items:flex-start;flex-direction:column}.academy-hero-stats{gap:8px}}
+@media(max-width:760px){.app-layout{display:flex;flex-direction:column}.sidebar{position:sticky;top:0;width:100%;height:auto;min-height:0;padding:10px 12px 9px;border-right:0;border-bottom:1px solid rgba(133,184,243,.15)}.sidebar-brand{padding:0 3px 9px}.brand-symbol{width:31px;height:31px;border-radius:9px}.brand-symbol svg{width:22px;height:22px}.brand-copy strong{font-size:10px}.brand-copy span{font-size:7px}.sidebar-divider,.nav-section-label,.sidebar-spacer,.sidebar-progress,.sidebar-settings,.sidebar-footer{display:none}.sidebar-nav{flex-direction:row;gap:6px;overflow-x:auto;padding:0 0 2px;scrollbar-width:none}.sidebar-nav::-webkit-scrollbar{display:none}.side-link{flex:1 0 auto;width:auto;min-height:39px;padding:5px 8px;gap:7px;border-radius:10px}.side-link-copy{flex:0 0 auto}.side-link-copy strong{font-size:9px}.side-link-copy small{display:none}.side-icon{width:25px;height:25px;border-radius:7px}.side-icon svg{width:15px;height:15px}.side-active-dot{display:none}.workspace{padding:14px 12px 40px}.shell{gap:12px}.topbar{padding:10px 12px}.mode-hero{min-height:158px;padding:21px 19px;border-radius:16px}.mode-hero h1{font-size:28px}.mode-hero-aside{display:none}.course-grid{grid-template-columns:1fr}.course-layout{grid-template-columns:1fr}.course-sidebar{order:2}.lesson-panel{order:1}.academy-hero{min-height:0;padding:23px 19px;border-radius:17px;gap:19px}.academy-hero h1{font-size:35px}.academy-hero-stats{width:100%}.academy-stat{min-width:0;flex:1;padding:10px 11px}.academy-stat strong{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.hero-orbit-one,.hero-orbit-two,.academy-view,.course-card,.side-link,.quiz-option,.academy-primary,.academy-secondary{animation:none!important;transition:none!important}.scroll-reveal{filter:none!important}}
+
+
+.full-extra-card{margin:0!important}
+.full-tool-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-height:210px}
+.full-tool-input{width:100%;min-width:0;padding:12px;border:1px solid rgba(143,194,246,.16);border-radius:11px;background:rgba(1,10,23,.53);color:#e9f5ff;font:11px/1.6 var(--mono);outline:none;resize:vertical}
+.full-tool-input:focus{border-color:rgba(110,193,255,.52);box-shadow:0 0 0 3px rgba(60,143,221,.09)}
+.markdown-preview{min-width:0;padding:15px;border:1px solid rgba(143,194,246,.13);border-radius:11px;background:rgba(1,10,23,.43);color:rgba(227,240,255,.76);font-size:12px;line-height:1.75;overflow-wrap:anywhere}
+.markdown-preview h1,.markdown-preview h2,.markdown-preview h3{margin:0 0 9px;color:#b5e2ff}.markdown-preview p,.markdown-preview ul{margin:0 0 10px}.markdown-preview code{padding:2px 5px;border-radius:5px;background:rgba(108,174,240,.13);color:#a9e0ff;font-family:var(--mono);font-size:10px}.markdown-preview strong{color:#fff}
+.regex-grid{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px}#regexSample{grid-column:1/-1;min-height:90px}
+.regex-result{min-height:44px;margin-top:10px;padding:11px;border:1px solid rgba(141,192,244,.13);border-radius:10px;background:rgba(1,10,23,.38);color:#aee0ff;font:10px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.snippet-form{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:8px}.snippet-code{min-height:130px}
+.snippet-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.snippet-item{min-width:0;padding:12px;border:1px solid rgba(138,190,244,.14);border-radius:11px;background:rgba(1,10,23,.32)}
+.snippet-item-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.snippet-item-head strong{color:#b9e3ff;font:700 10px var(--mono);overflow-wrap:anywhere}.snippet-item small{color:rgba(194,218,246,.43);font:8px var(--mono)}
+.snippet-actions{display:flex;gap:6px;margin-top:9px}.snippet-actions button{padding:6px 8px;border:1px solid rgba(145,197,249,.17);border-radius:7px;background:rgba(114,172,231,.09);color:#d6edff;font:8px var(--mono);cursor:pointer}
+.playground-code{min-height:175px}.playground-frame{width:100%;height:210px;border:1px solid rgba(138,190,244,.18);border-radius:12px;background:#fff}
+.contrast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}.contrast-grid label{display:flex;flex-direction:column;gap:7px;color:rgba(201,225,250,.54);font:800 9px var(--mono);letter-spacing:.1em}.contrast-grid input{width:100%;height:38px;padding:4px;border:1px solid rgba(142,192,246,.2);border-radius:8px;background:rgba(0,0,0,.2)}
+.contrast-sample{min-height:65px;display:grid;place-items:center;padding:12px;border-radius:10px;font:700 12px var(--sans)}.contrast-result{display:flex;align-items:center;padding:12px;border:1px solid rgba(139,193,247,.12);border-radius:10px;color:#b5e3ff;font:700 11px var(--mono)}
+@media(max-width:650px){.full-tool-split,.snippet-list{grid-template-columns:1fr}.snippet-form{grid-template-columns:1fr}.contrast-grid{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -788,7 +968,30 @@
   <div class="crosshair ch-bl"></div>
   <div class="crosshair ch-br"></div>
 
-  <main class="shell">
+  
+<div class="app-layout" id="appLayout">
+  <aside class="sidebar" aria-label="Workspace navigation">
+    <div class="sidebar-brand">
+      <div class="brand-symbol"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3 36 12v16L20 37 4 28V12L20 3Z" stroke="currentColor" stroke-width="1.7"/><path d="m12 15 8-5 8 5v10l-8 5-8-5V15Z" stroke="currentColor" stroke-width="1.5"/><path d="M20 10v20M12 15l16 10M28 15 12 25" stroke="currentColor" stroke-width="1.2" opacity=".65"/></svg></div>
+      <div class="brand-copy"><strong>DEV.BLUEPRINT</strong><span>BUILD · LEARN · SHIP</span></div>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="nav-section-label">WORKSPACE MODES</div>
+    <nav class="sidebar-nav" aria-label="Dashboard modes">
+      <button class="side-link mode-link" data-mode="simple" type="button"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4zM8 9h8M8 13h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="side-link-copy"><strong>Simple</strong><small>Just the essentials</small></span><span class="side-active-dot"></span></button>
+      <button class="side-link mode-link" data-mode="medium" type="button"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="side-link-copy"><strong>Medium</strong><small>Projects & builds</small></span><span class="side-active-dot"></span></button>
+      <button class="side-link mode-link" data-mode="full" type="button"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none"><path d="m12 2 2.1 6.2L20 6l-2.2 5.9L24 14l-6.2 2.1L20 22l-5.9-2.2L12 26l-2.1-6.2L4 22l2.2-5.9L0 14l6.2-2.1L4 6l5.9 2.2L12 2Z" stroke="currentColor" stroke-width="1.4" transform="translate(1 -1) scale(.92)"/></svg></span><span class="side-link-copy"><strong>Full Dev</strong><small>Every tool & detail</small></span><span class="side-active-dot"></span></button>
+    </nav>
+    <div class="sidebar-divider"></div>
+    <div class="nav-section-label">GROW YOUR SKILLS</div>
+    <nav class="sidebar-nav"><button class="side-link academy-link" data-open="academy" type="button"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6.5 10.5v5c3.5 2.5 7.5 2.5 11 0v-5M21 9v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="side-link-copy"><strong>Learn to Code</strong><small>Courses, practice & quizzes</small></span><span class="side-active-dot"></span></button></nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-progress"><div class="sidebar-progress-top"><span>YOUR LEARNING</span><strong id="sidebarXP">0 XP</strong></div><div class="sidebar-xp-track"><span id="sidebarXPBar"></span></div><div class="sidebar-progress-bottom"><span id="sidebarLessons">0 lessons complete</span><button type="button" data-open="academy">OPEN ↗</button></div></div>
+    <a href="settings.html" class="sidebar-settings"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" stroke="currentColor" stroke-width="1.7"/><path d="M19 12a7 7 0 1 0-14 0 7 7 0 0 0 14 0Z" stroke="currentColor" stroke-width="1.2"/></svg><span>Workspace settings</span><span class="settings-shortcut">↗</span></a>
+    <div class="sidebar-footer"><span class="sidebar-status-dot"></span><span>LOCAL WORKSPACE</span><span class="sidebar-version">v2.0</span></div>
+  </aside>
+  <div class="workspace">
+<main class="shell dashboard-view" id="dashboardView" data-mode="medium">
     <!-- Top Navigation Bar -->
     <header class="topbar">
       <div class="brand">
@@ -803,6 +1006,12 @@
         <a href="settings.html" id="settingsLink" class="btn-settings">SETTINGS // CONFIG</a>
       </div>
     </header>
+
+    <section class="mode-hero" id="modeHero">
+      <div class="mode-hero-copy"><div class="mode-kicker"><span class="mode-kicker-dot"></span><span id="modeKicker">YOUR WORKSPACE / INTERMEDIATE</span></div><h1 id="modeTitle">Your development command centre.</h1><p id="modeDescription">Projects, builds and the activity that keeps your work moving.</p></div>
+      <div class="mode-hero-aside"><div class="mode-date-label">LOCAL TIME</div><div class="mode-date-value" id="heroClock">--:--</div><div class="mode-date-sub" id="heroDate">YOUR WORKSPACE</div></div>
+      <div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div>
+    </section>
 
     <section class="grid">
       <!-- Device & Environment Specs -->
@@ -986,7 +1195,29 @@
         </div>
       </article>
     </section>
+      <article class="card span-12 full-extra-card" data-level="full"><div class="card-head"><span class="card-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 9h16M4 13h11M4 17h8"/></svg><span>MARKDOWN // LIVE PREVIEW</span></span><span class="card-tag">LOCAL EDITOR</span></div><div class="full-tool-split"><textarea id="markdownInput" class="full-tool-input" spellcheck="false"># Project notes
+
+Write **Markdown** here.
+
+- Keep documentation close to your code
+- Preview changes as you type
+
+npm run build</textarea><div id="markdownPreview" class="markdown-preview"><p>Preview appears here.</p></div></div></article>
+      <article class="card span-12 full-extra-card" data-level="full"><div class="card-head"><span class="card-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 7 4 5-4 5M12 17h8"/></svg><span>REGEX // PATTERN TESTER</span></span><span class="card-tag">LIVE MATCHES</span></div><div class="regex-grid"><input id="regexPattern" class="full-tool-input" value="\b(dev|build)\b" placeholder="Regular expression"><input id="regexFlags" class="full-tool-input" value="gi" maxlength="6" placeholder="Flags"><textarea id="regexSample" class="full-tool-input" placeholder="Sample text">Dev builds are ready. Test your build before shipping.</textarea></div><div class="regex-result" id="regexResult">Matches will appear here.</div></article>
+      <article class="card span-12 full-extra-card" data-level="full"><div class="card-head"><span class="card-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h7"/></svg><span>SNIPPET VAULT // YOUR CODE LIBRARY</span></span><span class="card-tag">SAVED ON THIS DEVICE</span></div><div class="snippet-form"><input id="snippetName" class="full-tool-input" placeholder="Snippet name"><select id="snippetLanguage" class="full-tool-input"><option>JavaScript</option><option>TypeScript</option><option>Python</option><option>Swift</option><option>Luau</option><option>HTML</option><option>CSS</option><option>Shell</option></select></div><textarea id="snippetCode" class="full-tool-input snippet-code" placeholder="Paste a reusable code snippet here..." spellcheck="false"></textarea><div class="tool-actions"><button id="snippetSaveBtn" class="github-action-btn">SAVE SNIPPET</button></div><div id="snippetList" class="snippet-list"><div class="tracker-empty">Your saved snippets will appear here.</div></div></article>
+      <article class="card span-12 full-extra-card" data-level="full"><div class="card-head"><span class="card-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18v14H3zM3 9h18M7 5v4"/></svg><span>HTML / CSS // SANDBOX PREVIEW</span></span><span class="card-tag">SCRIPT-FREE PREVIEW</span></div><textarea id="playgroundCode" class="full-tool-input playground-code" spellcheck="false">&lt;style&gt;
+  body { font-family: system-ui; background: #0d1d35; color: white; padding: 24px; }
+  .demo { padding: 18px; border: 1px solid #4b8dd0; border-radius: 14px; }
+&lt;/style&gt;
+&lt;div class="demo"&gt;&lt;h2&gt;Hello, developer.&lt;/h2&gt;&lt;p&gt;Edit this HTML and CSS, then render it.&lt;/p&gt;&lt;button&gt;Preview button&lt;/button&gt;&lt;/div&gt;</textarea><div class="tool-actions"><button id="playgroundRun" class="github-action-btn">RUN PREVIEW</button></div><iframe id="playgroundFrame" class="playground-frame" sandbox="" title="HTML and CSS preview"></iframe></article>
+      <article class="card span-12 full-extra-card" data-level="full"><div class="card-head"><span class="card-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M6 16l3-8h6l3 8M9 12h6"/></svg><span>DESIGN CHECK // COLOR CONTRAST</span></span><span class="card-tag">WCAG RATIO</span></div><div class="contrast-grid"><label>TEXT COLOR<input type="color" id="contrastForeground" value="#d9edff"></label><label>BACKGROUND<input type="color" id="contrastBackground" value="#07162e"></label><div class="contrast-sample" id="contrastSample">Readable interface text</div><div class="contrast-result" id="contrastResult">Contrast ratio —</div></div></article>
   </main>
+  <section class="academy-view" id="academyView" hidden aria-label="Learn to code">
+    <div class="academy-hero"><div class="academy-hero-main"><div class="academy-eyebrow"><span></span> DEV.BLUEPRINT ACADEMY</div><h1>Learn a skill.<br><em>Build something real.</em></h1><p>Pick what you want to learn. Follow guided lessons, answer quick quizzes and build your understanding one step at a time.</p></div><div class="academy-hero-stats"><div class="academy-stat"><strong id="academyXP">0</strong><span>TOTAL XP</span></div><div class="academy-stat"><strong id="academyStreak">0</strong><span>DAY STREAK</span></div><div class="academy-stat"><strong id="academyCompleted">0</strong><span>LESSONS DONE</span></div></div><div class="academy-glow"></div></div>
+    <div id="academyMount" class="academy-mount"></div>
+  </section>
+  </div>
+</div>
 
 <script>
 (function() {
