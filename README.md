@@ -24,7 +24,7 @@ Tracked repository selections, notes, and tasks are saved in this browser's loca
 - GitHub Actions must be enabled and a workflow must have run before build history appears.
 - The run's state and conclusion come from GitHub. The displayed step-progress percentage is an estimate calculated from completed and in-progress job steps; GitHub does not provide a universal build percentage.
 - Anonymous API requests are rate-limited by GitHub. The remaining request count is shown in the sidebar when GitHub supplies the rate-limit headers.
-- Repository data is refreshed when the dashboard loads, when you press refresh, and periodically while active builds are present.
+- Repository data is refreshed when the dashboard loads, when you press refresh, and periodically (every few minutes, with the interval adjusted to the number of tracked repositories).
 
 ## Included tools
 
