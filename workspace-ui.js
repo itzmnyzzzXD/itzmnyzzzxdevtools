@@ -1,304 +1,534 @@
-/* Independent navigation and JARVIS interface for DEV.BLUEPRINT. */
-(function(){
-"use strict";
-const $=(s,r)=> (r||document).querySelector(s);
-const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
-const style=document.createElement("style");
-style.id="workspaceUXStyles";
-style.textContent=String.raw`
-.sidebar{position:fixed!important;top:16px!important;left:16px!important;bottom:16px!important;width:min(292px,calc(100vw - 32px))!important;height:auto!important;max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;z-index:140!important;transform:translateX(calc(-100% - 24px));visibility:hidden;pointer-events:none;transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility .34s!important;border:1px solid rgba(180,220,255,.27)!important;border-radius:20px!important;box-shadow:0 24px 80px rgba(0,12,52,.48)!important}
-body.sidebar-open .sidebar{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
-.sidebar-backdrop{position:fixed!important;inset:0!important;display:block!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;z-index:130!important;transition:opacity .24s ease,visibility .24s!important;background:rgba(0,16,55,.56)!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important}
-body.sidebar-open .sidebar-backdrop{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
-.sidebar-toggle{cursor:pointer!important;position:relative!important;z-index:2!important}
-body.sidebar-open{overflow:hidden}
-.mode-picker{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:22px;background:rgba(2,12,39,.84);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);animation:modeFade .35s ease both}
-.mode-picker[hidden]{display:none}
-.mode-picker:before,.mode-picker:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.mode-picker:before{width:440px;height:440px;left:-160px;top:-210px;background:radial-gradient(circle,rgba(34,147,255,.25),transparent 68%);animation:modeFloat 11s ease-in-out infinite alternate}
-.mode-picker:after{width:520px;height:520px;right:-210px;bottom:-260px;background:radial-gradient(circle,rgba(36,91,255,.2),transparent 68%);animation:modeFloat 13s ease-in-out infinite alternate-reverse}
-.mode-picker-inner{position:relative;width:min(900px,100%);color:#fff}
-.mode-picker-kicker{font:10px ui-monospace,monospace;letter-spacing:.24em;color:#a6dcff;text-transform:uppercase;margin-bottom:17px}
-.mode-picker-title{font:700 clamp(32px,6vw,58px)/1.02 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.055em;max-width:720px}
-.mode-picker-title span{color:#79d9ff;text-shadow:0 0 32px rgba(80,190,255,.4)}
-.mode-picker-sub{color:rgba(228,243,255,.68);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin-top:16px;max-width:590px}
-.mode-picker-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
-.mode-choice{appearance:none;text-align:left;color:#fff;position:relative;min-height:220px;padding:23px;border:1px solid rgba(196,225,255,.22);border-radius:22px;background:linear-gradient(145deg,rgba(51,131,226,.22),rgba(4,31,91,.62));box-shadow:0 18px 54px rgba(0,9,39,.24),inset 0 1px rgba(255,255,255,.12);cursor:pointer;overflow:hidden;transition:transform .25s ease,border-color .25s ease,background .25s ease}
-.mode-choice:hover,.mode-choice:focus-visible{transform:translateY(-5px);border-color:rgba(134,221,255,.68);background:linear-gradient(145deg,rgba(56,150,250,.34),rgba(4,31,91,.72));outline:none}
-.mode-choice:focus-visible{box-shadow:0 0 0 3px rgba(111,216,255,.25),0 18px 54px rgba(0,9,39,.24)}
-.mode-choice-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(191,230,255,.26);border-radius:15px;background:rgba(89,177,255,.14);color:#a8eaff;margin-bottom:25px}
-.mode-choice-icon svg{width:24px;height:24px}
-.mode-choice strong{display:block;font:700 20px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.025em}
-.mode-choice small{display:block;color:rgba(230,243,255,.65);font:12px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin-top:7px;max-width:310px}
-.mode-choice .mode-arrow{position:absolute;right:22px;bottom:20px;color:#95e2ff;font:20px ui-monospace,monospace}
-.mode-picker-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;color:rgba(222,239,255,.5);font:10px ui-monospace,monospace;letter-spacing:.08em;margin-top:22px}
-.jarvis-shell{min-height:calc(100vh - 40px);width:100%;max-width:1440px;margin:0 auto;color:#eff8ff;display:flex;flex-direction:column;gap:15px;animation:jarvisEnter .5s cubic-bezier(.2,.8,.2,1) both}
-.jarvis-shell[hidden]{display:none}
-.jarvis-topbar{display:flex;align-items:center;gap:13px;min-height:60px;padding:10px 14px;border:1px solid rgba(158,209,255,.2);border-radius:17px;background:linear-gradient(115deg,rgba(5,37,93,.78),rgba(7,51,115,.52));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.jarvis-brand{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto}
-.jarvis-brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#a8edff;border:1px solid rgba(129,223,255,.35);background:radial-gradient(circle at 35% 25%,rgba(126,220,255,.3),rgba(16,83,155,.25))}
-.jarvis-brand-mark svg{width:21px;height:21px}
-.jarvis-brand-copy strong{display:block;font:800 13px ui-monospace,monospace;letter-spacing:.18em}
-.jarvis-brand-copy small{display:block;color:rgba(214,239,255,.52);font:9px ui-monospace,monospace;letter-spacing:.13em;margin-top:3px}
-.jarvis-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(142,220,255,.18);border-radius:999px;color:#b5eaff;background:rgba(18,95,159,.2);font:9px ui-monospace,monospace;letter-spacing:.09em}
-.jarvis-status i{display:block;width:6px;height:6px;border-radius:50%;background:#54ecba;box-shadow:0 0 12px #54ecba}
-.jarvis-top-action{min-height:36px;padding:0 12px;border:1px solid rgba(168,222,255,.24);border-radius:10px;color:#eaf7ff;background:rgba(255,255,255,.08);font:10px ui-monospace,monospace;cursor:pointer;transition:background .2s ease,transform .2s ease}
-.jarvis-top-action:hover{background:rgba(102,190,255,.18);transform:translateY(-1px)}
-.jarvis-layout{display:grid;grid-template-columns:76px minmax(0,1fr) 270px;gap:14px;flex:1;min-height:600px}
-.jarvis-rail{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 8px;border:1px solid rgba(156,207,255,.18);border-radius:20px;background:rgba(3,28,74,.58);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.jarvis-nav{border:1px solid transparent;border-radius:13px;min-height:65px;padding:9px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:transparent;color:rgba(220,240,255,.6);font:9px ui-monospace,monospace;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
-.jarvis-nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.jarvis-nav:hover{color:#fff;background:rgba(91,170,255,.12);transform:translateY(-2px)}
-.jarvis-launch-link{width:100%;margin:10px 0;border:1px solid rgba(119,205,255,.26)!important;border-radius:13px!important;background:linear-gradient(120deg,rgba(40,130,220,.25),rgba(14,64,133,.18))!important}.jarvis-nav.active{color:#c6f2ff;border-color:rgba(107,205,255,.24);background:linear-gradient(145deg,rgba(61,150,232,.25),rgba(24,83,151,.18))}
-.jarvis-rail-spacer{flex:1}
-.jarvis-center{min-width:0;display:flex;flex-direction:column;border:1px solid rgba(156,207,255,.2);border-radius:21px;overflow:hidden;background:linear-gradient(150deg,rgba(5,37,93,.72),rgba(3,20,58,.78));box-shadow:0 22px 65px rgba(0,10,46,.2)}
-.jarvis-center-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px;border-bottom:1px solid rgba(179,218,255,.12)}
-.jarvis-section-title{font:700 11px ui-monospace,monospace;letter-spacing:.13em;color:#dff5ff}
-.jarvis-section-sub{font:10px ui-monospace,monospace;color:rgba(204,232,255,.45);margin-top:5px}
-.jarvis-chat-scroll{flex:1;min-height:300px;max-height:calc(100vh - 330px);overflow:auto;padding:22px;display:flex;flex-direction:column;gap:15px;scrollbar-width:thin}
-.jarvis-welcome{padding:17px;border:1px solid rgba(135,207,255,.17);border-radius:16px;background:radial-gradient(ellipse at 0 0,rgba(62,154,227,.16),transparent 72%),rgba(2,22,65,.36);animation:jarvisRise .5s ease both}
-.jarvis-welcome-kicker{font:9px ui-monospace,monospace;letter-spacing:.18em;color:#8fdcff}
-.jarvis-welcome h2{font:650 clamp(22px,3vw,32px)/1.08 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.045em;margin-top:12px}
-.jarvis-welcome p{font:12px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:rgba(225,241,255,.62);max-width:520px;margin-top:10px}
-.jarvis-suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:17px}
-.jarvis-suggestion{padding:11px 12px;text-align:left;border:1px solid rgba(152,208,255,.16);border-radius:12px;color:#dff5ff;background:rgba(58,125,192,.1);font:10px/1.4 ui-monospace,monospace;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
-.jarvis-suggestion:hover{background:rgba(72,156,231,.2);border-color:rgba(147,222,255,.38);transform:translateY(-2px)}
-.jarvis-message{max-width:min(86%,700px);padding:12px 14px;border:1px solid rgba(167,213,255,.16);border-radius:14px;background:rgba(3,24,67,.62);animation:jarvisRise .24s ease both}
-.jarvis-message.user{align-self:flex-end;background:linear-gradient(145deg,rgba(29,104,183,.48),rgba(10,54,119,.5));border-color:rgba(118,201,255,.23)}
-.jarvis-message.assistant{align-self:flex-start}
-.jarvis-message-meta{display:flex;align-items:center;gap:8px;color:#9bdfff;font:9px ui-monospace,monospace;letter-spacing:.1em;margin-bottom:7px}
-.jarvis-message-body{color:rgba(241,248,255,.9);font:13px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
-.jarvis-message-tools{display:flex;gap:6px;margin-top:9px}
-.jarvis-message-tools button{border:1px solid rgba(165,216,255,.16);border-radius:7px;padding:5px 8px;background:rgba(255,255,255,.05);color:rgba(224,243,255,.65);font:9px ui-monospace,monospace;cursor:pointer}
-.jarvis-typing{display:inline-flex;gap:4px;padding:7px 2px}
-.jarvis-typing i{width:5px;height:5px;border-radius:50%;background:#83d9ff;animation:typingPulse .8s ease-in-out infinite alternate}
-.jarvis-typing i:nth-child(2){animation-delay:.15s}.jarvis-typing i:nth-child(3){animation-delay:.3s}
-.jarvis-composer{padding:14px 16px 15px;border-top:1px solid rgba(174,218,255,.13);background:rgba(1,16,48,.3)}
-.jarvis-composer-row{display:flex;align-items:flex-end;gap:8px;padding:8px;border:1px solid rgba(165,216,255,.2);border-radius:15px;background:rgba(2,22,64,.7);transition:border-color .2s ease,box-shadow .2s ease}
-.jarvis-composer-row:focus-within{border-color:rgba(116,211,255,.55);box-shadow:0 0 0 3px rgba(57,153,223,.1)}
-.jarvis-input{flex:1;min-width:0;min-height:42px;max-height:120px;resize:vertical;border:0;outline:0;background:transparent;color:#fff;padding:10px 9px;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.jarvis-input::placeholder{color:rgba(207,231,255,.4)}
-.jarvis-icon-btn{width:39px;height:39px;flex:none;display:grid;place-items:center;border:1px solid rgba(165,216,255,.18);border-radius:11px;background:rgba(255,255,255,.07);color:#dff5ff;cursor:pointer;transition:background .2s ease,transform .2s ease}
-.jarvis-icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.jarvis-icon-btn:hover{background:rgba(95,183,243,.2);transform:translateY(-1px)}
-.jarvis-icon-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.jarvis-send{background:linear-gradient(145deg,#a5ebff,#56baff);color:#00264f;border-color:rgba(193,241,255,.55)}
-.jarvis-composer-note{display:flex;justify-content:space-between;gap:10px;color:rgba(194,222,250,.38);font:9px ui-monospace,monospace;margin:8px 3px 0}
-.jarvis-sidepanel{display:flex;flex-direction:column;gap:12px;min-width:0}
-.jarvis-panel-card{border:1px solid rgba(156,207,255,.18);border-radius:18px;background:rgba(3,29,75,.55);padding:14px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.jarvis-reactor-card{min-height:205px;display:grid;place-items:center;position:relative;overflow:hidden}
-.jarvis-reactor{width:142px;height:142px;position:relative;display:grid;place-items:center}
-.jarvis-reactor:before,.jarvis-reactor:after{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(108,210,255,.33);box-shadow:0 0 28px rgba(71,169,255,.12),inset 0 0 25px rgba(89,181,255,.09);animation:reactorSpin 16s linear infinite}
-.jarvis-reactor:after{inset:17px;border-style:dashed;border-color:rgba(143,220,255,.45);animation-direction:reverse;animation-duration:22s}
-.jarvis-reactor-core{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#b8f4ff 0,#56b9f3 13%,rgba(12,96,171,.82) 42%,rgba(2,35,87,.2) 74%);box-shadow:0 0 30px rgba(72,186,255,.38),0 0 78px rgba(38,121,240,.16);animation:corePulse 3.4s ease-in-out infinite}
-.jarvis-reactor-core svg{width:30px;height:30px;stroke:#e6fbff;fill:none;stroke-width:1.5}
-.jarvis-reactor.listening .jarvis-reactor-core{animation:coreListen .8s ease-in-out infinite alternate}
-.jarvis-reactor-label{position:absolute;bottom:0;left:0;right:0;text-align:center;color:rgba(208,236,255,.48);font:8px ui-monospace,monospace;letter-spacing:.18em}
-.jarvis-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font:10px ui-monospace,monospace;letter-spacing:.12em;color:#dff5ff;margin-bottom:10px}
-.jarvis-panel-muted{color:rgba(200,227,251,.48);font:10px/1.5 ui-monospace,monospace}
-.jarvis-capability{display:flex;gap:9px;align-items:center;padding:9px 0;border-top:1px solid rgba(169,211,250,.1);font:10px ui-monospace,monospace;color:rgba(225,242,255,.72)}
-.jarvis-capability i{width:6px;height:6px;border-radius:50%;background:#52e4b1;box-shadow:0 0 9px rgba(82,228,177,.55)}
-.jarvis-visual-input{display:flex;gap:6px;margin-top:10px}
-.jarvis-visual-input input{width:100%;min-width:0;border:1px solid rgba(161,210,255,.19);border-radius:9px;background:rgba(0,16,47,.5);color:#fff;padding:9px;font:10px ui-monospace,monospace;outline:0}
-.jarvis-visual-input button{flex:none;border:1px solid rgba(135,211,255,.3);border-radius:9px;padding:0 10px;background:rgba(65,148,210,.22);color:#eaf8ff;font:9px ui-monospace,monospace;cursor:pointer}
-.jarvis-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.jarvis-image-result{min-width:0;display:block;overflow:hidden;border:1px solid rgba(167,214,255,.17);border-radius:10px;background:rgba(0,12,39,.55);color:#fff;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
-.jarvis-image-result:hover{transform:translateY(-2px);border-color:rgba(150,222,255,.5)}
-.jarvis-image-result img{display:block;width:100%;aspect-ratio:1.2;object-fit:cover;background:rgba(255,255,255,.05)}
-.jarvis-image-result span{display:block;padding:6px 7px;color:rgba(225,240,255,.62);font:8px/1.4 ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.jarvis-empty-images{grid-column:1/-1;color:rgba(207,230,250,.46);font:9px/1.5 ui-monospace,monospace;padding:10px 0}
-.jarvis-connection-modal{position:fixed;inset:0;z-index:600;display:grid;place-items:center;padding:18px;background:rgba(0,9,30,.76);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.jarvis-connection-modal[hidden]{display:none}
-.jarvis-connection-card{width:min(480px,100%);padding:22px;border:1px solid rgba(165,218,255,.28);border-radius:20px;background:linear-gradient(145deg,#0c397c,#061b45);box-shadow:0 25px 80px rgba(0,0,0,.4)}
-.jarvis-connection-card h2{font:700 22px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.03em}
-.jarvis-connection-card p{font:11px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:rgba(230,244,255,.67);margin-top:9px}
-.jarvis-token-label{display:block;margin-top:17px;color:#bdeaff;font:9px ui-monospace,monospace;letter-spacing:.1em}
-.jarvis-token-input{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid rgba(165,218,255,.25);border-radius:10px;background:rgba(0,12,39,.6);color:#fff;font:12px ui-monospace,monospace;outline:0}
-.jarvis-token-input:focus{border-color:#8ce0ff;box-shadow:0 0 0 3px rgba(86,180,239,.13)}
-.jarvis-connection-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
-.jarvis-connection-actions button{min-height:38px;padding:0 13px;border:1px solid rgba(168,221,255,.24);border-radius:10px;color:#fff;background:rgba(255,255,255,.08);font:10px ui-monospace,monospace;cursor:pointer}
-.jarvis-connection-actions .primary{background:linear-gradient(135deg,#9beaff,#52b7f1);color:#00264f;border-color:transparent;font-weight:800}
-.jarvis-connection-warning{font:9px/1.5 ui-monospace,monospace!important;color:#ffd8a5!important;margin-top:12px!important}
-.jarvis-hidden{display:none!important}
-@keyframes modeFade{from{opacity:0}to{opacity:1}}
-@keyframes modeFloat{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(55px,35px,0) scale(1.08)}}
-@keyframes jarvisEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes jarvisRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes reactorSpin{to{transform:rotate(360deg)}}
-@keyframes corePulse{0%,100%{transform:scale(.94);filter:brightness(.92)}50%{transform:scale(1.04);filter:brightness(1.16)}}
-@keyframes coreListen{to{transform:scale(1.16);filter:brightness(1.4)}}
-@keyframes typingPulse{to{opacity:.2;transform:translateY(-3px)}}
-@media(max-width:1100px){.jarvis-layout{grid-template-columns:68px minmax(0,1fr)}.jarvis-sidepanel{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.jarvis-reactor-card{min-height:170px}}
-@media(max-width:700px){.mode-picker{padding:15px;overflow:auto}.mode-picker-cards{grid-template-columns:1fr;gap:11px;margin-top:25px}.mode-choice{min-height:160px;padding:17px}.mode-choice-icon{margin-bottom:14px}.mode-picker-foot{align-items:flex-start;flex-direction:column}.jarvis-shell{min-height:calc(100dvh - 20px)}.jarvis-topbar{gap:8px;padding:9px}.jarvis-brand-copy small{display:none}.jarvis-status{display:none}.jarvis-top-action{padding:0 8px;font-size:9px}.jarvis-layout{grid-template-columns:54px minmax(0,1fr);gap:8px;min-height:0}.jarvis-rail{padding:6px 4px;border-radius:15px}.jarvis-nav{min-height:58px;font-size:8px}.jarvis-nav svg{width:18px;height:18px}.jarvis-center{border-radius:16px;min-height:65vh}.jarvis-chat-scroll{max-height:none;min-height:340px;padding:14px}.jarvis-center-head{padding:13px}.jarvis-message{max-width:96%}.jarvis-suggestions{grid-template-columns:1fr}.jarvis-sidepanel{grid-column:1/-1;grid-template-columns:1fr}.jarvis-reactor-card{min-height:165px}.jarvis-composer{padding:10px}.jarvis-composer-note{font-size:8px}}
-@media(prefers-reduced-motion:reduce){.mode-picker:before,.mode-picker:after,.jarvis-shell,.jarvis-welcome,.jarvis-message,.jarvis-reactor:before,.jarvis-reactor:after,.jarvis-reactor-core,.jarvis-typing i{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-`;
-document.head.appendChild(style);
+/* Compact Jarvis: Gemini chat, no-token image search and local workspace shortcuts. */
+(function () {
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const workspace = $(".workspace"), dashboard = $("#dashboardView"), academy = $("#academyView");
+  const sidebar = $("#workspaceSidebar"), menu = $("#sidebarToggle"), close = $("#sidebarClose"), backdrop = $("#sidebarBackdrop");
+  if (!workspace || !dashboard) return;
 
-const sidebar=$("#workspaceSidebar"),menu=$("#sidebarToggle"),close=$("#sidebarClose"),backdrop=$("#sidebarBackdrop");
-function setSidebarOpen(open){
- if(!sidebar||!menu)return;
- document.body.classList.toggle("sidebar-open",!!open);
- menu.setAttribute("aria-expanded",String(!!open));
- menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");
- sidebar.setAttribute("aria-hidden",String(!open));
- if(open){sidebar.removeAttribute("inert");if(close)close.focus({preventScroll:true});}
- else sidebar.setAttribute("inert","");
-}
-if(sidebar)sidebar.setAttribute("inert","");
-if(menu)menu.addEventListener("click",function(e){e.preventDefault();e.stopImmediatePropagation();setSidebarOpen(!document.body.classList.contains("sidebar-open"));},true);
-if(close)close.addEventListener("click",function(e){e.preventDefault();e.stopImmediatePropagation();setSidebarOpen(false);if(menu)menu.focus({preventScroll:true});},true);
-if(backdrop)backdrop.addEventListener("click",function(e){e.preventDefault();e.stopImmediatePropagation();setSidebarOpen(false);if(menu)menu.focus({preventScroll:true});},true);
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("sidebar-open"))setSidebarOpen(false);},true);
-$$(".mode-link,.academy-link,[data-open='academy']").forEach(link=>link.addEventListener("click",()=>setSidebarOpen(false),true));
-setSidebarOpen(false);
+  const style = document.createElement("style");
+  style.id = "workspaceUXStyles";
+  style.textContent = [
+    '.sidebar{position:fixed!important;top:16px!important;left:16px!important;bottom:16px!important;width:min(292px,calc(100vw - 32px))!important;height:auto!important;max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;z-index:140!important;transform:translateX(calc(-100% - 24px));visibility:hidden;pointer-events:none;transition:transform .34s ease,visibility .34s!important;border:1px solid rgba(180,220,255,.27)!important;border-radius:20px!important;box-shadow:0 24px 80px rgba(0,12,52,.48)!important}',
+    'body.sidebar-open .sidebar{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}',
+    '.sidebar-backdrop{position:fixed!important;inset:0!important;display:block!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;z-index:130!important;background:rgba(0,16,55,.56)!important;backdrop-filter:blur(5px)!important}',
+    'body.sidebar-open .sidebar-backdrop{visibility:visible!important;opacity:1!important;pointer-events:auto!important}',
+    'body.sidebar-open{overflow:hidden}',
+    '.mode-picker{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:22px;background:rgba(2,12,39,.86);backdrop-filter:blur(24px);animation:modeFade .3s ease both}',
+    '.mode-picker[hidden],.jarvis-shell[hidden],.jarvis-modal[hidden]{display:none!important}',
+    '.mode-picker:before,.mode-picker:after{content:"";position:absolute;border-radius:50%;pointer-events:none}',
+    '.mode-picker:before{width:440px;height:440px;left:-160px;top:-210px;background:radial-gradient(circle,rgba(34,147,255,.25),transparent 68%)}',
+    '.mode-picker:after{width:520px;height:520px;right:-210px;bottom:-260px;background:radial-gradient(circle,rgba(36,91,255,.2),transparent 68%)}',
+    '.mode-picker-inner{position:relative;width:min(760px,100%);color:#fff}',
+    '.mode-picker-kicker{font:10px ui-monospace,monospace;letter-spacing:.22em;color:#a6dcff;margin-bottom:15px}',
+    '.mode-picker-title{font:700 clamp(32px,6vw,56px)/1.02 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.055em}',
+    '.mode-picker-title span{color:#79d9ff}',
+    '.mode-picker-sub{color:rgba(228,243,255,.68);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin-top:14px;max-width:570px}',
+    '.mode-picker-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}',
+    '.mode-choice{appearance:none;text-align:left;color:#fff;min-height:180px;padding:21px;border:1px solid rgba(196,225,255,.22);border-radius:20px;background:linear-gradient(145deg,rgba(51,131,226,.22),rgba(4,31,91,.62));cursor:pointer;transition:transform .2s ease,border-color .2s ease}',
+    '.mode-choice:hover,.mode-choice:focus-visible{transform:translateY(-3px);border-color:rgba(134,221,255,.68);outline:none}',
+    '.mode-choice-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(191,230,255,.26);border-radius:13px;background:rgba(89,177,255,.14);color:#a8eaff;margin-bottom:20px}',
+    '.mode-choice-icon svg{width:22px;height:22px}',
+    '.mode-choice strong{display:block;font:700 18px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}',
+    '.mode-choice small{display:block;color:rgba(230,243,255,.65);font:12px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin-top:7px}',
+    '.mode-picker-foot{display:flex;justify-content:space-between;gap:12px;color:rgba(222,239,255,.48);font:9px ui-monospace,monospace;margin-top:20px}',
+    '.jarvis-shell{position:relative;min-height:calc(100vh - 40px);width:100%;max-width:1120px;margin:0 auto;color:#eff8ff;display:flex;flex-direction:column;gap:12px;animation:jarvisEnter .35s ease both}',
+    '.jarvis-topbar{position:relative;display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 12px;border:1px solid rgba(158,209,255,.2);border-radius:15px;background:linear-gradient(115deg,rgba(5,37,93,.78),rgba(7,51,115,.52));backdrop-filter:blur(20px)}',
+    '.jarvis-brand{display:flex;align-items:center;gap:9px;min-width:0;margin-right:auto}',
+    '.jarvis-brand-mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#a8edff;border:1px solid rgba(129,223,255,.35);background:rgba(16,83,155,.25)}',
+    '.jarvis-brand-mark svg{width:20px;height:20px}',
+    '.jarvis-brand-copy strong{display:block;font:800 12px ui-monospace,monospace;letter-spacing:.18em}',
+    '.jarvis-brand-copy small{display:block;color:rgba(214,239,255,.5);font:8px ui-monospace,monospace;letter-spacing:.1em;margin-top:3px}',
+    '.jarvis-top-action{min-height:34px;padding:0 11px;border:1px solid rgba(168,222,255,.24);border-radius:9px;color:#eaf7ff;background:rgba(255,255,255,.08);font:9px ui-monospace,monospace;cursor:pointer}',
+    '.jarvis-top-action:hover{background:rgba(102,190,255,.18)}',
+    '.jarvis-status{display:inline-flex;align-items:center;gap:7px;color:rgba(220,240,255,.62);font:9px ui-monospace,monospace}',
+    '.jarvis-status i{width:6px;height:6px;border-radius:50%;background:#54ecba;box-shadow:0 0 10px #54ecba}',
+    '.jarvis-chat{width:min(850px,100%);margin:0 auto;display:flex;flex-direction:column;flex:1;min-height:0;border:1px solid rgba(156,207,255,.2);border-radius:19px;overflow:hidden;background:linear-gradient(150deg,rgba(5,37,93,.62),rgba(3,20,58,.76));box-shadow:0 22px 65px rgba(0,10,46,.18)}',
+    '.jarvis-chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 17px;border-bottom:1px solid rgba(179,218,255,.12)}',
+    '.jarvis-section-title{font:700 10px ui-monospace,monospace;letter-spacing:.13em;color:#dff5ff}',
+    '.jarvis-section-sub{font:9px ui-monospace,monospace;color:rgba(204,232,255,.45);margin-top:4px}',
+    '.jarvis-usage{font:9px ui-monospace,monospace;color:rgba(205,231,255,.55);text-align:right;white-space:nowrap}',
+    '.jarvis-messages{flex:1;min-height:380px;max-height:calc(100dvh - 310px);overflow:auto;padding:20px;display:flex;flex-direction:column;gap:13px;scrollbar-width:thin}',
+    '.jarvis-welcome{max-width:680px;margin:10px auto 8px;text-align:center;padding:16px 14px 10px}',
+    '.jarvis-welcome-kicker{font:9px ui-monospace,monospace;letter-spacing:.18em;color:#8fdcff}',
+    '.jarvis-welcome h2{font:650 clamp(24px,4vw,38px)/1.08 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.05em;margin-top:10px}',
+    '.jarvis-welcome p{font:12px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:rgba(225,241,255,.61);max-width:520px;margin:9px auto 0}',
+    '.jarvis-suggestions{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:17px}',
+    '.jarvis-suggestion{padding:8px 10px;border:1px solid rgba(152,208,255,.16);border-radius:999px;color:#dff5ff;background:rgba(58,125,192,.1);font:9px ui-monospace,monospace;cursor:pointer}',
+    '.jarvis-suggestion:hover{background:rgba(72,156,231,.2);border-color:rgba(147,222,255,.38)}',
+    '.jarvis-message{max-width:min(86%,720px);padding:11px 13px;border:1px solid rgba(167,213,255,.16);border-radius:13px;background:rgba(3,24,67,.62);animation:jarvisRise .2s ease both}',
+    '.jarvis-message.user{align-self:flex-end;background:linear-gradient(145deg,rgba(29,104,183,.48),rgba(10,54,119,.5));border-color:rgba(118,201,255,.23)}',
+    '.jarvis-message.assistant{align-self:flex-start}',
+    '.jarvis-message-meta{color:#9bdfff;font:8px ui-monospace,monospace;letter-spacing:.1em;margin-bottom:6px}',
+    '.jarvis-message-body{color:rgba(241,248,255,.91);font:12px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}',
+    '.jarvis-message-tools{display:flex;gap:6px;margin-top:8px}',
+    '.jarvis-message-tools button{border:1px solid rgba(165,216,255,.16);border-radius:7px;padding:4px 7px;background:rgba(255,255,255,.05);color:rgba(224,243,255,.65);font:8px ui-monospace,monospace;cursor:pointer}',
+    '.jarvis-typing{display:inline-flex;gap:4px;padding:7px 2px}',
+    '.jarvis-typing i{width:5px;height:5px;border-radius:50%;background:#83d9ff;animation:typingPulse .8s ease-in-out infinite alternate}',
+    '.jarvis-typing i:nth-child(2){animation-delay:.15s}.jarvis-typing i:nth-child(3){animation-delay:.3s}',
+    '.jarvis-image-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%;margin:4px 0 8px}',
+    '.jarvis-image-result{min-width:0;display:block;overflow:hidden;border:1px solid rgba(167,214,255,.17);border-radius:10px;background:rgba(0,12,39,.55);color:#fff;text-decoration:none}',
+    '.jarvis-image-result img{display:block;width:100%;aspect-ratio:1.35;object-fit:cover;background:rgba(255,255,255,.05)}',
+    '.jarvis-image-result span{display:block;padding:7px;color:rgba(225,240,255,.68);font:8px/1.4 ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.jarvis-image-empty{grid-column:1/-1;color:rgba(207,230,250,.55);font:9px/1.5 ui-monospace,monospace;padding:10px;border:1px dashed rgba(167,214,255,.18);border-radius:10px}',
+    '.jarvis-composer{padding:11px 13px 12px;border-top:1px solid rgba(174,218,255,.13);background:rgba(1,16,48,.3)}',
+    '.jarvis-mode-row{display:flex;align-items:center;gap:5px;margin:0 0 9px}',
+    '.jarvis-mode{min-height:27px;padding:0 11px;border:1px solid transparent;border-radius:8px;color:rgba(218,239,255,.55);background:transparent;font:8px ui-monospace,monospace;letter-spacing:.08em;cursor:pointer}',
+    '.jarvis-mode.active{border-color:rgba(116,211,255,.28);background:rgba(65,148,210,.19);color:#dff6ff}',
+    '.jarvis-mode-help{margin-left:auto;color:rgba(194,222,250,.38);font:8px ui-monospace,monospace}',
+    '.jarvis-composer-row{display:flex;align-items:flex-end;gap:7px;padding:7px;border:1px solid rgba(165,216,255,.2);border-radius:14px;background:rgba(2,22,64,.78)}',
+    '.jarvis-composer-row:focus-within{border-color:rgba(116,211,255,.55);box-shadow:0 0 0 3px rgba(57,153,223,.1)}',
+    '.jarvis-input{flex:1;min-width:0;min-height:42px;max-height:140px;resize:vertical;border:0;outline:0;background:transparent;color:#fff;padding:10px 8px;font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}',
+    '.jarvis-input::placeholder{color:rgba(207,231,255,.4)}',
+    '.jarvis-icon-btn{width:37px;height:37px;flex:none;display:grid;place-items:center;border:1px solid rgba(165,216,255,.18);border-radius:10px;background:rgba(255,255,255,.07);color:#dff5ff;cursor:pointer}',
+    '.jarvis-icon-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+    '.jarvis-send{background:linear-gradient(145deg,#a5ebff,#56baff);color:#00264f;border-color:rgba(193,241,255,.55)}',
+    '.jarvis-composer-foot{display:flex;justify-content:space-between;gap:10px;color:rgba(194,222,250,.36);font:8px ui-monospace,monospace;margin:7px 3px 0}',
+    '.jarvis-attachment{display:none;align-items:center;gap:8px;margin:7px 3px 0;color:#d8f0ff;font:9px ui-monospace,monospace}',
+    '.jarvis-attachment.visible{display:flex}.jarvis-attachment img{width:32px;height:32px;border-radius:7px;object-fit:cover}.jarvis-attachment button{border:0;background:transparent;color:#ffcfda;cursor:pointer}',
+    '.jarvis-tools-pop{display:none;position:absolute;right:0;top:46px;z-index:20;width:min(420px,calc(100vw - 28px));padding:12px;border:1px solid rgba(168,222,255,.24);border-radius:15px;background:rgba(4,29,75,.97);box-shadow:0 20px 60px rgba(0,0,0,.35);backdrop-filter:blur(18px)}',
+    '.jarvis-tools-pop.open{display:block}.jarvis-tools-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:9px;color:#dff5ff;font:9px ui-monospace,monospace}',
+    '.jarvis-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}',
+    '.jarvis-tool-link{padding:10px;border:1px solid rgba(167,214,255,.14);border-radius:10px;text-align:left;background:rgba(255,255,255,.045);color:#e5f5ff;cursor:pointer}',
+    '.jarvis-tool-link strong{display:block;font:9px ui-monospace,monospace}.jarvis-tool-link small{display:block;margin-top:4px;color:rgba(211,233,255,.48);font:8px/1.4 ui-monospace,monospace}',
+    '.jarvis-tool-link:hover{background:rgba(85,165,230,.16);border-color:rgba(150,220,255,.3)}',
+    '.jarvis-modal{position:fixed;inset:0;z-index:600;display:grid;place-items:center;padding:17px;background:rgba(0,9,30,.76);backdrop-filter:blur(18px)}',
+    '.jarvis-modal-card{width:min(470px,100%);padding:21px;border:1px solid rgba(165,218,255,.28);border-radius:18px;background:linear-gradient(145deg,#0c397c,#061b45);box-shadow:0 25px 80px rgba(0,0,0,.4)}',
+    '.jarvis-modal-card h2{font:700 21px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.jarvis-modal-card p{font:11px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:rgba(230,244,255,.67);margin-top:8px}',
+    '.jarvis-key-label{display:block;margin-top:15px;color:#bdeaff;font:8px ui-monospace,monospace}',
+    '.jarvis-key-input{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid rgba(165,218,255,.25);border-radius:9px;background:rgba(0,12,39,.6);color:#fff;font:11px ui-monospace,monospace;outline:0}',
+    '.jarvis-modal-actions{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:15px;flex-wrap:wrap}',
+    '.jarvis-modal-actions button,.jarvis-modal-actions a{min-height:35px;padding:0 11px;border:1px solid rgba(168,221,255,.24);border-radius:9px;color:#fff;background:rgba(255,255,255,.08);font:8px ui-monospace,monospace;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}',
+    '.jarvis-modal-actions .primary{background:linear-gradient(135deg,#9beaff,#52b7f1);color:#00264f;border-color:transparent;font-weight:800}',
+    '.jarvis-modal-note{font:8px/1.5 ui-monospace,monospace!important;color:#ffd8a5!important;margin-top:11px!important}',
+    '@keyframes modeFade{from{opacity:0}to{opacity:1}}@keyframes jarvisEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes jarvisRise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@keyframes typingPulse{to{opacity:.2;transform:translateY(-3px)}}',
+    '@media(max-width:700px){.mode-picker{padding:14px;overflow:auto}.mode-picker-cards{grid-template-columns:1fr;gap:10px;margin-top:22px}.mode-choice{min-height:140px;padding:16px}.mode-picker-foot{flex-direction:column}.jarvis-shell{min-height:calc(100dvh - 16px);gap:8px}.jarvis-topbar{padding:7px 8px;gap:6px}.jarvis-brand-copy small,.jarvis-status{display:none}.jarvis-top-action{padding:0 8px;font-size:8px}.jarvis-chat{border-radius:15px}.jarvis-chat-head{padding:10px 12px}.jarvis-messages{min-height:350px;max-height:calc(100dvh - 250px);padding:12px}.jarvis-message{max-width:96%}.jarvis-image-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jarvis-composer{padding:8px}.jarvis-mode-help{display:none}.jarvis-composer-foot{font-size:7px}.jarvis-tools-pop{right:-4px}}',
+    '@media(prefers-reduced-motion:reduce){.mode-picker:before,.mode-picker:after,.jarvis-shell,.jarvis-message,.jarvis-typing i{animation:none!important;transition:none!important}}'
+  ].join("\n");
+  document.head.appendChild(style);
 
-const workspace=$(".workspace"),dashboard=$("#dashboardView"),academy=$("#academyView");
-if(!workspace||!dashboard)return;
+  function setSidebarOpen(open) {
+    if (!sidebar || !menu) return;
+    document.body.classList.toggle("sidebar-open", !!open);
+    menu.setAttribute("aria-expanded", String(!!open));
+    menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    sidebar.setAttribute("aria-hidden", String(!open));
+    if (open) { sidebar.removeAttribute("inert"); if (close) close.focus({ preventScroll: true }); }
+    else sidebar.setAttribute("inert", "");
+  }
+  if (sidebar) sidebar.setAttribute("inert", "");
+  if (menu) menu.addEventListener("click", function (e) { e.preventDefault(); e.stopImmediatePropagation(); setSidebarOpen(!document.body.classList.contains("sidebar-open")); }, true);
+  if (close) close.addEventListener("click", function (e) { e.preventDefault(); e.stopImmediatePropagation(); setSidebarOpen(false); }, true);
+  if (backdrop) backdrop.addEventListener("click", function (e) { e.preventDefault(); e.stopImmediatePropagation(); setSidebarOpen(false); }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.body.classList.contains("sidebar-open")) setSidebarOpen(false); }, true);
+  setSidebarOpen(false);
 
-const jarvis=document.createElement("section");
-jarvis.id="jarvisView";jarvis.className="jarvis-shell";jarvis.hidden=true;jarvis.setAttribute("aria-label","Jarvis AI workspace");
-jarvis.innerHTML=String.raw`
-<header class="jarvis-topbar">
-<button class="jarvis-top-action" id="jarvisMenu" type="button">☰ MENU</button>
-<div class="jarvis-brand"><span class="jarvis-brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 19.8 7v10L12 21.2 4.2 17V7zM12 6v12M7.2 8.6l9.6 6.8M16.8 8.6l-9.6 6.8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></span><span class="jarvis-brand-copy"><strong>J.A.R.V.I.S.</strong><small>PERSONAL ASSISTANT INTERFACE</small></span></div>
-<span class="jarvis-status"><i></i> BROWSER SESSION</span><button class="jarvis-top-action" id="jarvisConnect">CONNECT AI</button><button class="jarvis-top-action" id="jarvisSwitchMode">SWITCH MODE</button>
-</header>
-<div class="jarvis-layout">
-<nav class="jarvis-rail" aria-label="Jarvis tools">
-<button class="jarvis-nav active" type="button" data-jarvis-panel="assistant" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/></svg><span>CHAT</span></button>
-<button class="jarvis-nav" type="button" data-jarvis-panel="visuals"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 17 5-4 3 2 4-5 4 7"/></svg><span>IMAGES</span></button>
-<button class="jarvis-nav" type="button" data-jarvis-panel="voice"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8 22h8"/></svg><span>VOICE</span></button>
-<button class="jarvis-nav" type="button" data-jarvis-panel="tools"><svg viewBox="0 0 24 24"><path d="m14 6 4 4M5 19l4-.8L19 8a2.8 2.8 0 0 0-4-4L5 14zM13 20h8"/></svg><span>TOOLS</span></button><span class="jarvis-rail-spacer"></span>
-<button class="jarvis-nav" type="button" id="jarvisBackToStandard"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4z"/></svg><span>DESK</span></button>
-</nav>
-<main class="jarvis-center">
-<div class="jarvis-center-head"><div><div class="jarvis-section-title" id="jarvisPanelTitle">ASSISTANT // CONVERSATION</div><div class="jarvis-section-sub" id="jarvisPanelSubtitle">Ask a question or tell me what you want to explore.</div></div><span class="jarvis-panel-muted" id="jarvisModelStatus">AI NOT CONNECTED</span></div>
-<div class="jarvis-chat-scroll" id="jarvisMessages" aria-live="polite">
-<div class="jarvis-welcome"><div class="jarvis-welcome-kicker">SYSTEM READY / WAITING FOR INPUT</div><h2>At your service.</h2><p>Connect a Hugging Face model to start a conversation. You can also search public images and use voice input where your browser supports it.</p><div class="jarvis-suggestions"><button class="jarvis-suggestion" type="button" data-prompt="Help me plan my next coding project.">Plan a coding project ↗</button><button class="jarvis-suggestion" type="button" data-prompt="Explain a difficult programming concept simply.">Explain a concept ↗</button><button class="jarvis-suggestion" type="button" data-prompt="Give me a checklist to improve this dashboard UI.">Review dashboard ideas ↗</button><button class="jarvis-suggestion" type="button" data-prompt="Search images of futuristic blue glass interfaces.">Find interface inspiration ↗</button></div></div>
-</div>
-<form class="jarvis-composer" id="jarvisForm"><div class="jarvis-composer-row"><textarea id="jarvisInput" class="jarvis-input" rows="1" placeholder="Message Jarvis…" aria-label="Message Jarvis"></textarea><button class="jarvis-icon-btn" id="jarvisMic" type="button" aria-label="Start voice input" title="Voice input"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8 22h8"/></svg></button><button class="jarvis-icon-btn jarvis-send" id="jarvisSend" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24"><path d="m4 4 17 8-17 8 3-8zM7 12h14"/></svg></button></div><div class="jarvis-composer-note"><span>ENTER TO SEND · SHIFT + ENTER FOR NEW LINE</span><span id="jarvisVoiceStatus">VOICE STANDBY · RIGHT CLICK MIC TO TOGGLE VOICE REPLIES</span></div></form>
-</main>
-<aside class="jarvis-sidepanel">
-<section class="jarvis-panel-card jarvis-reactor-card"><div class="jarvis-reactor" id="jarvisReactor"><div class="jarvis-reactor-core"><svg viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM12 7v10M7 9.8l10 4.4M17 9.8 7 14.2"/></svg></div></div><div class="jarvis-reactor-label" id="jarvisReactorLabel">ASSISTANT IDLE</div></section>
-<section class="jarvis-panel-card"><div class="jarvis-panel-heading"><span>SESSION STATUS</span><span>01</span></div><div class="jarvis-capability"><i></i><span>Workspace interface ready</span></div><div class="jarvis-capability"><i></i><span id="jarvisAiCapability">AI model not connected</span></div><div class="jarvis-capability"><i></i><span id="jarvisSpeechCapability">Checking voice support</span></div><p class="jarvis-panel-muted" style="margin-top:10px">This browser assistant cannot access your iPad or other accounts. It only uses the chat and page tools you activate.</p></section>
-<section class="jarvis-panel-card"><div class="jarvis-panel-heading"><span>LIVE IMAGE SEARCH</span><span>02</span></div><p class="jarvis-panel-muted">Search public images and preview them here.</p><form class="jarvis-visual-input" id="jarvisImageForm"><input id="jarvisImageQuery" type="search" placeholder="e.g. aurora lights" aria-label="Search images"><button type="submit">SEARCH</button></form><div class="jarvis-image-grid" id="jarvisImageGrid"><div class="jarvis-empty-images">IMAGE RESULTS WILL APPEAR HERE.</div></div></section>
-<section class="jarvis-panel-card jarvis-hidden" id="jarvisToolCard"><div class="jarvis-panel-heading"><span>QUICK TOOLS</span></div><button class="jarvis-suggestion" type="button" data-quick-tool="github">Open GitHub</button><button class="jarvis-suggestion" type="button" data-quick-tool="academy" style="margin-top:7px;width:100%">Open coding academy</button><button class="jarvis-suggestion" type="button" data-quick-tool="settings" style="margin-top:7px;width:100%">Workspace settings</button></section>
-</aside></div>`;
-workspace.appendChild(jarvis);
+  const jarvis = document.createElement("section");
+  jarvis.id = "jarvisView";
+  jarvis.className = "jarvis-shell";
+  jarvis.hidden = true;
+  jarvis.setAttribute("aria-label", "Jarvis AI workspace");
+  jarvis.innerHTML = [
+    '<header class="jarvis-topbar">',
+    '<div class="jarvis-brand"><span class="jarvis-brand-mark"><svg viewBox="0 0 24 24"><path d="M12 2.8 19.8 7v10L12 21.2 4.2 17V7zM12 6v12M7.2 8.6l9.6 6.8M16.8 8.6l-9.6 6.8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></span><span class="jarvis-brand-copy"><strong>J.A.R.V.I.S.</strong><small>DEV.BLUEPRINT ASSISTANT</small></span></div>',
+    '<span class="jarvis-status"><i></i><span id="jarvisStatus">LOCAL MODE READY</span></span>',
+    '<button class="jarvis-top-action" id="jarvisToolsToggle" type="button" aria-expanded="false">TOOLS +</button>',
+    '<button class="jarvis-top-action" id="jarvisConnect" type="button">CONNECT AI</button>',
+    '<button class="jarvis-top-action" id="jarvisSwitchMode" type="button">WORKSPACE</button>',
+    '<div class="jarvis-tools-pop" id="jarvisToolsPop"><div class="jarvis-tools-head"><span>WORKSPACE SHORTCUTS</span><span>LOCAL · NO AI TOKENS</span></div><div class="jarvis-tools-grid">',
+    '<button class="jarvis-tool-link" data-tool-action="tasks"><strong>Scratchpad</strong><small>View or add your tasks</small></button>',
+    '<button class="jarvis-tool-link" data-tool-action="github"><strong>GitHub tracker</strong><small>Repositories, commits and builds</small></button>',
+    '<button class="jarvis-tool-link" data-tool-action="api"><strong>API Lab</strong><small>Send and inspect HTTP requests</small></button>',
+    '<button class="jarvis-tool-link" data-tool-action="toolbox"><strong>Developer toolbox</strong><small>JSON, JWT, URL and diff tools</small></button>',
+    '<button class="jarvis-tool-link" data-tool-action="academy"><strong>Code Academy</strong><small>Lessons and learning progress</small></button>',
+    '<button class="jarvis-tool-link" data-tool-action="snippets"><strong>Snippet vault</strong><small>Your saved code snippets</small></button>',
+    '<button class="jarvis-tool-link" data-tool-action="markdown"><strong>Markdown editor</strong><small>Write and preview Markdown</small></button>',
+    '<button class="jarvis-tool-link" data-tool-action="sandbox"><strong>HTML / CSS sandbox</strong><small>Preview your page locally</small></button>',
+    '<button class="jarvis-tool-link" data-tool-action="contrast"><strong>Color contrast</strong><small>Check accessible colors</small></button>',
+    '<button class="jarvis-tool-link" data-tool-action="github-home"><strong>Open GitHub</strong><small>Visit github.com</small></button>',
+    '<button class="jarvis-tool-link" data-tool-action="settings"><strong>Settings</strong><small>Configure this workspace</small></button>',
+    '<button class="jarvis-tool-link" data-tool-action="launchers"><strong>Quick launchers</strong><small>Your saved website shortcuts</small></button>',
+    '</div></div></header>',
+    '<main class="jarvis-chat"><div class="jarvis-chat-head"><div><div class="jarvis-section-title" id="jarvisPanelTitle">CHAT // READY</div><div class="jarvis-section-sub" id="jarvisPanelSubtitle">Ask something, or use a local command.</div></div><div class="jarvis-usage" id="jarvisUsage">0 AI requests · 0 tokens</div></div>',
+    '<div class="jarvis-messages" id="jarvisMessages" aria-live="polite"><div class="jarvis-welcome" id="jarvisWelcome"><div class="jarvis-welcome-kicker">SYSTEM READY / LOCAL ROUTER ACTIVE</div><h2>What are we working on?</h2><p>One prompt bar for chat, image search and creating things. Existing workspace tools run directly without calling Gemini.</p><div class="jarvis-suggestions"><button class="jarvis-suggestion" type="button" data-prompt="Show my tasks">Show my tasks</button><button class="jarvis-suggestion" type="button" data-prompt="Open the GitHub tracker">Open GitHub tracker</button><button class="jarvis-suggestion" type="button" data-prompt="Format JSON: {&quot;ready&quot;:true,&quot;version&quot;:1}">Format JSON locally</button><button class="jarvis-suggestion" type="button" data-prompt="What tools are available?">What tools are available?</button></div></div></div>',
+    '<div class="jarvis-composer"><div class="jarvis-mode-row" role="tablist" aria-label="Assistant mode"><button class="jarvis-mode active" type="button" data-jarvis-mode="chat" role="tab" aria-selected="true">CHAT</button><button class="jarvis-mode" type="button" data-jarvis-mode="image" role="tab" aria-selected="false">IMAGE</button><button class="jarvis-mode" type="button" data-jarvis-mode="create" role="tab" aria-selected="false">CREATE</button><span class="jarvis-mode-help" id="jarvisModeHelp">CHAT · LOCAL COMMANDS RUN FIRST</span></div>',
+    '<form id="jarvisForm"><div class="jarvis-composer-row"><input type="file" id="jarvisFile" accept="image/*" hidden><button class="jarvis-icon-btn" id="jarvisAttach" type="button" title="Attach an image" aria-label="Attach an image"><svg viewBox="0 0 24 24"><path d="m8 12.5 7.1-7.1a3 3 0 0 1 4.2 4.2l-9 9a5 5 0 0 1-7.1-7.1l9.2-9.2"/></svg></button><textarea id="jarvisInput" class="jarvis-input" rows="1" placeholder="Message Jarvis…" aria-label="Message Jarvis"></textarea><button class="jarvis-icon-btn" id="jarvisMic" type="button" title="Voice input" aria-label="Start voice input"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8 22h8"/></svg></button><button class="jarvis-icon-btn jarvis-send" id="jarvisSend" type="submit" aria-label="Send prompt"><svg viewBox="0 0 24 24"><path d="m4 4 17 8-17 8 3-8zM7 12h14"/></svg></button></div>',
+    '<div class="jarvis-attachment" id="jarvisAttachment"><img id="jarvisAttachmentPreview" alt=""><span id="jarvisAttachmentName"></span><button id="jarvisRemoveAttachment" type="button">REMOVE</button></div><div class="jarvis-composer-foot"><span id="jarvisComposerHint">ENTER TO SEND · SHIFT + ENTER FOR A NEW LINE</span><span id="jarvisProviderHint">LOCAL TOOLS FIRST · GEMINI OPTIONAL</span></div></form></div></main>'
+  ].join("");
+  workspace.appendChild(jarvis);
 
-const picker=document.createElement("div");
-picker.className="mode-picker";picker.id="workspaceModePicker";picker.setAttribute("role","dialog");picker.setAttribute("aria-modal","true");picker.setAttribute("aria-labelledby","modePickerTitle");
-picker.innerHTML=String.raw`
-<div class="mode-picker-inner"><div class="mode-picker-kicker">DEV.BLUEPRINT // SELECT YOUR INTERFACE</div><h1 class="mode-picker-title" id="modePickerTitle">Choose your <span>workspace.</span></h1><p class="mode-picker-sub">Start with the familiar developer dashboard or switch into the JARVIS assistant interface.</p>
-<div class="mode-picker-cards">
-<button class="mode-choice" type="button" data-start-mode="standard"><span class="mode-choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M7 14h4M7 17h7"/></svg></span><strong>Standard workspace</strong><small>The dashboard you already use: modes, GitHub tracking, developer tools and the coding academy.</small><span class="mode-arrow">↗</span></button>
-<button class="mode-choice" type="button" data-start-mode="jarvis"><span class="mode-choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 2 8 4.5v11L12 22l-8-4.5v-11zM12 6v12M7 8.8l10 6.4M17 8.8 7 15.2"/></svg></span><strong>JARVIS assistant</strong><small>AI chat, voice interaction and image results in a dedicated command interface.</small><span class="mode-arrow">↗</span></button>
-</div><div class="mode-picker-foot"><span>BLUEPRINT SYSTEMS / BROWSER WORKSPACE</span><span>YOU CAN SWITCH MODES ANYTIME</span></div></div>`;
-document.body.appendChild(picker);
+  const picker = document.createElement("div");
+  picker.className = "mode-picker";
+  picker.id = "workspaceModePicker";
+  picker.setAttribute("role", "dialog");
+  picker.setAttribute("aria-modal", "true");
+  picker.innerHTML = '<div class="mode-picker-inner"><div class="mode-picker-kicker">DEV.BLUEPRINT // SELECT YOUR INTERFACE</div><h1 class="mode-picker-title">Choose your <span>workspace.</span></h1><p class="mode-picker-sub">Open your developer dashboard or use the compact Jarvis prompt workspace.</p><div class="mode-picker-cards"><button class="mode-choice" type="button" data-start-mode="standard"><span class="mode-choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M7 14h4M7 17h7"/></svg></span><strong>Standard workspace</strong><small>Dashboard, GitHub tracking, API Lab, developer tools and coding academy.</small></button><button class="mode-choice" type="button" data-start-mode="jarvis"><span class="mode-choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 2 8 4.5v11L12 22l-8-4.5v-11zM12 6v12M7 8.8l10 6.4M17 8.8 7 15.2"/></svg></span><strong>JARVIS</strong><small>One prompt bar, one chat, three modes and direct access to existing tools.</small></button></div><div class="mode-picker-foot"><span>BLUEPRINT SYSTEMS / BROWSER WORKSPACE</span><span>SWITCH AT ANY TIME</span></div></div>';
+  document.body.appendChild(picker);
 
-const connectModal=document.createElement("div");
-connectModal.className="jarvis-connection-modal";connectModal.hidden=true;connectModal.id="jarvisConnectionModal";
-connectModal.innerHTML=String.raw`
-<form class="jarvis-connection-card" id="jarvisConnectForm"><h2>Connect Hugging Face</h2><p>Use a token with Inference Providers permission. It is held in this page's memory and is not saved to localStorage or the repository.</p><label class="jarvis-token-label" for="jarvisToken">HUGGING FACE ACCESS TOKEN</label><input class="jarvis-token-input" id="jarvisToken" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a new token for this session" required><label class="jarvis-token-label" for="jarvisModel">CHAT MODEL</label><input class="jarvis-token-input" id="jarvisModel" type="text" value="deepseek-ai/DeepSeek-V4.1-Flash:fastest" autocomplete="off" spellcheck="false"><p class="jarvis-connection-warning">A browser token can be inspected by someone with access to this browser session. For a public production site, use a server-side proxy and a server secret.</p><div class="jarvis-connection-actions"><button type="button" id="jarvisCancelConnect">CANCEL</button><button class="primary" type="submit">CONNECT SESSION</button></div></form>`;
-document.body.appendChild(connectModal);
+  const modal = document.createElement("div");
+  modal.className = "jarvis-modal";
+  modal.hidden = true;
+  modal.innerHTML = '<form class="jarvis-modal-card" id="jarvisConnectForm"><h2>Connect Google AI Studio</h2><p>Paste a Gemini API key from Google AI Studio. The key stays in this page memory and is not written to local storage.</p><label class="jarvis-key-label" for="jarvisKey">GEMINI API KEY</label><input class="jarvis-key-input" id="jarvisKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key" required><label class="jarvis-key-label" for="jarvisModel">TEXT MODEL</label><input class="jarvis-key-input" id="jarvisModel" type="text" value="gemini-2.5-flash-lite" autocomplete="off" spellcheck="false"><p class="jarvis-modal-note">This is a static website, so the key is visible to the browser while requests run. Do not use a key with billing enabled on a public site. AI Studio free-tier models still have rate limits.</p><div class="jarvis-modal-actions"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">GET API KEY ↗</a><button type="button" id="jarvisCancelConnect">CANCEL</button><button class="primary" type="submit">CONNECT</button></div></form>';
+  document.body.appendChild(modal);
 
-let hfToken="",modelName="deepseek-ai/DeepSeek-V4.1-Flash:fastest",busy=false,speechEnabled=true,recognition=null;
-const supportsSpeech=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
-const conversation=[{role:"system",content:"You are JARVIS, a precise and calm assistant inside a browser-based developer workspace. Be helpful and clear. Do not claim to control the user's device, see their screen, access their accounts, inspect files, or browse the entire internet. You can help with information the user provides and trigger the workspace image-search feature. Clearly state uncertainty. Keep responses age-appropriate."}];
-const input=$("#jarvisInput"),messages=$("#jarvisMessages"),modelStatus=$("#jarvisModelStatus"),voiceStatus=$("#jarvisVoiceStatus"),reactor=$("#jarvisReactor"),reactorLabel=$("#jarvisReactorLabel"),connectButton=$("#jarvisConnect");
+  const input = $("#jarvisInput"), messages = $("#jarvisMessages"), connectButton = $("#jarvisConnect");
+  const statusLabel = $("#jarvisStatus"), usageLabel = $("#jarvisUsage"), toolsPop = $("#jarvisToolsPop"), toolsToggle = $("#jarvisToolsToggle");
+  const modeHelp = $("#jarvisModeHelp"), fileInput = $("#jarvisFile"), attachment = $("#jarvisAttachment");
+  let apiKey = "", modelName = "gemini-2.5-flash-lite", currentMode = "chat", busy = false, pendingImage = null, recognition = null;
+  let requestCount = 0, tokenCount = 0, speechReplies = false;
+  const contents = [], history = [], historyKey = "devblueprint_jarvis_history_v2";
 
-function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function showPicker(){picker.hidden=false;jarvis.hidden=true;dashboard.hidden=false;dashboard.style.display="";if(academy)academy.hidden=true;const first=$('[data-start-mode="standard"]',picker);if(first)first.focus();}
-function chooseMode(next){picker.hidden=true;if(next==="jarvis"){dashboard.hidden=true;dashboard.style.display="none";if(academy)academy.hidden=true;jarvis.hidden=false;document.body.classList.remove("sidebar-open");setSidebarOpen(false);input.focus({preventScroll:true});}else{jarvis.hidden=true;dashboard.hidden=false;dashboard.style.display="";if(academy)academy.hidden=true;}localStorage.setItem("bp26_last_mode",next);}
-const launchJarvis=document.createElement("button");
-launchJarvis.type="button";launchJarvis.className="side-link jarvis-launch-link";
-launchJarvis.innerHTML='<span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 2 8 4.5v11L12 22l-8-4.5v-11zM12 6v12M7 8.8l10 6.4M17 8.8 7 15.2"/></svg></span><span class="side-link-copy"><strong>JARVIS assistant</strong><small>Open AI interface</small></span><span class="side-active-dot"></span>';
-launchJarvis.addEventListener("click",()=>{setSidebarOpen(false);chooseMode("jarvis");});
-const sidebarInsert=sidebar&&$(".sidebar-progress",sidebar);
-if(sidebarInsert)sidebar.insertBefore(launchJarvis,sidebarInsert);else if(sidebar)sidebar.appendChild(launchJarvis);
-picker.addEventListener("click",e=>{const b=e.target.closest("[data-start-mode]");if(b)chooseMode(b.dataset.startMode);});
-$("#jarvisSwitchMode").addEventListener("click",showPicker);
-$("#jarvisBackToStandard").addEventListener("click",()=>chooseMode("standard"));
-$("#jarvisMenu").addEventListener("click",()=>{if(menu)menu.click();else setSidebarOpen(true);});
-$$(".jarvis-nav[data-jarvis-panel]").forEach(b=>b.addEventListener("click",()=>{
- $$(".jarvis-nav[data-jarvis-panel]").forEach(x=>x.classList.toggle("active",x===b));
- const p=b.dataset.jarvisPanel;
- if(p==="assistant"){$("#jarvisPanelTitle").textContent="ASSISTANT // CONVERSATION";$("#jarvisPanelSubtitle").textContent="Ask a question or tell me what you want to explore.";$("#jarvisToolCard").classList.add("jarvis-hidden");input.focus();}
- if(p==="visuals"){$("#jarvisPanelTitle").textContent="VISUALS // IMAGE SEARCH";$("#jarvisPanelSubtitle").textContent="Search and preview public images without leaving this screen.";$("#jarvisImageQuery").focus();}
- if(p==="voice"){$("#jarvisPanelTitle").textContent="VOICE // HANDS-FREE MODE";$("#jarvisPanelSubtitle").textContent=supportsSpeech?"Tap the microphone and speak. Responses can be read aloud.":"Speech input is not available in this browser.";startVoice();}
- if(p==="tools"){$("#jarvisPanelTitle").textContent="TOOLS // WORKSPACE SHORTCUTS";$("#jarvisPanelSubtitle").textContent="Open connected areas of this dashboard."};$("#jarvisToolCard").classList.toggle("jarvis-hidden",p!=="tools");
-}));
-$$("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.prompt||"";input.focus();}));
+  function saveHistory() {
+    try { localStorage.setItem(historyKey, JSON.stringify(history.slice(-30))); } catch (e) {}
+  }
+  function appendMessage(role, text, typing) {
+    const el = document.createElement("article");
+    el.className = "jarvis-message " + role;
+    if (typing) {
+      el.innerHTML = '<div class="jarvis-message-meta">JARVIS / THINKING</div><div class="jarvis-typing"><i></i><i></i><i></i></div>';
+    } else {
+      const meta = document.createElement("div"), body = document.createElement("div");
+      meta.className = "jarvis-message-meta"; meta.textContent = role === "user" ? "YOU" : "JARVIS";
+      body.className = "jarvis-message-body"; body.textContent = String(text);
+      el.append(meta, body);
+      if (role === "assistant") {
+        const actions = document.createElement("div");
+        actions.className = "jarvis-message-tools";
+        actions.innerHTML = '<button type="button" data-message-copy>COPY</button><button type="button" data-message-speak>READ ALOUD</button>';
+        el.appendChild(actions);
+      }
+      history.push({ role: role, text: String(text) }); saveHistory();
+    }
+    messages.appendChild(el); messages.scrollTop = messages.scrollHeight; return el;
+  }
+  function renderHistory() {
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(historyKey) || "[]"); } catch (e) {}
+    if (!Array.isArray(saved)) return;
+    saved.slice(-20).forEach(function (item) {
+      if (!item || (item.role !== "user" && item.role !== "assistant") || typeof item.text !== "string") return;
+      appendMessage(item.role, item.text, false);
+      contents.push({ role: item.role === "assistant" ? "model" : "user", parts: [{ text: item.text }] });
+    });
+  }
+  function updateUsage() { usageLabel.textContent = requestCount + " AI requests · " + tokenCount.toLocaleString() + " tokens"; }
+  function connected(on) {
+    statusLabel.textContent = on ? "GEMINI CONNECTED" : "LOCAL MODE READY";
+    connectButton.textContent = on ? "DISCONNECT AI" : "CONNECT AI";
+    $("#jarvisProviderHint").textContent = on ? modelName + " · LOCAL COMMANDS FIRST" : "LOCAL TOOLS FIRST · GEMINI OPTIONAL";
+  }
 
-function setStatus(v){modelStatus.textContent=v;connectButton.textContent=hfToken?"DISCONNECT AI":"CONNECT AI";$("#jarvisAiCapability").textContent=hfToken?"Hugging Face connected for this session":"AI model not connected";}
-function appendMessage(role,text,typing){
- const el=document.createElement("article");el.className="jarvis-message "+role;
- if(typing)el.innerHTML='<div class="jarvis-message-meta">JARVIS / THINKING</div><div class="jarvis-typing"><i></i><i></i><i></i></div>';
- else el.innerHTML='<div class="jarvis-message-meta">'+(role==="user"?"YOU":"JARVIS")+'</div><div class="jarvis-message-body">'+esc(text)+'</div>'+(role==="assistant"?'<div class="jarvis-message-tools"><button type="button" data-speak-message>READ ALOUD</button><button type="button" data-copy-message>COPY</button></div>':"");
- messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;
-}
-function setBusy(v){busy=v;$("#jarvisSend").disabled=v;reactor.classList.toggle("listening",v);reactorLabel.textContent=v?"PROCESSING REQUEST":"ASSISTANT IDLE";}
+  function setMode(mode) {
+    currentMode = mode;
+    $$(".jarvis-mode").forEach(function (button) {
+      const active = button.dataset.jarvisMode === mode;
+      button.classList.toggle("active", active); button.setAttribute("aria-selected", String(active));
+    });
+    if (mode === "image") {
+      $("#jarvisPanelTitle").textContent = "IMAGE // SEARCH";
+      $("#jarvisPanelSubtitle").textContent = "Find public image references without using Gemini tokens.";
+      input.placeholder = "Search images…"; modeHelp.textContent = "IMAGE SEARCH · NO AI TOKENS";
+      $("#jarvisComposerHint").textContent = "SEARCH PUBLIC IMAGE REFERENCES";
+    } else if (mode === "create") {
+      $("#jarvisPanelTitle").textContent = "CREATE // BUILD MODE";
+      $("#jarvisPanelSubtitle").textContent = "Create code, documents, prompts and structured plans.";
+      input.placeholder = "Describe what you want to create…"; modeHelp.textContent = "CREATE MODE · GEMINI TEXT";
+      $("#jarvisComposerHint").textContent = "DESCRIBE THE DELIVERABLE YOU WANT";
+    } else {
+      $("#jarvisPanelTitle").textContent = "CHAT // READY";
+      $("#jarvisPanelSubtitle").textContent = "Ask something, or use a local command.";
+      input.placeholder = "Message Jarvis…"; modeHelp.textContent = "CHAT · LOCAL COMMANDS RUN FIRST";
+      $("#jarvisComposerHint").textContent = "ENTER TO SEND · SHIFT + ENTER FOR A NEW LINE";
+    }
+    input.focus({ preventScroll: true });
+  }
 
-async function searchImages(query,showInChat){
- const q=String(query||"").trim(),grid=$("#jarvisImageGrid");if(!q){grid.innerHTML='<div class="jarvis-empty-images">ENTER A SEARCH TERM FIRST.</div>';return;}
- grid.innerHTML='<div class="jarvis-empty-images">SEARCHING PUBLIC IMAGE INDEX…</div>';
- try{
-  const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(q)+"&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=720&format=json&origin=*";
-  const r=await fetch(url);if(!r.ok)throw new Error("Image search unavailable (HTTP "+r.status+").");
-  const data=await r.json(),pages=Object.values((data.query&&data.query.pages)||{}).filter(p=>p.imageinfo&&p.imageinfo[0]&&(p.imageinfo[0].thumburl||p.imageinfo[0].url));
-  grid.replaceChildren();if(!pages.length){grid.innerHTML='<div class="jarvis-empty-images">NO IMAGE RESULTS. TRY A DIFFERENT SEARCH.</div>';return;}
-  pages.slice(0,8).forEach(p=>{const info=p.imageinfo[0],title=String(p.title||"Image").replace(/^File:/,""),a=document.createElement("a"),img=document.createElement("img"),cap=document.createElement("span");a.className="jarvis-image-result";a.href=info.descriptionurl||info.url;a.target="_blank";a.rel="noopener noreferrer";img.src=info.thumburl||info.url;img.loading="lazy";img.alt=title;cap.textContent=title;a.append(img,cap);grid.appendChild(a);});
-  if(showInChat)appendMessage("assistant","I found "+pages.length+" public image results for “"+q+"”. They are displayed in the image panel.");
- }catch(err){grid.innerHTML='<div class="jarvis-empty-images">'+esc(err.message)+'</div>';}
-}
-$("#jarvisImageForm").addEventListener("submit",e=>{e.preventDefault();searchImages($("#jarvisImageQuery").value,false);});
+  function chooseMode(next) {
+    picker.hidden = true;
+    if (next === "jarvis") {
+      dashboard.hidden = true; dashboard.style.display = "none";
+      if (academy) academy.hidden = true;
+      jarvis.hidden = false; document.body.classList.remove("sidebar-open"); setSidebarOpen(false);
+      input.focus({ preventScroll: true });
+    } else {
+      jarvis.hidden = true; dashboard.hidden = false; dashboard.style.display = "";
+      if (academy) academy.hidden = true;
+    }
+    try { localStorage.setItem("bp26_last_mode", next); } catch (e) {}
+  }
+  const launchJarvis = document.createElement("button");
+  launchJarvis.type = "button"; launchJarvis.className = "side-link jarvis-launch-link";
+  launchJarvis.innerHTML = '<span class="side-icon"><svg viewBox="0 0 24 24"><path d="m12 2 8 4.5v11L12 22l-8-4.5v-11zM12 6v12"/></svg></span><span class="side-link-copy"><strong>JARVIS</strong><small>Open prompt workspace</small></span><span class="side-active-dot"></span>';
+  launchJarvis.addEventListener("click", function () { setSidebarOpen(false); chooseMode("jarvis"); });
+  const sidebarInsert = sidebar && $(".sidebar-progress", sidebar);
+  if (sidebarInsert) sidebar.insertBefore(launchJarvis, sidebarInsert); else if (sidebar) sidebar.appendChild(launchJarvis);
 
-async function sendMessage(value){
- const text=String(value||"").trim();if(!text||busy)return;
- const imageIntent=/\b(show|find|search|display|get)\b.*\b(images?|photos?|pictures?)\b|\b(images?|photos?|pictures?)\b.*\b(of|for|about)\b/i.test(text);
- if(imageIntent){
-  input.value="";appendMessage("user",text);
-  const q=text.replace(/^(please\s+)?(show|find|search|display|get)\s+(me\s+)?/i,"").replace(/\b(images?|photos?|pictures?)\b/ig,"").replace(/\b(of|for|about)\b/ig,"").trim()||text;
-  await searchImages(q,true);
-  if(!hfToken)return;
- }else{
-  if(!hfToken){connectModal.hidden=false;$("#jarvisToken").focus();input.value=text;return;}
-  input.value="";appendMessage("user",text);
- }
- conversation.push({role:"user",content:text});while(conversation.length>15)conversation.splice(1,1);
- setBusy(true);const typing=appendMessage("assistant","",true);
- try{
-  const r=await fetch("https://router.huggingface.co/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+hfToken,"Content-Type":"application/json"},body:JSON.stringify({model:modelName,messages:conversation,max_tokens:700,temperature:.65})});
-  const d=await r.json().catch(()=>({}));if(!r.ok){const reason=d.error&&(typeof d.error==="string"?d.error:d.error.message)||d.message||("HTTP "+r.status);throw new Error(reason);}
-  const answer=d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;if(typeof answer!=="string"||!answer.trim())throw new Error("The model returned an empty response.");
-  conversation.push({role:"assistant",content:answer});typing.remove();appendMessage("assistant",answer.trim());if(speechEnabled)speak(answer.trim());
- }catch(err){typing.remove();appendMessage("assistant","I could not complete that request. "+err.message+"\n\nCheck the token permission, selected model and Hugging Face inference credits.");}
- finally{setBusy(false);}
-}
-$("#jarvisForm").addEventListener("submit",e=>{e.preventDefault();sendMessage(input.value);});
-input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#jarvisForm").requestSubmit();}});
-connectButton.addEventListener("click",()=>{if(hfToken){hfToken="";conversation.splice(1);setStatus("AI DISCONNECTED");return;}connectModal.hidden=false;$("#jarvisToken").focus();});
-$("#jarvisCancelConnect").addEventListener("click",()=>{connectModal.hidden=true;$("#jarvisToken").value="";});
-$("#jarvisConnectForm").addEventListener("submit",e=>{e.preventDefault();const t=$("#jarvisToken").value.trim(),m=$("#jarvisModel").value.trim();if(!t)return;hfToken=t;modelName=m||"deepseek-ai/DeepSeek-V4.1-Flash:fastest";$("#jarvisToken").value="";connectModal.hidden=true;setStatus("AI READY / SESSION ONLY");voiceStatus.textContent="AI CONNECTED · VOICE "+(supportsSpeech?"AVAILABLE":"UNAVAILABLE");});
+  picker.addEventListener("click", function (e) { const button = e.target.closest("[data-start-mode]"); if (button) chooseMode(button.dataset.startMode); });
+  $("#jarvisSwitchMode").addEventListener("click", function () { picker.hidden = false; jarvis.hidden = true; dashboard.hidden = false; dashboard.style.display = ""; });
+  toolsToggle.addEventListener("click", function () {
+    const open = toolsPop.classList.toggle("open"); toolsToggle.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", function (e) {
+    if (!toolsPop.contains(e.target) && !toolsToggle.contains(e.target)) {
+      toolsPop.classList.remove("open"); toolsToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+  $$(".jarvis-mode").forEach(function (button) { button.addEventListener("click", function () { setMode(button.dataset.jarvisMode); }); });
+  $$(".jarvis-suggestion").forEach(function (button) {
+    button.addEventListener("click", function () { input.value = button.dataset.prompt || ""; input.focus(); sendMessage(input.value); });
+  });
 
-function speak(text){if(!window.speechSynthesis||!text)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=1;u.pitch=1;window.speechSynthesis.speak(u);}
-function startVoice(){
- const R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R){voiceStatus.textContent="SPEECH INPUT NOT SUPPORTED";reactorLabel.textContent="VOICE INPUT UNAVAILABLE";return;}
- if(recognition){try{recognition.stop();}catch(e){}recognition=null;return;}
- recognition=new R();recognition.lang="en-US";recognition.interimResults=false;recognition.maxAlternatives=1;
- recognition.onstart=()=>{voiceStatus.textContent="LISTENING… SPEAK NOW";reactorLabel.textContent="LISTENING";reactor.classList.add("listening");};
- recognition.onresult=e=>{const t=e.results&&e.results[0]&&e.results[0][0]&&e.results[0][0].transcript;if(t){input.value=t;sendMessage(t);}};
- recognition.onerror=e=>{voiceStatus.textContent="VOICE ERROR · "+e.error.toUpperCase();};
- recognition.onend=()=>{recognition=null;reactor.classList.remove("listening");if(!busy)reactorLabel.textContent="ASSISTANT IDLE";if(voiceStatus.textContent.indexOf("LISTENING")===0)voiceStatus.textContent="VOICE STANDBY";};
- try{recognition.start();}catch(e){voiceStatus.textContent="MICROPHONE START FAILED";}
-}
-$("#jarvisMic").addEventListener("click",startVoice);
-$("#jarvisMic").addEventListener("contextmenu",e=>{e.preventDefault();speechEnabled=!speechEnabled;voiceStatus.textContent="VOICE REPLIES "+(speechEnabled?"ON":"OFF");});
-$("#jarvisSpeechCapability").textContent=supportsSpeech?"Speech recognition available (microphone permission required)":"Speech recognition unavailable in this browser";
-messages.addEventListener("click",e=>{const bubble=e.target.closest(".jarvis-message"),body=bubble&&$(".jarvis-message-body",bubble);if(!body)return;if(e.target.closest("[data-speak-message]"))speak(body.textContent);if(e.target.closest("[data-copy-message]")&&navigator.clipboard)navigator.clipboard.writeText(body.textContent).catch(()=>{});});
-$$("[data-quick-tool]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.quickTool;if(a==="github")window.open("https://github.com","_blank","noopener,noreferrer");if(a==="settings")window.location.href="settings.html";if(a==="academy"){chooseMode("standard");const l=$("[data-open='academy']");if(l)l.click();}}));
-window.addEventListener("beforeunload",()=>{hfToken="";if(window.speechSynthesis)window.speechSynthesis.cancel();if(recognition)try{recognition.stop();}catch(e){}});
-setStatus("AI NOT CONNECTED");
-showPicker();
+  function calculate(source) {
+    const compact = source.replace(/\s+/g, ""), tokens = compact.match(/\d+(?:\.\d+)?|[()+\-*/%^]/g);
+    if (!tokens || tokens.join("") !== compact) throw new Error("Use numbers and +, -, *, /, %, ^ or parentheses.");
+    let pos = 0;
+    function primary() {
+      const token = tokens[pos++];
+      if (token === "(") { const value = add(); if (tokens[pos++] !== ")") throw new Error("Missing closing parenthesis."); return value; }
+      if (token === "+") return primary();
+      if (token === "-") return -primary();
+      const value = Number(token); if (!Number.isFinite(value)) throw new Error("Invalid number."); return value;
+    }
+    function power() { let v = primary(); if (tokens[pos] === "^") { pos++; v = Math.pow(v, power()); } return v; }
+    function multiply() {
+      let v = power();
+      while (["*", "/", "%"].indexOf(tokens[pos]) !== -1) {
+        const op = tokens[pos++], right = power();
+        if ((op === "/" || op === "%") && right === 0) throw new Error("Cannot divide by zero.");
+        v = op === "*" ? v * right : op === "/" ? v / right : v % right;
+      }
+      return v;
+    }
+    function add() { let v = multiply(); while (tokens[pos] === "+" || tokens[pos] === "-") { const op = tokens[pos++], r = multiply(); v = op === "+" ? v + r : v - r; } return v; }
+    const result = add(); if (pos !== tokens.length || !Number.isFinite(result)) throw new Error("Invalid expression."); return result;
+  }
+  function readTodos() {
+    try { const data = JSON.parse(localStorage.getItem("bp26_todos") || "[]"); return Array.isArray(data) ? data : []; }
+    catch (e) { return []; }
+  }
+  function showTasks() {
+    const tasks = readTodos();
+    if (!tasks.length) return "Your scratchpad is empty. Use “add task: …” to create one. This runs locally.";
+    return "YOUR SCRATCHPAD · " + tasks.filter(function (task) { return !task.done; }).length + " open\n\n" +
+      tasks.map(function (task, index) { return (index + 1) + ". " + (task.done ? "[done] " : "[ ] ") + String(task.text || ""); }).join("\n");
+  }
+  function addTask(text) {
+    const value = text.trim(); if (!value) return "Add the task after “add task:”.";
+    const todoInput = $("#todoInput"), addButton = $("#todoAddBtn");
+    if (todoInput && addButton) { todoInput.value = value; addButton.click(); }
+    else { const tasks = readTodos(); tasks.unshift({ text: value, done: false }); try { localStorage.setItem("bp26_todos", JSON.stringify(tasks)); } catch (e) {} }
+    return "Added to your scratchpad: " + value + "\nNo Gemini request was made.";
+  }
+  function goFeature(selector, label, full) {
+    chooseMode("standard"); setSidebarOpen(false);
+    if (full) { const fullLink = $('.mode-link[data-mode="full"]'); if (fullLink) fullLink.click(); }
+    window.setTimeout(function () {
+      const target = $(selector); if (!target) return;
+      const card = target.closest("article.card") || target.closest(".card") || target;
+      card.scrollIntoView({ behavior: "smooth", block: "center" }); target.focus({ preventScroll: true });
+    }, 120);
+    return "Opened " + label + " in the Standard workspace. Handled locally.";
+  }
+  function openAcademy() {
+    chooseMode("standard"); const link = $("[data-open='academy']");
+    if (link) link.click(); else if (academy) { dashboard.hidden = true; academy.hidden = false; }
+    return "Opened Code Academy. No Gemini request was made.";
+  }
+  function decodeJwt(token) {
+    const bits = token.split("."); if (bits.length < 2) throw new Error("That does not look like a JWT.");
+    const raw = bits[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = raw + "===".slice((raw.length + 3) % 4);
+    const bin = atob(padded), bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    return JSON.stringify(JSON.parse(new TextDecoder().decode(bytes)), null, 2);
+  }
+  function localCommand(raw) {
+    const text = raw.trim(), low = text.toLowerCase();
+    if (/^(help|commands|what can you do|what tools are available|show available tools)\??$/.test(low))
+      return "BUILT-IN COMMANDS · NO AI TOKENS\n\n“open settings”, “open API Lab”, “open toolbox”, “open academy”\n“open GitHub tracker”, “open snippet vault”, “open HTML sandbox”\n“show my tasks” or “add task: finish the UI”\n“time” / “date” or “calculate 12 * (8 + 2)”\n“format JSON: {…}”, “decode JWT: …”, “inspect URL: …”\nUse Image mode to search public image references without Gemini.\n\nGemini is only used for requests that need an AI response.";
+    if (/^(time|what time is it|current time|date|what is the date|today|what day is it)\??$/.test(low))
+      return new Intl.DateTimeFormat(undefined, { weekday:"long",year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit" }).format(new Date()) + "\nDevice local time · zero AI tokens.";
+    if (/^(show|list|view|open)( my)? (tasks|scratchpad|to-do list|todo list)\??$/.test(low)) return showTasks();
+    let m = text.match(/^(?:add|create|remember)\s+(?:a\s+)?task\s*[:\-]\s*(.+)$/i) || text.match(/^add task\s+(.+)$/i);
+    if (m) return addTask(m[1]);
+    if (/^(open|go to|show) (settings|workspace settings)$/i.test(text)) { window.location.href = "settings.html"; return "Opening settings."; }
+    if (/^(open|go to|switch to) (dashboard|standard workspace|workspace)$/i.test(text)) { chooseMode("standard"); return "Switched to the Standard workspace. Zero AI tokens."; }
+    if (/^(open|go to|show) (academy|code academy|learning|learn to code)$/i.test(text)) return openAcademy();
+    if (/^(open|go to) (github|github.com)$/i.test(text)) { window.open("https://github.com","_blank","noopener,noreferrer"); return "Opened GitHub. Zero AI tokens."; }
+    if (/^(open|go to|show) (scratchpad|tasks|to-do list)$/i.test(text)) return goFeature("#todoInput","Scratchpad",false);
+    if (/^(open|go to|show) (github tracker|project tracker|repositories)$/i.test(text)) return goFeature("#githubRepoInput","GitHub Project Tracker",false);
+    if (/^(open|go to|show) (api lab|api tester)$/i.test(text)) return goFeature("#apiUrl","API Lab",false);
+    if (/^(open|go to|show) (developer toolbox|toolbox|json formatter)$/i.test(text)) return goFeature("#jsonToolInput","Developer Toolbox",false);
+    if (/^(open|go to|show) (markdown editor|markdown preview)$/i.test(text)) return goFeature("#markdownInput","Markdown editor",true);
+    if (/^(open|go to|show) (regex tester|regex)$/i.test(text)) return goFeature("#regexPattern","Regex tester",true);
+    if (/^(open|go to|show) (snippet vault|snippets)$/i.test(text)) return goFeature("#snippetName","Snippet Vault",true);
+    if (/^(open|go to|show) (html sandbox|html preview|css sandbox)$/i.test(text)) return goFeature("#playgroundCode","HTML / CSS Sandbox",true);
+    if (/^(open|go to|show) (color contrast|contrast checker)$/i.test(text)) return goFeature("#contrastForeground","Color Contrast checker",true);
+    if (/^(open|show) (quick launchers|launchers)$/i.test(text)) return goFeature("#launchGrid","Quick Launchers",false);
+    if (/^(show|open) tools$/.test(low)) { toolsPop.classList.add("open"); toolsToggle.setAttribute("aria-expanded","true"); return "Opened the workspace shortcuts menu. These actions open existing features directly."; }
+    m = text.match(/^(?:calculate|calc|solve)\s*[: ]\s*(.+)$/i) || text.match(/^what is\s+([\d\s()+\-*/%^.]+)\??$/i);
+    if (m) { try { return m[1] + " = " + calculate(m[1]) + "\nCalculated locally. Zero AI tokens."; } catch (error) { return "Calculator: " + error.message; } }
+    m = text.match(/^(?:format|pretty|beautify)\s+json\s*[:\n]?\s*([\[{][\s\S]*)$/i) || text.match(/^json\s*:\s*([\[{][\s\S]*)$/i);
+    if (m) { try { return JSON.stringify(JSON.parse(m[1]),null,2) + "\n\nFormatted locally. Zero AI tokens."; } catch (error) { return "JSON parse error: " + error.message; } }
+    m = text.match(/^(?:decode|inspect)\s+jwt\s*[: ]\s*(\S+)$/i);
+    if (m) { try { return decodeJwt(m[1]) + "\n\nDecoded locally; signature not verified. Zero AI tokens."; } catch (error) { return "JWT error: " + error.message; } }
+    m = text.match(/^(?:inspect|parse)\s+url\s*[: ]\s*(https?:\/\/\S+)$/i);
+    if (m) { try { const u = new URL(m[1]); return "URL INSPECTOR\nOrigin: " + u.origin + "\nPath: " + u.pathname + "\nQuery: " + (u.search || "none") + "\nHash: " + (u.hash || "none") + "\n\nInspected locally. Zero AI tokens."; } catch (error) { return "That URL is not valid."; } }
+    m = text.match(/^uppercase\s*[: ]\s*([\s\S]+)$/i); if (m) return m[1].toLocaleUpperCase() + "\n\nConverted locally. Zero AI tokens.";
+    m = text.match(/^lowercase\s*[: ]\s*([\s\S]+)$/i); if (m) return m[1].toLocaleLowerCase() + "\n\nConverted locally. Zero AI tokens.";
+    m = text.match(/^(?:count words|word count)\s*[: ]\s*([\s\S]+)$/i);
+    if (m) { const words = m[1].trim().split(/\s+/).filter(Boolean); return words.length + " words · " + m[1].length + " characters\nCounted locally. Zero AI tokens."; }
+    return null;
+  }
+
+  async function searchImages(query) {
+    const q = query.trim();
+    if (!q) { appendMessage("assistant","Enter a subject to search for public images."); return; }
+    const loading = document.createElement("div"); loading.className = "jarvis-image-empty"; loading.textContent = "Searching public image references…";
+    messages.appendChild(loading); messages.scrollTop = messages.scrollHeight;
+    try {
+      const url = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=" + encodeURIComponent(q) + "&gsrnamespace=6&gsrlimit=9&prop=imageinfo&iiprop=url&iiurlwidth=720&format=json&origin=*";
+      const response = await fetch(url); if (!response.ok) throw new Error("Image search unavailable (HTTP " + response.status + ").");
+      const data = await response.json();
+      const pages = Object.values((data.query && data.query.pages) || {}).filter(p => p.imageinfo && p.imageinfo[0] && (p.imageinfo[0].thumburl || p.imageinfo[0].url));
+      loading.remove();
+      if (!pages.length) { appendMessage("assistant","No matching public images were found. Try another search phrase."); return; }
+      appendMessage("assistant","Found " + pages.length + " public image references for “" + q + "”. Open an image to view its source and licensing details.");
+      const grid = document.createElement("div"); grid.className = "jarvis-image-grid";
+      pages.slice(0,9).forEach(function (page) {
+        const info = page.imageinfo[0], link = document.createElement("a"), img = document.createElement("img"), caption = document.createElement("span");
+        link.className = "jarvis-image-result"; link.href = info.descriptionurl || info.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+        img.src = info.thumburl || info.url; img.loading = "lazy"; img.referrerPolicy = "no-referrer"; img.alt = String(page.title || "Image").replace(/^File:/,"");
+        caption.textContent = img.alt; link.append(img,caption); grid.appendChild(link);
+      });
+      messages.appendChild(grid); messages.scrollTop = messages.scrollHeight;
+    } catch (error) { loading.textContent = error.message; }
+  }
+
+  function speak(text) { if (!window.speechSynthesis || !text) return; window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.rate = 1; window.speechSynthesis.speak(utterance); }
+  function startVoice() {
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Recognition) { appendMessage("assistant","Voice input is not supported in this browser. You can still type in the prompt bar."); return; }
+    if (recognition) { try { recognition.stop(); } catch (e) {} recognition = null; return; }
+    recognition = new Recognition(); recognition.lang = navigator.language || "en-US"; recognition.interimResults = false;
+    recognition.onstart = function () { statusLabel.textContent = "LISTENING"; };
+    recognition.onresult = function (event) { const words = event.results && event.results[0] && event.results[0][0] && event.results[0][0].transcript; if (words) { input.value = words; sendMessage(words); } };
+    recognition.onerror = function (event) { statusLabel.textContent = "VOICE ERROR"; appendMessage("assistant","Voice input failed: " + event.error); };
+    recognition.onend = function () { recognition = null; statusLabel.textContent = apiKey ? "GEMINI CONNECTED" : "LOCAL MODE READY"; };
+    try { recognition.start(); } catch (e) { appendMessage("assistant","Could not start the microphone. Check this website microphone permission."); }
+  }
+
+  async function sendToGemini(text) {
+    const parts = [{ text: text }];
+    if (pendingImage) parts.push({ inlineData: { mimeType: pendingImage.mimeType, data: pendingImage.data } });
+    contents.push({ role: "user", parts: parts }); while (contents.length > 16) contents.shift();
+    const typing = appendMessage("assistant","",true); busy = true; $("#jarvisSend").disabled = true; statusLabel.textContent = "GEMINI WORKING";
+    try {
+      const systemText = currentMode === "create"
+        ? "You are Jarvis Create, a careful builder in a developer workspace. Produce the requested deliverable directly: complete code, a document, a plan, a prompt, a UI specification, or structured content. Prefer finished, copy-ready output over generic advice. Never claim to change website files unless a tool actually did so. Keep responses age-appropriate."
+        : "You are Jarvis, a precise assistant inside a browser-based developer workspace. Be helpful, direct and clear. Do not claim to control the user's device, see their screen, access accounts, inspect private files or browse the entire internet. The website runs built-in local actions before calling you. Keep responses age-appropriate.";
+      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelName) + ":generateContent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: systemText }] }, contents: contents, generationConfig: { temperature: currentMode === "create" ? 0.55 : 0.7, maxOutputTokens: 1200 } })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error && data.error.message ? data.error.message : "HTTP " + response.status);
+      const responseParts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+      const answer = responseParts.filter(part => typeof part.text === "string").map(part => part.text).join("\n").trim();
+      if (!answer) throw new Error("Gemini returned an empty response. Check the API key and selected model.");
+      contents.push({ role: "model", parts: [{ text: answer }] }); while (contents.length > 16) contents.shift();
+      if (data.usageMetadata && Number.isFinite(data.usageMetadata.totalTokenCount)) tokenCount += data.usageMetadata.totalTokenCount;
+      requestCount += 1; updateUsage(); typing.remove(); appendMessage("assistant",answer); if (speechReplies) speak(answer);
+    } catch (error) {
+      typing.remove(); appendMessage("assistant","Gemini request failed: " + error.message + "\n\nLocal commands and Image mode still work without Gemini.");
+    } finally {
+      busy = false; $("#jarvisSend").disabled = false; statusLabel.textContent = apiKey ? "GEMINI CONNECTED" : "LOCAL MODE READY";
+      if (pendingImage) { pendingImage = null; $("#jarvisAttachment").classList.remove("visible"); $("#jarvisAttachmentPreview").removeAttribute("src"); $("#jarvisAttachmentName").textContent = ""; fileInput.value = ""; }
+    }
+  }
+
+  async function sendMessage(value) {
+    const text = String(value || "").trim(); if (!text || busy) return;
+    input.value = ""; appendMessage("user",text);
+    if (currentMode === "image") { await searchImages(text); return; }
+    const direct = localCommand(text);
+    if (direct !== null) { appendMessage("assistant",direct); return; }
+    if (!apiKey) {
+      modal.hidden = false; $("#jarvisKey").focus();
+      appendMessage("assistant","This request needs Gemini. Connect your Google AI Studio key to continue. Built-in commands do not need a key.");
+      input.value = text; return;
+    }
+    await sendToGemini(currentMode === "create" ? "Create this deliverable:\n\n" + text : text);
+  }
+
+  $("#jarvisForm").addEventListener("submit", e => { e.preventDefault(); sendMessage(input.value); });
+  input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#jarvisForm").requestSubmit(); } });
+  $("#jarvisMic").addEventListener("click",startVoice);
+  $("#jarvisAttach").addEventListener("click",() => fileInput.click());
+  fileInput.addEventListener("change",function () {
+    const file = fileInput.files && fileInput.files[0]; if (!file) return;
+    if (!file.type || file.type.indexOf("image/") !== 0 || file.size > 8 * 1024 * 1024) { appendMessage("assistant","Attach an image smaller than 8 MB."); fileInput.value = ""; return; }
+    const reader = new FileReader();
+    reader.onload = function () {
+      const value = String(reader.result || "");
+      pendingImage = { name:file.name,mimeType:file.type,data:value.split(",")[1] || "" };
+      $("#jarvisAttachmentPreview").src = value; $("#jarvisAttachmentName").textContent = file.name; $("#jarvisAttachment").classList.add("visible");
+    };
+    reader.readAsDataURL(file);
+  });
+  $("#jarvisRemoveAttachment").addEventListener("click",function () {
+    pendingImage = null; fileInput.value = ""; $("#jarvisAttachmentPreview").removeAttribute("src"); $("#jarvisAttachmentName").textContent = ""; attachment.classList.remove("visible");
+  });
+
+  connectButton.addEventListener("click",function () {
+    if (apiKey) { apiKey = ""; modelName = "gemini-2.5-flash-lite"; contents.splice(0); connected(false); appendMessage("assistant","Gemini disconnected. Local tools and Image mode remain available."); return; }
+    modal.hidden = false; $("#jarvisKey").focus();
+  });
+  $("#jarvisCancelConnect").addEventListener("click",function () { modal.hidden = true; $("#jarvisKey").value = ""; });
+  modal.addEventListener("click",function (e) { if (e.target === modal) modal.hidden = true; });
+  $("#jarvisConnectForm").addEventListener("submit",function (e) {
+    e.preventDefault(); const key = $("#jarvisKey").value.trim(), model = $("#jarvisModel").value.trim();
+    if (!key) return;
+    if (!/^[a-zA-Z0-9._-]+$/.test(model)) { appendMessage("assistant","The model name contains invalid characters."); return; }
+    apiKey = key; modelName = model; $("#jarvisKey").value = ""; modal.hidden = true; connected(true);
+    appendMessage("assistant","Gemini is connected for this page session. Your key has not been saved. Local commands still run first and use zero Gemini tokens.");
+  });
+  messages.addEventListener("click",function (e) {
+    const bubble = e.target.closest(".jarvis-message"), body = bubble && $(".jarvis-message-body",bubble); if (!body) return;
+    if (e.target.closest("[data-message-copy]") && navigator.clipboard) navigator.clipboard.writeText(body.textContent).catch(() => {});
+    if (e.target.closest("[data-message-speak]")) speak(body.textContent);
+  });
+
+  $$(".jarvis-tool-link").forEach(function (button) {
+    button.addEventListener("click",function () {
+      const action = button.dataset.toolAction; toolsPop.classList.remove("open"); toolsToggle.setAttribute("aria-expanded","false");
+      if (action === "tasks") appendMessage("assistant",showTasks());
+      else if (action === "github") appendMessage("assistant",goFeature("#githubRepoInput","GitHub Project Tracker",false));
+      else if (action === "api") appendMessage("assistant",goFeature("#apiUrl","API Lab",false));
+      else if (action === "toolbox") appendMessage("assistant",goFeature("#jsonToolInput","Developer Toolbox",false));
+      else if (action === "academy") appendMessage("assistant",openAcademy());
+      else if (action === "snippets") appendMessage("assistant",goFeature("#snippetName","Snippet Vault",true));
+      else if (action === "markdown") appendMessage("assistant",goFeature("#markdownInput","Markdown editor",true));
+      else if (action === "sandbox") appendMessage("assistant",goFeature("#playgroundCode","HTML / CSS Sandbox",true));
+      else if (action === "contrast") appendMessage("assistant",goFeature("#contrastForeground","Color Contrast checker",true));
+      else if (action === "github-home") window.open("https://github.com","_blank","noopener,noreferrer");
+      else if (action === "settings") window.location.href = "settings.html";
+      else if (action === "launchers") appendMessage("assistant",goFeature("#launchGrid","Quick Launchers",false));
+    });
+  });
+
+  document.addEventListener("keydown",function (e) {
+    if (e.key === "Escape" && !modal.hidden) modal.hidden = true;
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && !jarvis.hidden) { e.preventDefault(); input.focus(); }
+  });
+
+  renderHistory(); updateUsage(); connected(false); setMode("chat");
+  picker.hidden = false; jarvis.hidden = true; dashboard.hidden = false; dashboard.style.display = "";
+  if (academy) academy.hidden = true;
+  const first = $('[data-start-mode="standard"]',picker); if (first) first.focus({ preventScroll:true });
+  window.addEventListener("beforeunload",function () {
+    apiKey = ""; if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (recognition) { try { recognition.stop(); } catch (e) {} }
+  });
 })();
