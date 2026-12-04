@@ -211,12 +211,12 @@
     '<div class="jarvis-metric-grid"><article class="jarvis-metric"><span>AI REQUESTS</span><strong id="jarvisHubRequests">0</strong><small>Gemini calls this session</small></article><article class="jarvis-metric"><span>LOCAL ACTIONS</span><strong id="jarvisHubLocal">0</strong><small>Handled without AI</small></article><article class="jarvis-metric"><span>LEARNED SIGNALS</span><strong id="jarvisHubSignals">0</strong><small>Broad patterns on this device</small></article></div>',
     '<div class="jarvis-section-row"><div><div class="jarvis-micro-label">QUICK ACCESS</div><h3>Jump into a tool</h3></div><span class="jarvis-subtle">LOCAL FIRST</span></div>',
     '<div class="jarvis-launch-grid">',
-    '<button class="jarvis-launch-card" type="button" data-tool-action="tasks"><span>▤</span><strong>Scratchpad</strong><small>Tasks and notes</small></button>',
-    '<button class="jarvis-launch-card" type="button" data-tool-action="github"><span>⌘</span><strong>GitHub tracker</strong><small>Projects and builds</small></button>',
-    '<button class="jarvis-launch-card" type="button" data-tool-action="api"><span>↗</span><strong>API Lab</strong><small>Request inspector</small></button>',
-    '<button class="jarvis-launch-card" type="button" data-tool-action="toolbox"><span>{ }</span><strong>Dev toolbox</strong><small>Format and decode</small></button>',
-    '<button class="jarvis-launch-card" type="button" data-tool-action="snippets"><span>⌘</span><strong>Snippet vault</strong><small>Saved code</small></button>',
-    '<button class="jarvis-launch-card" type="button" data-tool-action="sandbox"><span>◫</span><strong>HTML sandbox</strong><small>Live page preview</small></button>',
+    '<button class="jarvis-launch-card jarvis-tool-link" type="button" data-tool-action="tasks"><span>▤</span><strong>Scratchpad</strong><small>Tasks and notes</small></button>',
+    '<button class="jarvis-launch-card jarvis-tool-link" type="button" data-tool-action="github"><span>⌘</span><strong>GitHub tracker</strong><small>Projects and builds</small></button>',
+    '<button class="jarvis-launch-card jarvis-tool-link" type="button" data-tool-action="api"><span>↗</span><strong>API Lab</strong><small>Request inspector</small></button>',
+    '<button class="jarvis-launch-card jarvis-tool-link" type="button" data-tool-action="toolbox"><span>{ }</span><strong>Dev toolbox</strong><small>Format and decode</small></button>',
+    '<button class="jarvis-launch-card jarvis-tool-link" type="button" data-tool-action="snippets"><span>⌘</span><strong>Snippet vault</strong><small>Saved code</small></button>',
+    '<button class="jarvis-launch-card jarvis-tool-link" type="button" data-tool-action="sandbox"><span>◫</span><strong>HTML sandbox</strong><small>Live page preview</small></button>',
     '</div><div class="jarvis-hub-foot"><span>VERTICAL DOCK / SWITCH SPACES</span><span>SWIPE LEFT OR RIGHT →</span></div></div></section>',
     '<section class="jarvis-panel jarvis-panel-memory" data-jarvis-panel="memory"><div class="jarvis-panel-scroll">',
     '<div class="jarvis-panel-eyebrow">02 / ADAPTIVE PROFILE</div><div class="jarvis-panel-heading"><div><h2>Personalization</h2><p>Jarvis can learn your workflow without keeping your messages.</p></div><span class="jarvis-private-pill">DEVICE ONLY</span></div>',
@@ -667,7 +667,7 @@
       const usedTokens = data.usage && Number.isFinite(data.usage.total_tokens) ? data.usage.total_tokens :
         data.usageMetadata && Number.isFinite(data.usageMetadata.totalTokenCount) ? data.usageMetadata.totalTokenCount : 0;
       tokenCount += usedTokens;
-      requestCount += 1; updateUsage(); typing.remove(); appendMessage("assistant",answer); if (speechReplies) speak(answer);
+      requestCount += 1; updateUsage(); renderLearningPanels(); typing.remove(); appendMessage("assistant",answer); if (speechReplies) speak(answer);
     } catch (error) {
       typing.remove(); appendMessage("assistant","Gemini request failed: " + error.message + "\\n\\nLocal commands and Image mode still work without Gemini.");
     } finally {
@@ -682,7 +682,7 @@
     recordLearning(detectedIntent,currentMode);
     if (currentMode === "image") { await searchImages(text); return; }
     const direct = localCommand(text);
-    if (direct !== null) { appendMessage("assistant",direct); return; }
+    if (direct !== null) { recordFeature("local-command"); appendMessage("assistant",direct); return; }
     if (!apiKey) {
       modal.hidden = false; $("#jarvisKey").focus();
       appendMessage("assistant","This request needs Gemini. Connect your Google AI Studio key to continue. Built-in commands do not need a key.");
