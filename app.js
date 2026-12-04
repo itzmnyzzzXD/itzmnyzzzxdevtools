@@ -228,4 +228,33 @@ function contrast(){
  out.textContent=ratio.toFixed(2)+":1 · "+(ratio>=4.5?"AA NORMAL PASS":ratio>=3?"AA LARGE PASS":"CONTRAST TOO LOW");
 }
 ["contrastForeground","contrastBackground"].forEach(function(id){const el=document.getElementById(id);if(el)el.addEventListener("input",contrast);});contrast();
+
+/* Accessible navigation drawer. It starts closed and can be opened from the topbar. */
+const sidebarElement=document.getElementById("workspaceSidebar");
+const sidebarToggle=document.getElementById("sidebarToggle");
+const sidebarClose=document.getElementById("sidebarClose");
+const sidebarBackdrop=document.getElementById("sidebarBackdrop");
+function setSidebarOpen(open){
+  if(!sidebarElement||!sidebarToggle)return;
+  document.body.classList.toggle("sidebar-open",!!open);
+  sidebarToggle.setAttribute("aria-expanded",String(!!open));
+  sidebarToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+  sidebarElement.setAttribute("aria-hidden",String(!open));
+  if(open && sidebarClose) sidebarClose.focus({preventScroll:true});
+}
+if(sidebarToggle)sidebarToggle.addEventListener("click",function(){
+  setSidebarOpen(!document.body.classList.contains("sidebar-open"));
+});
+if(sidebarClose)sidebarClose.addEventListener("click",function(){setSidebarOpen(false);sidebarToggle.focus({preventScroll:true});});
+if(sidebarBackdrop)sidebarBackdrop.addEventListener("click",function(){setSidebarOpen(false);sidebarToggle.focus({preventScroll:true});});
+document.addEventListener("keydown",function(event){
+  if(event.key==="Escape"&&document.body.classList.contains("sidebar-open")){
+    setSidebarOpen(false);sidebarToggle.focus({preventScroll:true});
+  }
+});
+document.querySelectorAll(".mode-link,.academy-link,[data-open='academy']").forEach(function(link){
+  link.addEventListener("click",function(){setSidebarOpen(false);});
+});
+setSidebarOpen(false);
+
 })();
