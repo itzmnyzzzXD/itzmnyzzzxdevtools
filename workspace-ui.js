@@ -224,7 +224,7 @@
     '<div class="jarvis-setting-row"><div><strong>Adaptive learning</strong><small>Remember broad usage patterns on this device.</small></div><label class="jarvis-switch"><input id="jarvisLearningToggle" type="checkbox" checked><span></span></label></div>',
     '<div class="jarvis-setting-row"><div><strong>Response style</strong><small>Choose how Jarvis should format its answers.</small></div><select id="jarvisResponseStyle" class="jarvis-select"><option value="balanced">Balanced</option><option value="concise">Concise</option><option value="detailed">Detailed</option></select></div>',
     '<div class="jarvis-memory-list"><div class="jarvis-micro-label">WHAT IT HAS LEARNED</div><div id="jarvisLearningSummary" class="jarvis-learning-summary">No patterns recorded yet.</div></div>',
-    '<div class="jarvis-privacy-actions"><button class="jarvis-outline-button" id="jarvisClearLearning" type="button">CLEAR LEARNED PATTERNS</button><span>Nothing here is sent to Gemini.</span></div></div></section>',
+    '<div class="jarvis-privacy-actions"><button class="jarvis-outline-button" id="jarvisClearLearning" type="button">CLEAR LEARNED PATTERNS</button><span>Saved usage counters stay on this device.</span></div></div></section>',
     '<section class="jarvis-panel jarvis-panel-signals" data-jarvis-panel="signals"><div class="jarvis-panel-scroll">',
     '<div class="jarvis-panel-eyebrow">03 / WORKFLOW TELEMETRY</div><div class="jarvis-panel-heading"><div><h2>Activity signals</h2><p>A lightweight view of how you use this workspace.</p></div><span class="jarvis-live-pill"><i></i> LOCAL</span></div>',
     '<div class="jarvis-signal-card"><div class="jarvis-micro-label">MOST USED WORKFLOW</div><h3 id="jarvisMostUsed">Waiting for activity</h3><p id="jarvisMostUsedHint">As you work, broad categories will appear here.</p><div id="jarvisSignalBars" class="jarvis-signal-bars"></div></div>',
@@ -349,7 +349,8 @@
     const panel = $('.jarvis-panel[data-jarvis-panel="' + name + '"]',jarvisDeck);
     if (!panel || !jarvisDeck) return;
     jarvisDeck.classList.add("is-shifting");
-    jarvisDeck.scrollTo({ left: panel.offsetLeft - jarvisDeck.offsetLeft, behavior: "smooth" });
+    const deckRect = jarvisDeck.getBoundingClientRect(), panelRect = panel.getBoundingClientRect();
+    jarvisDeck.scrollTo({ left: jarvisDeck.scrollLeft + panelRect.left - deckRect.left, behavior: "smooth" });
     setActiveJarvisPanel(name);
     window.setTimeout(() => jarvisDeck.classList.remove("is-shifting"),430);
   }
@@ -359,10 +360,11 @@
       jarvisDeck.classList.add("is-shifting"); window.clearTimeout(jarvisScrollTimer);
       jarvisScrollTimer = window.setTimeout(function(){
         jarvisDeck.classList.remove("is-shifting");
-        const panels = $(".jarvis-panel",jarvisDeck), center = jarvisDeck.scrollLeft + jarvisDeck.clientWidth * .5;
+        const panels = $(".jarvis-panel",jarvisDeck), deckRect = jarvisDeck.getBoundingClientRect(), center = deckRect.left + deckRect.width * .5;
         let closest = panels[0], distance = Infinity;
         panels.forEach(panel => {
-          const nextDistance = Math.abs(center - (panel.offsetLeft - jarvisDeck.offsetLeft + panel.clientWidth * .5));
+          const panelRect = panel.getBoundingClientRect();
+          const nextDistance = Math.abs(center - (panelRect.left + panelRect.width * .5));
           if (nextDistance < distance) { distance = nextDistance; closest = panel; }
         });
         if (closest) setActiveJarvisPanel(closest.dataset.jarvisPanel);
@@ -374,7 +376,7 @@
     },{passive:false});
     jarvisDeck.addEventListener("keydown",function(e){
       if (!["ArrowLeft","ArrowRight"].includes(e.key) || e.target.matches("input,textarea,select,button")) return;
-      e.preventDefault(); navigateJarvisPanel(e.key === "ArrowRight" ? "hub" : "chat");
+      e.preventDefault(); const names = ["chat","hub","memory","signals"], active = $(".jarvis-rail-button.active"), current = Math.max(0,names.indexOf(active && active.dataset.jarvisDestination)); navigateJarvisPanel(names[Math.max(0,Math.min(names.length-1,current + (e.key === "ArrowRight" ? 1 : -1)))]);
     });
   }
   const learningToggle = $("#jarvisLearningToggle"), responseStyle = $("#jarvisResponseStyle");
