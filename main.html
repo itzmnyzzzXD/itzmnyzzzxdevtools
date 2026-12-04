@@ -959,6 +959,12 @@ body:before{opacity:.8}
 .contrast-sample{min-height:65px;display:grid;place-items:center;padding:12px;border-radius:10px;font:700 12px var(--sans)}.contrast-result{display:flex;align-items:center;padding:12px;border:1px solid rgba(139,193,247,.12);border-radius:10px;color:#b5e3ff;font:700 11px var(--mono)}
 @media(max-width:650px){.full-tool-split,.snippet-list{grid-template-columns:1fr}.snippet-form{grid-template-columns:1fr}.contrast-grid{grid-template-columns:1fr 1fr}}
 
+
+/* Visibility overrides for the mode switcher and app-level view changes. */
+#dashboardView[hidden],#academyView[hidden]{display:none!important}
+body .shell > section.grid > article.card.mode-hidden,body .shell > section.extended-grid > article.card.mode-hidden{display:none!important}
+body .shell > section.extended-grid.mode-hidden{display:none!important}
+#dashboardView .section-intro.mode-hidden{display:none!important}
 </style>
 </head>
 <body>
