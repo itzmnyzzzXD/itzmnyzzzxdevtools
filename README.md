@@ -21,7 +21,9 @@ Additional sections continue below the original cards, so the page is meant to b
 - **Actions build monitor:** inspect queued, running, passed and failed workflows. Open a run to load its jobs and individual steps. The displayed percentage is an estimate based on job-step states; GitHub does not provide a universal workflow percentage.
 - **Commit stream:** recent commit messages across imported repositories.
 - **Project health:** repository totals, stars, open ticket count and recent issue links.
-- **Developer toolbox:** JSON formatter, UUID generator, Unix timestamp converter and UTF-8 Base64 encoder.
+- **Delivery feed:** live open pull requests and published releases across imported repositories.
+- **API request lab:** send HTTP requests, edit headers and bodies, inspect status/duration/response data, and copy response text or a cURL command. Requests run directly in the browser and remain subject to CORS.
+- **Developer toolbox:** JSON formatter/minifier, JSON-to-TypeScript generator, local JWT decoder (signature not verified), URL inspector, and line-based text diff.
 
 ## Settings
 
@@ -40,7 +42,7 @@ The existing settings page keeps the same blueprint appearance and includes:
 
 - Public repositories work without a token. Private repositories are intentionally not supported by this static client.
 - GitHub API requests are anonymous and rate-limited. The dashboard reports the remaining quota when GitHub sends that header.
-- Repository metadata, recent commits, open issues and Actions runs are fetched from GitHub's public REST API.
+- Repository metadata, owner avatars, recent commits, open issues, open pull requests, releases and Actions runs are fetched from GitHub's public REST API.
 - Automatic refresh checks workflow status only, to avoid repeatedly refetching every repository endpoint.
 - Job and step details are requested when a workflow is active or opened.
 
