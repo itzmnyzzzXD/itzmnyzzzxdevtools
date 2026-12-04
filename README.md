@@ -1,14 +1,26 @@
 # DEV.BLUEPRINT 26
 
-A static, iPad-friendly developer dashboard that keeps the original blue CAD blueprint background, grid, corner registration marks, and translucent glass-card styling.
+A browser-based developer workspace with a refined midnight-blue blueprint aesthetic, a responsive left navigation rail, three dashboard modes, and a Duolingo-inspired coding academy.
 
 ## Open
 
 Open the GitHub Pages site or index.html. The entry page forwards to main.html.
 
-## Dashboard
+## Workspace modes
 
-The original dashboard remains at the top:
+- **Simple:** workstation profile, clock, scratchpad and quick-launch sites.
+- **Medium:** the Simple workspace plus GitHub repository tracking, Actions builds, commits, issues, pull requests and releases.
+- **Full Dev:** everything in Medium plus the API request lab, JSON/TypeScript/JWT/URL/diff tools, Markdown preview, regex tester, local snippet vault, HTML/CSS sandbox and WCAG contrast checker.
+
+The active mode is saved in the browser. The sidebar switches between modes without navigating away.
+
+## Coding academy
+
+Choose HTML & CSS, JavaScript, Python, Swift & SwiftUI, or Luau for Roblox. Each beginner path contains six guided lessons with explanations, code examples, practical tasks and knowledge checks. Passing a quiz unlocks the next lesson and awards 25 XP. Course completion, XP and learning streaks are saved locally in the browser.
+
+## Dashboard details
+
+The developer dashboard includes:
 
 - Workstation profile and local/UTC/Unix clocks
 - GitHub public activity pulse and 48-cell activity heatmap
@@ -24,6 +36,7 @@ Additional sections continue below the original cards, so the page is meant to b
 - **Delivery feed:** live open pull requests and published releases across imported repositories.
 - **API request lab:** send HTTP requests, edit headers and bodies, inspect status/duration/response data, and copy response text or a cURL command. Requests run directly in the browser and remain subject to CORS.
 - **Developer toolbox:** JSON formatter/minifier, JSON-to-TypeScript generator, local JWT decoder (signature not verified), URL inspector, and line-based text diff.
+- **Full Dev workbench:** Markdown live preview, regex matching, a local snippet vault, a script-free HTML/CSS preview sandbox, and a WCAG contrast ratio checker.
 
 ## Settings
 
@@ -48,4 +61,4 @@ The existing settings page keeps the same blueprint appearance and includes:
 
 ## Validation
 
-The GitHub Actions workflow runs node scripts/validate.mjs on pushes and pull requests to main. It checks HTML structure, duplicate element IDs and inline JavaScript syntax.
+The GitHub Actions workflow runs node scripts/validate.mjs on pushes and pull requests to main. It checks HTML structure, duplicate element IDs, inline JavaScript syntax and the standalone app.js script.
