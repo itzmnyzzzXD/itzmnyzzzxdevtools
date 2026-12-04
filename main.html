@@ -1225,6 +1225,19 @@ npm run build</textarea><div id="markdownPreview" class="markdown-preview"><p>Pr
   </div>
 </div>
 
+<div class="detail-modal" id="workflowDetailModal" role="dialog" aria-modal="true" aria-labelledby="workflowDetailTitle">
+  <div class="detail-modal-card">
+    <div class="detail-modal-head">
+      <div>
+        <div class="detail-modal-title" id="workflowDetailTitle">WORKFLOW DETAILS</div>
+        <div class="detail-muted" id="workflowDetailSubtitle">Loading job steps…</div>
+      </div>
+      <button class="detail-modal-close" id="workflowDetailClose">CLOSE</button>
+    </div>
+    <div id="workflowDetailBody" class="detail-muted">Loading…</div>
+  </div>
+</div>
+
 <script>
 (function() {
   const DEFAULTS = {
@@ -2052,17 +2065,6 @@ npm run build</textarea><div id="markdownPreview" class="markdown-preview"><p>Pr
 </script>
 
 <script src="app.js"></script>
-<div class="detail-modal" id="workflowDetailModal" role="dialog" aria-modal="true" aria-labelledby="workflowDetailTitle">
-  <div class="detail-modal-card">
-    <div class="detail-modal-head">
-      <div>
-        <div class="detail-modal-title" id="workflowDetailTitle">WORKFLOW DETAILS</div>
-        <div class="detail-muted" id="workflowDetailSubtitle">Loading job steps…</div>
-      </div>
-      <button class="detail-modal-close" id="workflowDetailClose">CLOSE</button>
-    </div>
-    <div id="workflowDetailBody" class="detail-muted">Loading…</div>
-  </div>
-</div>
+
 </body>
 </html>
