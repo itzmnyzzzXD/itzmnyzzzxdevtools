@@ -563,11 +563,11 @@
     updateUISelection();
   }
   function selectedUIItems(){
-    const ids=$("#jarvisUILibraryGrid [data-ui-select]:checked").map(input=>input.dataset.uiSelect);
+    const ids=$$("#jarvisUILibraryGrid [data-ui-select]:checked").map(input=>input.dataset.uiSelect);
     return uiLibraryPatterns.filter(item=>ids.includes(item.id));
   }
   function getSelectedRemoteUI(){
-    return $("#jarvisRemoteUIResults [data-remote-select]:checked").map(input=>({id:input.dataset.remoteSelect,link:"https://github.com/"+input.dataset.remoteSelect}));
+    return $$("#jarvisRemoteUIResults [data-remote-select]:checked").map(input=>({id:input.dataset.remoteSelect,link:"https://github.com/"+input.dataset.remoteSelect}));
   }
   function updateUISelection(){
     const count=selectedUIItems().length+getSelectedRemoteUI().length,label=$("#jarvisUISelectionCount"),button=$("#jarvisApproveUI");
