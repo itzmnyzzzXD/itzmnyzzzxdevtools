@@ -304,8 +304,13 @@
     const result = add(); if (pos !== tokens.length || !Number.isFinite(result)) throw new Error("Invalid expression."); return result;
   }
   function readTodos() {
-    try { const data = JSON.parse(localStorage.getItem("bp26_todos") || "[]"); return Array.isArray(data) ? data : []; }
-    catch (e) { return []; }
+    const starter = [{ text: "Verify server tick optimization", done: false }, { text: "Push latest UI layout assets", done: true }];
+    try {
+      const raw = localStorage.getItem("bp26_todos");
+      if (raw === null) return starter;
+      const data = JSON.parse(raw);
+      return Array.isArray(data) ? data : starter;
+    } catch (e) { return starter; }
   }
   function showTasks() {
     const tasks = readTodos();
@@ -357,8 +362,8 @@
     if (/^(open|go to) (github|github.com)$/i.test(text)) { window.open("https://github.com","_blank","noopener,noreferrer"); return "Opened GitHub. Zero AI tokens."; }
     if (/^(open|go to|show) (scratchpad|tasks|to-do list)$/i.test(text)) return goFeature("#todoInput","Scratchpad",false);
     if (/^(open|go to|show) (github tracker|project tracker|repositories)$/i.test(text)) return goFeature("#githubRepoInput","GitHub Project Tracker",false);
-    if (/^(open|go to|show) (api lab|api tester)$/i.test(text)) return goFeature("#apiUrl","API Lab",false);
-    if (/^(open|go to|show) (developer toolbox|toolbox|json formatter)$/i.test(text)) return goFeature("#jsonToolInput","Developer Toolbox",false);
+    if (/^(open|go to|show) (api lab|api tester)$/i.test(text)) return goFeature("#apiUrl","API Lab",true);
+    if (/^(open|go to|show) (developer toolbox|toolbox|json formatter)$/i.test(text)) return goFeature("#jsonToolInput","Developer Toolbox",true);
     if (/^(open|go to|show) (markdown editor|markdown preview)$/i.test(text)) return goFeature("#markdownInput","Markdown editor",true);
     if (/^(open|go to|show) (regex tester|regex)$/i.test(text)) return goFeature("#regexPattern","Regex tester",true);
     if (/^(open|go to|show) (snippet vault|snippets)$/i.test(text)) return goFeature("#snippetName","Snippet Vault",true);
