@@ -659,6 +659,93 @@
     .tool-grid-blueprint { grid-template-columns:minmax(0,1fr); }
   }
 
+
+  /* FINAL LAYOUT PASS: every dashboard panel follows one readable vertical sequence */
+  body .shell > section.grid:not(.extended-grid) {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:16px !important;
+  }
+  body .shell > section.extended-grid {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:16px !important;
+  }
+  body .shell > section.grid > article.card,
+  body .shell > section.extended-grid > article.card {
+    display:flex !important;
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    flex:0 0 auto !important;
+    grid-column:auto !important;
+    margin:0 !important;
+  }
+  body .shell > .section-intro { width:100%; margin:2px 0 0; }
+  .card-head {
+    display:flex;
+    width:100%;
+    min-width:0;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px 12px;
+  }
+  .card-heading {
+    display:flex !important;
+    flex:1 1 220px;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+    line-height:1.45;
+  }
+  .card-heading > svg.section-icon,
+  .tool-mini-title > svg.section-icon,
+  .github-action-btn > svg.section-icon {
+    display:block !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    flex:0 0 auto !important;
+    width:28px !important;
+    height:28px !important;
+    min-width:28px !important;
+    min-height:28px !important;
+    padding:5px !important;
+    overflow:visible !important;
+    color:#59e0ff !important;
+    stroke:#59e0ff !important;
+    fill:none !important;
+    border:1px solid rgba(255,255,255,.3) !important;
+    border-radius:8px !important;
+    background:rgba(0,25,70,.28) !important;
+  }
+  .github-action-btn > svg.section-icon {
+    width:17px !important;height:17px !important;
+    min-width:17px !important;min-height:17px !important;
+    padding:1px !important;border:0 !important;background:transparent !important;
+  }
+  .card-tag { flex:0 0 auto; white-space:nowrap; }
+  .spec-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .github-kpis { display:grid;grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .tool-grid-blueprint { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+  .tool-mini { min-width:0; }
+  @media(max-width:600px) {
+    body { padding:16px 12px 32px; }
+    .shell { gap:12px; }
+    .topbar { align-items:flex-start; }
+    .top-actions { width:100%;justify-content:space-between; }
+    .card { padding:14px; }
+    .card-heading { flex-basis:100%;font-size:10px; }
+    .card-heading > svg.section-icon { width:27px !important;height:27px !important; }
+    .spec-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .tool-grid-blueprint { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media(max-width:360px) {
+    .spec-grid,.tool-grid-blueprint { grid-template-columns:minmax(0,1fr); }
+  }
+
 </style>
 </head>
 <body>
