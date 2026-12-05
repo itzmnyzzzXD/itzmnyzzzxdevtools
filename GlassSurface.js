@@ -1,5 +1,6 @@
 const mounted = new WeakMap();
 let sharedStylesReady = false;
+let filterSequence = 0;
 
 function asLength(value) {
   return typeof value === "number" ? value + "px" : String(value);
@@ -167,6 +168,59 @@ export default class GlassSurface {
       element.style.webkitMask = mask;
     }
 
+    const refractionEnabled = props.refraction !== false;
+    const filterId = "glass-surface-filter-" + (++filterSequence);
+    let filterSvg = null;
+    let usesSvgRefraction = false;
+    if (refractionEnabled && document.body) {
+      const svgNS = "http://www.w3.org/2000/svg";
+      filterSvg = document.createElementNS(svgNS, "svg");
+      filterSvg.setAttribute("aria-hidden", "true");
+      filterSvg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none";
+      const defs = document.createElementNS(svgNS, "defs");
+      const filter = document.createElementNS(svgNS, "filter");
+      filter.setAttribute("id", filterId);
+      filter.setAttribute("x", "-12%");
+      filter.setAttribute("y", "-12%");
+      filter.setAttribute("width", "124%");
+      filter.setAttribute("height", "124%");
+      filter.setAttribute("color-interpolation-filters", "sRGB");
+      const turbulence = document.createElementNS(svgNS, "feTurbulence");
+      turbulence.setAttribute("type", "fractalNoise");
+      turbulence.setAttribute("baseFrequency", "0.018 0.026");
+      turbulence.setAttribute("numOctaves", "2");
+      turbulence.setAttribute("seed", String((filterSequence % 17) + 3));
+      turbulence.setAttribute("result", "glassNoise");
+      const softenMap = document.createElementNS(svgNS, "feGaussianBlur");
+      softenMap.setAttribute("in", "glassNoise");
+      softenMap.setAttribute("stdDeviation", String(Math.max(0, Number(displace) || 0)));
+      softenMap.setAttribute("result", "glassMap");
+      const bend = document.createElementNS(svgNS, "feDisplacementMap");
+      bend.setAttribute("in", "SourceGraphic");
+      bend.setAttribute("in2", "glassMap");
+      bend.setAttribute("scale", String(Number(distortionScale) || 0));
+      bend.setAttribute("xChannelSelector", "R");
+      bend.setAttribute("yChannelSelector", "G");
+      bend.setAttribute("result", "glassBend");
+      const soften = document.createElementNS(svgNS, "feGaussianBlur");
+      soften.setAttribute("in", "glassBend");
+      soften.setAttribute("stdDeviation", "0.25");
+      filter.append(turbulence, softenMap, bend, soften);
+      defs.appendChild(filter);
+      filterSvg.appendChild(defs);
+      document.body.appendChild(filterSvg);
+
+      const isWebKit = /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg/.test(navigator.userAgent);
+      const isFirefox = /Firefox/.test(navigator.userAgent);
+      const probe = document.createElement("div");
+      probe.style.backdropFilter = "url(#" + filterId + ")";
+      usesSvgRefraction = !isWebKit && !isFirefox && probe.style.backdropFilter !== "";
+      if (usesSvgRefraction) {
+        element.style.backdropFilter = "url(#" + filterId + ") blur(10px) saturate(1.3)";
+        element.style.webkitBackdropFilter = "blur(24px) saturate(1.45)";
+      }
+    }
+
     const canvas = document.createElement("canvas");
     canvas.className = "glass-surface__canvas";
     canvas.setAttribute("aria-hidden", "true");
@@ -263,6 +317,7 @@ export default class GlassSurface {
       element,
       canvas,
       renderer: !!renderer,
+      svgRefraction: usesSvgRefraction,
       refresh: resize,
       destroy() {
         if (destroyed) return;
@@ -275,6 +330,9 @@ export default class GlassSurface {
         element.removeEventListener("pointermove", onPointerMove);
         element.removeEventListener("pointerleave", onPointerLeave);
         canvas.remove();
+        if (filterSvg) filterSvg.remove();
+        element.style.removeProperty("backdrop-filter");
+        element.style.removeProperty("-webkit-backdrop-filter");
         element.classList.remove("glass-surface");
         if (props.variant) element.classList.remove("glass-surface--" + props.variant);
         element.style.removeProperty("--glass-radius");
