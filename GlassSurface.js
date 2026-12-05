@@ -20,11 +20,11 @@ function installStyles() {
   style.id = "glassSurfaceRuntimeStyles";
   style.textContent = [
     ".glass-surface{position:relative;isolation:isolate;backdrop-filter:blur(24px) saturate(1.45);-webkit-backdrop-filter:blur(24px) saturate(1.45);--glass-bg-opacity:.1;--glass-radius:18px;--glass-rim-opacity:.52;border-radius:var(--glass-radius)}",
-    ".glass-surface:before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(145deg,rgba(255,255,255,calc(var(--glass-bg-opacity)*1.35)),rgba(255,255,255,calc(var(--glass-bg-opacity)*.28)) 46%,rgba(255,255,255,calc(var(--glass-bg-opacity)*.7))),var(--glass-backdrop-image,none);background-size:cover;background-position:center;box-shadow:inset 0 1px rgba(255,255,255,.24),inset 0 -1px rgba(255,255,255,.04)}",
+    ".glass-surface:before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(145deg,rgba(255,255,255,var(--glass-bg-opacity)),rgba(255,255,255,.025) 46%,rgba(255,255,255,.055)),var(--glass-backdrop-image,none);background-size:cover;background-position:center;box-shadow:inset 0 1px rgba(255,255,255,.24),inset 0 -1px rgba(255,255,255,.04)}",
     ".glass-surface:after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border:1px solid rgba(255,255,255,var(--glass-rim-opacity));border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.025),0 8px 28px rgba(0,0,0,.12)}",
     ".glass-surface__canvas{position:absolute!important;inset:0!important;z-index:1!important;width:100%!important;height:100%!important;display:block!important;pointer-events:none!important;border-radius:inherit!important;opacity:var(--glass-canvas-opacity,.9)!important}",
     ".glass-surface>:not(.glass-surface__canvas){position:relative;z-index:2}",
-    ".glass-surface--quiet:before{background:linear-gradient(145deg,rgba(255,255,255,calc(var(--glass-bg-opacity)*1.1)),rgba(255,255,255,calc(var(--glass-bg-opacity)*.2)) 54%,rgba(255,255,255,calc(var(--glass-bg-opacity)*.55))),var(--glass-backdrop-image,none)}",
+    ".glass-surface--quiet:before{background:linear-gradient(145deg,rgba(255,255,255,var(--glass-bg-opacity)),rgba(255,255,255,.018) 54%,rgba(255,255,255,.045)),var(--glass-backdrop-image,none)}",
     ".glass-surface--tab{overflow:hidden;box-shadow:inset 0 1px rgba(255,255,255,.14),0 8px 24px rgba(0,0,0,.18)}",
     ".glass-surface--sidebar{box-shadow:inset 0 1px rgba(255,255,255,.15),12px 0 50px rgba(0,0,0,.18)}",
     "@media(prefers-reduced-motion:reduce){.glass-surface__canvas{display:none!important}.glass-surface{scroll-behavior:auto!important}}"
