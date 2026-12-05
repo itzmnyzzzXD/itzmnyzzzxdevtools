@@ -67,10 +67,10 @@ for (const file of moduleJavaScriptFiles) {
     let source = await readFile(file, "utf8");
 
     if (file === "workspace-ui.js") {
-      if (!/^import\s+GlassSurface\s+from\s+["']\.\/GlassSurface\.js["'];/m.test(source)) {
+      if (!/^import\s+GlassSurface\s+from\s+["']\.\/GlassSurface\.js(?:\?[^"']*)?["'];/m.test(source)) {
         throw new Error("GlassSurface module import is missing or malformed.");
       }
-      source = source.replace(/^import\s+GlassSurface\s+from\s+["']\.\/GlassSurface\.js["'];\s*/m, "");
+      source = source.replace(/^import\s+GlassSurface\s+from\s+["']\.\/GlassSurface\.js(?:\?[^"']*)?["'];\s*/m, "");
     }
 
     if (file === "GlassSurface.js") {
