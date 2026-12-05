@@ -20,7 +20,7 @@ function installStyles() {
   const style = document.createElement("style");
   style.id = "glassSurfaceRuntimeStyles";
   style.textContent = [
-    ".glass-surface{position:relative;isolation:isolate;backdrop-filter:blur(24px) saturate(1.45);-webkit-backdrop-filter:blur(24px) saturate(1.45);--glass-bg-opacity:.1;--glass-radius:18px;--glass-rim-opacity:.52;border-radius:var(--glass-radius)}",
+    ".glass-surface{position:relative;isolation:isolate;backdrop-filter:blur(24px) saturate(1.45);--glass-bg-opacity:.1;--glass-radius:18px;--glass-rim-opacity:.52;border-radius:var(--glass-radius)}",
     ".glass-surface:before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(145deg,rgba(255,255,255,var(--glass-bg-opacity)),rgba(255,255,255,.025) 46%,rgba(255,255,255,.055)),var(--glass-backdrop-image,none);background-size:cover;background-position:center;box-shadow:inset 0 1px rgba(255,255,255,.24),inset 0 -1px rgba(255,255,255,.04)}",
     ".glass-surface:after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border:1px solid rgba(255,255,255,var(--glass-rim-opacity));border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.025),0 8px 28px rgba(0,0,0,.12)}",
     ".glass-surface__canvas{position:absolute!important;inset:0!important;z-index:1!important;width:100%!important;height:100%!important;display:block!important;pointer-events:none!important;border-radius:inherit!important;opacity:var(--glass-canvas-opacity,.9)!important}",
@@ -217,6 +217,9 @@ export default class GlassSurface {
       usesSvgRefraction = !isWebKit && !isFirefox && probe.style.backdropFilter !== "";
       if (usesSvgRefraction) {
         element.style.backdropFilter = "url(#" + filterId + ") blur(10px) saturate(1.3)";
+        element.style.removeProperty("-webkit-backdrop-filter");
+      } else {
+        element.style.backdropFilter = "blur(24px) saturate(1.45)";
         element.style.webkitBackdropFilter = "blur(24px) saturate(1.45)";
       }
     }
