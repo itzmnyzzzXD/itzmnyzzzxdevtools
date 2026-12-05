@@ -1,0 +1,167 @@
+/* Devverse Feature Modules — Agent Command Center, Model Control Room,
+   AI Performance Observatory, Dynamic Intent Interface, Mission Control,
+   and the ambient Reality Engine. Loaded after workspace-ui.js.
+   All data shown is real: AI telemetry comes from actual provider calls,
+   local boards persist in this browser, and unimplemented backends are labeled. */
+(function () {
+"use strict";
+const D = window.Devverse;
+if (!D) return;
+if (window.__devverseFeaturesLoaded) return; window.__devverseFeaturesLoaded = true;
+const qs = (sel, root) => (root || document).querySelector(sel);
+const qsa = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function loadStore(key, fallback) { try { const raw = localStorage.getItem(key); if (!raw) return fallback; const parsed = JSON.parse(raw); return parsed == null ? fallback : parsed; } catch (e) { return fallback; } }
+function saveStore(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } }
+function timeAgo(ts) { const s = Math.max(0, Math.round((Date.now() - ts) / 1000)); if (s < 60) return s + "s"; const m = Math.round(s / 60); if (m < 60) return m + "m"; const h = Math.round(m / 60); if (h < 24) return h + "h"; return Math.round(h / 24) + "d"; }
+function fmtNum(n) { n = Number(n) || 0; if (n >= 1e9) return (n / 1e9).toFixed(1) + "B"; if (n >= 1e6) return (n / 1e6).toFixed(1) + "M"; if (n >= 1e3) return (n / 1e3).toFixed(1) + "k"; return String(Math.round(n * 10) / 10); }
+function fmtCost(n) { if (!Number.isFinite(n)) return "—"; if (n === 0) return "$0"; if (n < 0.01) return "$" + n.toFixed(4); return "$" + n.toFixed(2); }
+function clockTime(ts) { const d = new Date(ts); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + ":" + String(d.getSeconds()).padStart(2, "0"); }
+function download(name, text, mime) { const blob = new Blob([text], { type: mime || "text/plain;charset=utf-8" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = name; a.click(); window.setTimeout(() => URL.revokeObjectURL(url), 1200); }
+
+/* ---------- Feature stylesheet: glass surfaces, accents, horizontal-first layouts ---------- */
+const style = document.createElement("style");
+style.id = "devverseFeatureStyles";
+style.textContent = [
+":root{--dv-cyan:#59e0ff;--dv-mint:#40f2ad;--dv-amber:#ffb454;--dv-violet:#b18cff;--dv-red:#ff6b7a;--dv-ink:rgba(255,255,255,.86);--dv-dim:rgba(255,255,255,.5);--dv-card:rgba(255,255,255,.028);--dv-card2:rgba(255,255,255,.055);--dv-line:rgba(255,255,255,.13)}",
+"#jarvisView .dv-scroll{display:flex!important;flex-direction:column!important;gap:15px!important;min-height:0!important}",
+"#jarvisView .dv-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:13px}",
+"#jarvisView .dv-vscroll{overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}",
+"#jarvisView .dv-vscroll::-webkit-scrollbar{width:6px}",
+"#jarvisView .dv-vscroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:99px}",
+"#jarvisView .dv-strip{display:flex;flex-flow:row nowrap;gap:11px;min-width:0;overflow-x:auto;overflow-y:hidden!important;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;padding-bottom:4px;flex:1 1 auto;min-height:0;align-items:stretch}",
+"#jarvisView .dv-strip::-webkit-scrollbar{height:6px}",
+"#jarvisView .dv-strip::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}",
+"#jarvisView .dv-grid{display:grid;gap:11px;min-height:0;flex:1 1 auto;align-content:start}",
+"#jarvisView .dv-card{position:relative;min-width:0;border:1px solid var(--dv-line);border-radius:15px;background:var(--dv-card);box-shadow:inset 0 1px rgba(255,255,255,.05);display:flex;flex-direction:column;gap:9px;min-height:0}",
+"#jarvisView .dv-card.pad{padding:15px}",
+"#jarvisView .dv-card.accent-cyan{border-color:rgba(89,224,255,.3)}#jarvisView .dv-card.accent-mint{border-color:rgba(64,242,173,.3)}#jarvisView .dv-card.accent-violet{border-color:rgba(177,140,255,.32)}#jarvisView .dv-card.accent-amber{border-color:rgba(255,180,84,.3)}",
+"#jarvisView .dv-label{color:var(--dv-dim);font:8px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}",
+"#jarvisView .dv-title{color:#fff;font:600 15px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.02em}",
+"#jarvisView .dv-sub{color:var(--dv-dim);font:9px/1.55 ui-monospace,monospace}",
+"#jarvisView .dv-rowline{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}",
+"#jarvisView .dv-btn{flex:none;min-height:33px;padding:0 12px;border:1px solid rgba(255,255,255,.24);border-radius:9px;background:rgba(255,255,255,.05);color:#fff;font:700 8.5px ui-monospace,monospace;letter-spacing:.09em;cursor:pointer;transition:background .16s,border-color .16s,transform .16s,box-shadow .16s;white-space:nowrap}",
+"#jarvisView .dv-btn:hover:not(:disabled){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45);transform:translateY(-1px)}",
+"#jarvisView .dv-btn:disabled{opacity:.35;cursor:not-allowed}",
+"#jarvisView .dv-btn.primary{background:linear-gradient(145deg,rgba(89,224,255,.9),rgba(35,150,210,.92));border-color:rgba(120,230,255,.65);color:#02141f;box-shadow:0 6px 22px rgba(60,190,255,.25)}",
+"#jarvisView .dv-btn.primary:hover:not(:disabled){background:linear-gradient(145deg,#7ceaff,#2fa8dd);box-shadow:0 8px 26px rgba(60,190,255,.4)}",
+"#jarvisView .dv-btn.danger{border-color:rgba(255,107,122,.5);color:#ffd7db;background:rgba(255,107,122,.08)}",
+"#jarvisView .dv-btn.danger:hover:not(:disabled){background:rgba(255,107,122,.2)}",
+"#jarvisView .dv-btn.ghost{background:transparent;border-color:rgba(255,255,255,.16)}",
+"#jarvisView .dv-input,#jarvisView .dv-select,#jarvisView .dv-textarea{width:100%;min-width:0;border:1px solid rgba(255,255,255,.17);border-radius:9px;background:#050507;color:#fff;font:11px/1.5 ui-monospace,monospace;padding:9px 11px;outline:none;transition:border-color .18s}",
+"#jarvisView .dv-input:focus,#jarvisView .dv-select:focus,#jarvisView .dv-textarea:focus{border-color:rgba(89,224,255,.65);box-shadow:0 0 0 2px rgba(89,224,255,.12)}",
+"#jarvisView .dv-textarea{resize:none;flex:1;min-height:64px}",
+"#jarvisView .dv-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid rgba(255,255,255,.15);border-radius:999px;color:rgba(255,255,255,.72);font:8px ui-monospace,monospace;letter-spacing:.12em;background:rgba(255,255,255,.03);white-space:nowrap}",
+"#jarvisView .dv-pill i{width:6px;height:6px;border-radius:50%;background:var(--dv-mint);box-shadow:0 0 9px var(--dv-mint)}",
+"#jarvisView .dv-pill.amber i{background:var(--dv-amber);box-shadow:0 0 9px var(--dv-amber)}",
+"#jarvisView .dv-pill.red i{background:var(--dv-red);box-shadow:0 0 9px var(--dv-red)}",
+"#jarvisView .dv-pill.cyan i{background:var(--dv-cyan);box-shadow:0 0 9px var(--dv-cyan)}",
+"#jarvisView .dv-pill.violet i{background:var(--dv-violet);box-shadow:0 0 9px var(--dv-violet)}",
+"#jarvisView .dv-metric{display:flex;flex-direction:column;gap:6px;padding:13px 14px;border:1px solid var(--dv-line);border-radius:13px;background:var(--dv-card);min-width:0;overflow:hidden}",
+"#jarvisView .dv-metric span{color:var(--dv-dim);font:8px ui-monospace,monospace;letter-spacing:.14em}",
+"#jarvisView .dv-metric strong{color:#fff;font:650 21px ui-monospace,monospace;white-space:nowrap}",
+"#jarvisView .dv-metric small{color:rgba(255,255,255,.38);font:8.5px ui-monospace,monospace}",
+"#jarvisView .dv-metric.cyan strong{color:var(--dv-cyan)}#jarvisView .dv-metric.mint strong{color:var(--dv-mint)}#jarvisView .dv-metric.violet strong{color:var(--dv-violet)}#jarvisView .dv-metric.amber strong{color:var(--dv-amber)}",
+"#jarvisView .dv-metricrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}",
+"#jarvisView .dv-empty{display:grid;place-items:center;text-align:center;gap:7px;min-height:104px;padding:18px;border:1px dashed rgba(255,255,255,.17);border-radius:13px;color:rgba(255,255,255,.44);font:10px/1.6 ui-monospace,monospace}",
+"#jarvisView .dv-empty .dv-empty-icon{font-size:22px;opacity:.5}",
+"#jarvisView .dv-note{display:flex;gap:9px;align-items:flex-start;padding:11px 13px;border-radius:11px;border:1px solid rgba(255,180,84,.22);background:rgba(255,180,84,.05);color:rgba(255,224,178,.75);font:9px/1.6 ui-monospace,monospace}",
+"#jarvisView .dv-note.info{border-color:rgba(89,224,255,.22);background:rgba(89,224,255,.05);color:rgba(207,240,255,.78)}",
+"#jarvisView .dv-fadein{animation:dvFade .32s ease both}@keyframes dvFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}",
+"#jarvisView .dv-tabs{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden!important;scrollbar-width:none}",
+"#jarvisView .dv-tabs::-webkit-scrollbar{display:none}",
+"#jarvisView .dv-tab{flex:none;min-height:30px;padding:0 12px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:transparent;color:rgba(255,255,255,.55);font:700 8.5px ui-monospace,monospace;letter-spacing:.08em;cursor:pointer}",
+"#jarvisView .dv-tab.active{background:#fff;color:#000;border-color:#fff}",
+"#jarvisView .dv-tag{display:inline-flex;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.66);font:7.5px ui-monospace,monospace;letter-spacing:.1em;background:rgba(255,255,255,.04)}",
+"#jarvisView .dv-tag.cyan{border-color:rgba(89,224,255,.35);color:#a8ecff}#jarvisView .dv-tag.mint{border-color:rgba(64,242,173,.35);color:#9df7d4}#jarvisView .dv-tag.violet{border-color:rgba(177,140,255,.4);color:#d9c9ff}#jarvisView .dv-tag.amber{border-color:rgba(255,180,84,.4);color:#ffdcae}#jarvisView .dv-tag.red{border-color:rgba(255,107,122,.4);color:#ffc4ca}",
+"#jarvisView .dv-progress{height:6px;min-height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}",
+"#jarvisView .dv-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--dv-cyan),var(--dv-mint));transition:width .3s ease}",
+"#jarvisView .dv-colgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px;min-height:0;flex:1 1 auto;align-items:stretch}",
+"#jarvisView .dv-2col{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,1.4fr);gap:13px;min-height:0;flex:1 1 auto}",
+"#jarvisView .dv-stack{display:flex;flex-direction:column;gap:9px;min-height:0;min-width:0}",
+"@media(max-width:900px){#jarvisView .dv-2col{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}}",
+"#jarvisView .jarvis-rail-button.active{box-shadow:inset 0 1px rgba(255,255,255,.12),0 8px 25px rgba(0,0,0,.22),0 0 0 1px rgba(89,224,255,.25)}",
+"#jarvisView .jarvis-rail-button.active .jarvis-rail-icon{color:var(--dv-cyan);filter:drop-shadow(0 0 7px rgba(89,224,255,.55))}",
+"#jarvisView .dv-ambient{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}",
+"#jarvisView .dv-ambient canvas{position:absolute;inset:0;width:100%;height:100%}",
+"#jarvisView .dv-ambient:after{content:\"\";position:absolute;inset:-30%;background:radial-gradient(38% 30% at 22% 8%,rgba(89,224,255,.075),transparent 70%),radial-gradient(30% 26% at 82% 16%,rgba(177,140,255,.06),transparent 70%),radial-gradient(34% 30% at 62% 88%,rgba(64,242,173,.05),transparent 70%);animation:dvAurora 26s ease-in-out infinite alternate}",
+"@keyframes dvAurora{0%{transform:translate(-2%,-1%) scale(1)}50%{transform:translate(2%,2%) scale(1.06)}100%{transform:translate(-1%,2%) scale(1.02)}}",
+"@media(prefers-reduced-motion:reduce){#jarvisView .dv-ambient:after{animation:none}}",
+"#jarvisView .dv-dot{width:7px;height:7px;flex:none;border-radius:50%;background:rgba(255,255,255,.25)}",
+"#jarvisView .dv-dot.live{background:var(--dv-mint);box-shadow:0 0 10px var(--dv-mint);animation:dvPulse 1.6s ease-in-out infinite}",
+"#jarvisView .dv-dot.busy{background:var(--dv-cyan);box-shadow:0 0 10px var(--dv-cyan);animation:dvPulse .9s ease-in-out infinite}",
+"#jarvisView .dv-dot.err{background:var(--dv-red);box-shadow:0 0 10px var(--dv-red)}",
+"@keyframes dvPulse{0%,100%{opacity:1}50%{opacity:.35}}",
+"#jarvisView .dv-ok{color:var(--dv-mint)}#jarvisView .dv-warn{color:var(--dv-amber)}#jarvisView .dv-bad{color:var(--dv-red)}#jarvisView .dv-info{color:var(--dv-cyan)}",
+"#jarvisView .dv-panel .jarvis-panel-scroll{overflow-x:hidden!important}",
+/* compact panel chrome so feature content gets the height budget */
+"#jarvisView .dv-panel .jarvis-panel-eyebrow{font-size:7.5px!important;letter-spacing:.18em!important}",
+"#jarvisView .dv-panel .jarvis-panel-heading{gap:12px!important}",
+"#jarvisView .dv-panel .jarvis-panel-heading h2{font:650 clamp(19px,2vw,26px)/1.06 -apple-system,BlinkMacSystemFont,sans-serif!important;letter-spacing:-.04em!important;margin-top:4px!important}",
+"#jarvisView .dv-panel .jarvis-panel-heading p{font:10px/1.5 -apple-system,BlinkMacSystemFont,sans-serif!important;margin-top:5px!important;max-width:640px}",
+"#jarvisView .dv-panel .dv-scroll{gap:10px!important}",
+"#jarvisView .dv-panel .dv-body{gap:10px}",
+"#jarvisView .dv-panel .dv-card.pad{padding:12px}",
+"#jarvisView .dv-panel .jarvis-live-pill,#jarvisView .dv-panel .jarvis-private-pill{padding:6px 9px!important;margin-top:0!important}",
+/* per-panel height budget: main content areas keep usable size */
+"#jarvisView .dv-models-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:10px;flex:none}",
+"#jarvisView .dv-model-card{min-height:172px}",
+"#jarvisView #dvPingResults{max-height:84px;flex:none!important}",
+"#jarvisView .dv-panel-missions .dv-kanban{min-height:252px}",
+"#jarvisView .dv-panel-missions #dvTimeline{max-height:104px;flex:none}",
+"#jarvisView .dv-panel-agents .dv-mission-out{max-height:132px}",
+"#jarvisView .dv-panel-agents #dvMissionLog{max-height:148px;flex:none}",
+"#jarvisView .dv-panel-observatory #dvTeleAgents{max-height:128px}",
+"#jarvisView .dv-panel-observatory #dvTeleLog{max-height:150px;flex:none}",
+"#jarvisView .dv-panel-agents .dv-agent-card{min-height:238px}",
+"#jarvisView .dv-lane-list{max-height:30vh}",
+"#jarvisView #dvPingResults{max-height:104px;flex:none!important}",
+"#jarvisView .dv-panel-models .dv-card:last-child{flex:none}",
+"#jarvisView .dv-panel-workflow #dvWfResults .dv-empty{min-height:60px}"
+].join("\n");
+document.head.appendChild(style);
+
+/* ---------- Panel framework: adds a deck panel + rail button ---------- */
+const ICONS = {
+  agents: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><circle cx="9.5" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13" r="1" fill="currentColor" stroke="none"/><path d="M9 16.4h6M12 8V5.5M9.4 4.4h.01M14.6 4.4h.01"/><circle cx="9.4" cy="4.4" r="1.1"/><circle cx="14.6" cy="4.4" r="1.1"/></svg>',
+  models: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8.5 4.9v8.2L12 21l-8.5-4.9V7.9z"/><path d="m12 7.6 4.6 2.7v5L12 18l-4.6-2.7v-5zM3.5 7.9 12 12.4l8.5-4.5M12 12.4V21"/></svg>',
+  missions: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="10" rx="1.5"/><rect x="16" y="4" width="5" height="13" rx="1.5"/></svg>',
+  observatory: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20v-6M11 20V9M16 20v-9M21 20V5"/></svg>'
+};
+function addPanel(cfg) {
+  const deck = qs("#jarvisView .jarvis-deck");
+  const rail = qs("#jarvisView .jarvis-rail");
+  if (!deck || !rail) return null;
+  const section = document.createElement("section");
+  section.className = "jarvis-panel dv-panel dv-panel-" + cfg.name;
+  section.setAttribute("data-jarvis-panel", cfg.name);
+  section.innerHTML =
+    '<div class="jarvis-panel-scroll dv-scroll">' +
+    '<div class="jarvis-panel-eyebrow">' + esc(cfg.eyebrow) + '</div>' +
+    '<div class="jarvis-panel-heading"><div><h2>' + esc(cfg.title) + '</h2><p>' + esc(cfg.description) + '</p></div>' +
+    (cfg.pill ? '<span class="' + (cfg.pillClass || "jarvis-live-pill") + '">' + cfg.pill + '</span>' : "") + "</div>" +
+    '<div class="dv-body"></div></div>';
+  const anchor = cfg.before ? deck.querySelector('.jarvis-panel[data-jarvis-panel="' + cfg.before + '"]')
+    : (cfg.after ? deck.querySelector('.jarvis-panel[data-jarvis-panel="' + cfg.after + '"]') : null);
+  if (anchor && cfg.before) deck.insertBefore(section, anchor);
+  else if (anchor && cfg.after) deck.insertBefore(section, anchor.nextSibling);
+  else deck.appendChild(section);
+  const button = document.createElement("button");
+  button.className = "jarvis-rail-button";
+  button.type = "button";
+  button.setAttribute("data-jarvis-destination", cfg.name);
+  button.setAttribute("aria-label", cfg.railLabel || cfg.title);
+  button.innerHTML = '<span class="jarvis-rail-icon">' + (ICONS[cfg.name] || "") + '</span><span>' + esc(cfg.railLabel || cfg.name.toUpperCase()) + '</span><small>00</small>';
+  button.addEventListener("click", () => D.navigate(cfg.name));
+  const railAnchor = cfg.before ? rail.querySelector('[data-jarvis-destination="' + cfg.before + '"]')
+    : (cfg.after ? rail.querySelector('[data-jarvis-destination="' + cfg.after + '"]') : null);
+  if (railAnchor && cfg.before) rail.insertBefore(button, railAnchor);
+  else if (railAnchor && cfg.after) rail.insertBefore(button, railAnchor.nextSibling);
+  else rail.insertBefore(button, qs(".jarvis-rail-bottom", rail) || null);
+  D.renumberRail();
+  const foot = qs("#jarvisView .jarvis-hub-foot span");
+  if (foot && /SPACES/i.test(foot.textContent)) foot.textContent = "HORIZONTAL WORKSPACE / " + D.panelList().length + " SPACES";
+  return { section: section, body: qs(".dv-body", section), button: button };
+}
