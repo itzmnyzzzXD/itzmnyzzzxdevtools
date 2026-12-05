@@ -1,11 +1,12 @@
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
-const files = ["index.html", "main.html", "settings.html"];
-const javascriptFiles = ["app.js", "workspace-ui.js"];
+const htmlFiles = ["index.html", "main.html", "settings.html"];
+const classicJavaScriptFiles = ["app.js"];
+const moduleJavaScriptFiles = ["workspace-ui.js", "GlassSurface.js"];
 let failures = 0;
 
-for (const file of files) {
+for (const file of htmlFiles) {
   let html;
   try {
     html = await readFile(file, "utf8");
@@ -42,16 +43,47 @@ for (const file of files) {
     }
   }
 
+  if (file === "main.html" && !/<script\b(?=[^>]*\btype=["']module["'])(?=[^>]*\bsrc=["']workspace-ui\.js(?:\?[^"']*)?["'])[^>]*><\/script>/i.test(html)) {
+    console.error("✗ main.html must load workspace-ui.js as an ES module.");
+    failures++;
+  }
+
   console.log("✓ " + file + " (" + scripts.length + " inline scripts checked)");
 }
 
-for (const file of javascriptFiles) {
+for (const file of classicJavaScriptFiles) {
   try {
     const source = await readFile(file, "utf8");
     new vm.Script(source, { filename: file });
-    console.log("✓ " + file + " (standalone JavaScript syntax checked)");
+    console.log("✓ " + file + " (classic JavaScript syntax checked)");
   } catch (error) {
     console.error("✗ JavaScript syntax error in " + file + ": " + error.message);
+    failures++;
+  }
+}
+
+for (const file of moduleJavaScriptFiles) {
+  try {
+    let source = await readFile(file, "utf8");
+
+    if (file === "workspace-ui.js") {
+      if (!/^import\s+GlassSurface\s+from\s+["']\.\/GlassSurface\.js["'];/m.test(source)) {
+        throw new Error("GlassSurface module import is missing or malformed.");
+      }
+      source = source.replace(/^import\s+GlassSurface\s+from\s+["']\.\/GlassSurface\.js["'];\s*/m, "");
+    }
+
+    if (file === "GlassSurface.js") {
+      if (!/^export\s+default\s+class\s+GlassSurface/m.test(source)) {
+        throw new Error("Default GlassSurface class export is missing.");
+      }
+      source = source.replace(/^export\s+default\s+class\s+GlassSurface/m, "class GlassSurface");
+    }
+
+    new vm.Script(source, { filename: file + " (module body)" });
+    console.log("✓ " + file + " (ES module body syntax checked)");
+  } catch (error) {
+    console.error("✗ JavaScript module syntax error in " + file + ": " + error.message);
     failures++;
   }
 }
