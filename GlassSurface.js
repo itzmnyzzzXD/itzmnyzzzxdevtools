@@ -1,39 +1,162 @@
 const mounted = new WeakMap();
-let sharedStylesReady = false;
-let filterSequence = 0;
+let stylesInstalled = false;
+let filterCounter = 0;
 
-function asLength(value) {
-  return typeof value === "number" ? value + "px" : String(value);
-}
-
-function imageSource(value) {
-  const source = value && typeof value === "object" && "current" in value ? value.current : value;
-  if (!source) return "";
-  if (typeof source === "string") return source;
-  if (source.currentSrc || source.src) return source.currentSrc || source.src;
-  return "";
-}
+const lengthValue = value => typeof value === "number" ? value + "px" : String(value);
 
 function installStyles() {
-  if (sharedStylesReady || !document.head) return;
-  sharedStylesReady = true;
+  if (stylesInstalled || !document.head) return;
+  stylesInstalled = true;
   const style = document.createElement("style");
-  style.id = "glassSurfaceRuntimeStyles";
+  style.id = "glassSurfaceStyles";
   style.textContent = [
-    ".glass-surface{position:relative;isolation:isolate;backdrop-filter:blur(24px) saturate(1.45);--glass-bg-opacity:.1;--glass-radius:18px;--glass-rim-opacity:.52;border-radius:var(--glass-radius)}",
-    ".glass-surface:before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(145deg,rgba(255,255,255,var(--glass-bg-opacity)),rgba(255,255,255,.025) 46%,rgba(255,255,255,.055)),var(--glass-backdrop-image,none);background-size:cover;background-position:center;box-shadow:inset 0 1px rgba(255,255,255,.24),inset 0 -1px rgba(255,255,255,.04)}",
-    ".glass-surface:after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border:1px solid rgba(255,255,255,var(--glass-rim-opacity));border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.025),0 8px 28px rgba(0,0,0,.12)}",
-    ".glass-surface__canvas{position:absolute!important;inset:0!important;z-index:1!important;width:100%!important;height:100%!important;display:block!important;pointer-events:none!important;border-radius:inherit!important;opacity:var(--glass-canvas-opacity,.9)!important}",
-    ".glass-surface>:not(.glass-surface__canvas){position:relative;z-index:2}",
-    ".glass-surface--quiet:before{background:linear-gradient(145deg,rgba(255,255,255,var(--glass-bg-opacity)),rgba(255,255,255,.018) 54%,rgba(255,255,255,.045)),var(--glass-backdrop-image,none)}",
-    ".glass-surface--tab{overflow:hidden;box-shadow:inset 0 1px rgba(255,255,255,.14),0 8px 24px rgba(0,0,0,.18)}",
-    ".glass-surface--sidebar{box-shadow:inset 0 1px rgba(255,255,255,.15),12px 0 50px rgba(0,0,0,.18)}",
-    "@media(prefers-reduced-motion:reduce){.glass-surface__canvas{display:none!important}.glass-surface{scroll-behavior:auto!important}}"
+    ".glass-surface{--glass-frost:.1;--glass-saturation:1;--glass-radius:20px;position:relative;isolation:isolate;border-radius:var(--glass-radius);transition:opacity .26s ease-out;}",
+    ".glass-surface--svg{background:rgba(255,255,255,var(--glass-frost));backdrop-filter:var(--glass-filter) saturate(var(--glass-saturation));-webkit-backdrop-filter:var(--glass-filter) saturate(var(--glass-saturation));box-shadow:inset 0 0 2px 1px rgba(255,255,255,.24),inset 0 0 11px 3px rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.06),inset 0 8px 24px rgba(0,0,0,.035)}",
+    ".glass-surface--fallback{background:rgba(255,255,255,calc(.04 + var(--glass-frost)*.36));backdrop-filter:blur(12px) saturate(calc(var(--glass-saturation)*1.4)) brightness(1.04);-webkit-backdrop-filter:blur(12px) saturate(calc(var(--glass-saturation)*1.4)) brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.09),inset 0 0 2px 1px rgba(255,255,255,.19),inset 0 0 12px 3px rgba(255,255,255,.055),0 4px 16px rgba(0,0,0,.07),0 12px 34px rgba(0,0,0,.045)}",
+    ".glass-surface__canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;border-radius:inherit!important;pointer-events:none!important;z-index:0!important;}",
+    ".glass-surface__sheen,.glass-surface__rim{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3}",
+    ".glass-surface__sheen{background:linear-gradient(135deg,rgba(255,255,255,.23),transparent 40%,transparent 66%,rgba(255,255,255,.095));}",
+    ".glass-surface__rim{padding:1px;background:linear-gradient(145deg,rgba(255,255,255,.58),rgba(255,255,255,.13) 43%,rgba(255,255,255,.045) 64%,rgba(255,255,255,.32));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;}",
+    ".glass-surface>:not(.glass-surface__canvas):not(.glass-surface__sheen):not(.glass-surface__rim){position:relative;z-index:2;}",
+    ".glass-surface--sidebar{box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 28px rgba(255,255,255,.035),0 22px 70px rgba(0,0,0,.2)}",
+    ".glass-surface--quiet{box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.07),0 5px 18px rgba(0,0,0,.075)}",
+    ".glass-surface--tab{box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 24px rgba(255,255,255,.035),0 9px 26px rgba(0,0,0,.13)}",
+    ".glass-surface:focus-visible{outline:2px solid rgba(255,255,255,.92);outline-offset:3px}",
+    "@media(prefers-reduced-motion:reduce){.glass-surface{transition:none!important}.glass-surface__canvas{display:none!important}}"
   ].join("\n");
   document.head.appendChild(style);
 }
 
-function compileShader(gl, type, source) {
+function getBackdrop(value) {
+  const node = value && typeof value === "object" && "current" in value ? value.current : value;
+  if (!node) return null;
+  if (node instanceof HTMLImageElement || node instanceof HTMLVideoElement || node instanceof HTMLCanvasElement) return node;
+  return null;
+}
+
+function smoothstep(a, b, x) {
+  const t = Math.max(0, Math.min(1, (x - a) / Math.max(.0001, b - a)));
+  return t * t * (3 - 2 * t);
+}
+
+function roundedRectDistance(x, y, width, height, radius) {
+  const qx = Math.abs(x - width * .5) - (width * .5 - radius);
+  const qy = Math.abs(y - height * .5) - (height * .5 - radius);
+  return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - radius;
+}
+
+function createDisplacementMap(width, height, radius, soften) {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return canvas;
+  const image = context.createImageData(width, height);
+  const data = image.data;
+  const band = Math.max(7, Math.min(24, 10 + soften * 3));
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      const d = roundedRectDistance(x + .5, y + .5, width, height, Math.min(radius, width * .5, height * .5));
+      const dx = roundedRectDistance(Math.min(width - .5, x + 1.5), y + .5, width, height, radius) -
+                 roundedRectDistance(Math.max(.5, x - .5), y + .5, width, height, radius);
+      const dy = roundedRectDistance(x + .5, Math.min(height - .5, y + 1.5), width, height, radius) -
+                 roundedRectDistance(x + .5, Math.max(.5, y - .5), width, height, radius);
+      const magnitude = Math.hypot(dx, dy) || 1;
+      const edge = 1 - smoothstep(0, band, Math.abs(d));
+      const strength = edge * .32;
+      data[i] = Math.max(0, Math.min(255, 128 + dx / magnitude * strength * 127));
+      data[i + 1] = Math.max(0, Math.min(255, 128 + dy / magnitude * strength * 127));
+      data[i + 2] = 128;
+      data[i + 3] = 255;
+    }
+  }
+  context.putImageData(image, 0, 0);
+  return canvas;
+}
+
+function imageContentBox(node) {
+  const rect = node.getBoundingClientRect();
+  const nw = node instanceof HTMLImageElement ? node.naturalWidth : node instanceof HTMLVideoElement ? node.videoWidth : node.width;
+  const nh = node instanceof HTMLImageElement ? node.naturalHeight : node instanceof HTMLVideoElement ? node.videoHeight : node.height;
+  if (!nw || !nh) return null;
+  const fit = node instanceof HTMLImageElement ? getComputedStyle(node).objectFit : "fill";
+  if (fit === "fill") return { x: rect.left, y: rect.top, width: rect.width, height: rect.height };
+  const contain = Math.min(rect.width / nw, rect.height / nh);
+  const cover = Math.max(rect.width / nw, rect.height / nh);
+  const scale = fit === "cover" ? cover : fit === "contain" ? contain : fit === "none" ? 1 : Math.min(1, contain);
+  const width = nw * scale;
+  const height = nh * scale;
+  return { x: rect.left + (rect.width - width) * .5, y: rect.top + (rect.height - height) * .5, width, height };
+}
+
+function supportsSvgBackdropFilter() {
+  const isWebKit = /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg/.test(navigator.userAgent);
+  const isFirefox = /Firefox/.test(navigator.userAgent);
+  if (isWebKit || isFirefox) return false;
+  const probe = document.createElement("div");
+  probe.style.backdropFilter = "url(#glass-filter-probe)";
+  return probe.style.backdropFilter !== "";
+}
+
+function createSvgFilter(element, props) {
+  const id = "glass-filter-" + (++filterCounter);
+  const width = Math.max(1, Math.round(element.getBoundingClientRect().width));
+  const height = Math.max(1, Math.round(element.getBoundingClientRect().height));
+  const radius = Number(props.borderRadius) || 20;
+  const soften = Math.max(0, Number(props.displace) || 0);
+  const scale = Number(props.distortionScale);
+  const mapSvg = [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + " " + height + '">',
+    '<defs><linearGradient id="r" x1="100%" y1="0%" x2="0%" y2="0%"><stop offset="0%" stop-color="#000"/><stop offset="100%" stop-color="#f00"/></linearGradient>',
+    '<linearGradient id="g" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#000"/><stop offset="100%" stop-color="#0f0"/></linearGradient></defs>',
+    '<rect width="100%" height="100%" fill="#808080"/>',
+    '<rect width="100%" height="100%" rx="' + radius + '" fill="url(#r)"/>',
+    '<rect width="100%" height="100%" rx="' + radius + '" fill="url(#g)" opacity=".8"/>',
+    '</svg>'
+  ].join("");
+  const mapUrl = "data:image/svg+xml," + encodeURIComponent(mapSvg);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("aria-hidden", "true");
+  svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none";
+  const defs = document.createElementNS(ns, "defs");
+  const filter = document.createElementNS(ns, "filter");
+  filter.setAttribute("id", id);
+  filter.setAttribute("x", "-10%");
+  filter.setAttribute("y", "-10%");
+  filter.setAttribute("width", "120%");
+  filter.setAttribute("height", "120%");
+  filter.setAttribute("color-interpolation-filters", "sRGB");
+  const image = document.createElementNS(ns, "feImage");
+  image.setAttribute("href", mapUrl);
+  image.setAttribute("x", "0");
+  image.setAttribute("y", "0");
+  image.setAttribute("width", String(width));
+  image.setAttribute("height", String(height));
+  image.setAttribute("preserveAspectRatio", "none");
+  image.setAttribute("result", "displacement");
+  const bend = document.createElementNS(ns, "feDisplacementMap");
+  bend.setAttribute("in", "SourceGraphic");
+  bend.setAttribute("in2", "displacement");
+  bend.setAttribute("scale", String(Number.isFinite(scale) ? scale : -180));
+  bend.setAttribute("xChannelSelector", "R");
+  bend.setAttribute("yChannelSelector", "G");
+  bend.setAttribute("result", "bent");
+  const blur = document.createElementNS(ns, "feGaussianBlur");
+  blur.setAttribute("in", "bent");
+  blur.setAttribute("stdDeviation", String(Math.max(.2, soften * .7)));
+  filter.append(image, bend, blur);
+  defs.appendChild(filter);
+  svg.appendChild(defs);
+  document.body.appendChild(svg);
+  element.style.setProperty("--glass-filter", "url(#" + id + ")");
+  element.style.backdropFilter = "url(#" + id + ") saturate(" + (props.saturation || 1) + ")";
+  element.style.webkitBackdropFilter = "url(#" + id + ") saturate(" + (props.saturation || 1) + ")";
+  return svg;
+}
+
+function compile(gl, type, source) {
   const shader = gl.createShader(type);
   if (!shader) return null;
   gl.shaderSource(shader, source);
@@ -45,308 +168,254 @@ function compileShader(gl, type, source) {
   return shader;
 }
 
-function createRenderer(canvas) {
-  const gl = canvas.getContext("webgl2", {
-    alpha: true,
-    antialias: false,
-    depth: false,
-    stencil: false,
-    premultipliedAlpha: true,
-    powerPreference: "low-power"
-  });
+function makeWebGLRenderer(canvas, element, backdrop, props) {
+  if (!backdrop || !(backdrop instanceof HTMLImageElement) || !backdrop.complete || !backdrop.naturalWidth) return null;
+  const gl = canvas.getContext("webgl2", { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true });
   if (!gl) return null;
-
-  const vertexSource =
-    "#version 300 es\n" +
-    "in vec2 a_position;\n" +
-    "out vec2 v_uv;\n" +
-    "void main(){v_uv=a_position*0.5+0.5;gl_Position=vec4(a_position,0.0,1.0);}\n";
-  const fragmentSource =
-    "#version 300 es\n" +
-    "precision highp float;\n" +
-    "in vec2 v_uv;\n" +
-    "uniform vec2 u_resolution;\n" +
-    "uniform vec2 u_pointer;\n" +
-    "uniform float u_time;\n" +
-    "uniform float u_displace;\n" +
-    "uniform float u_distortion;\n" +
-    "uniform float u_opacity;\n" +
-    "out vec4 outColor;\n" +
-    "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}\n" +
-    "void main(){\n" +
-    "vec2 uv=v_uv;float aspect=u_resolution.x/max(1.0,u_resolution.y);\n" +
-    "vec2 point=uv-u_pointer;point.x*=aspect;float radius=length(point);\n" +
-    "float pointerGlow=exp(-radius*(7.0+abs(u_distortion)*0.012));\n" +
-    "float ripple=sin((uv.x*8.0+sin(uv.y*7.0+u_time*0.55)*u_displace*0.16+u_time*0.12)*6.28318);\n" +
-    "float ripple2=sin((uv.y*6.0-uv.x*3.8+u_time*0.09)*6.28318);\n" +
-    "float caustic=pow(max(0.0,ripple*ripple2*0.5+0.5),5.0);\n" +
-    "float grain=hash(floor(uv*u_resolution*0.32+u_time*0.04));\n" +
-    "float edgeDistance=min(min(uv.x,1.0-uv.x),min(uv.y,1.0-uv.y));\n" +
-    "float rim=1.0-smoothstep(0.0,0.075,edgeDistance);\n" +
-    "float highlight=caustic*0.16+pointerGlow*0.18+rim*0.13+grain*0.012;\n" +
-    "float alpha=clamp(highlight*u_opacity,0.0,0.24);\n" +
-    "outColor=vec4(vec3(1.0),alpha);}\n";
-
-  const vertex = compileShader(gl, gl.VERTEX_SHADER, vertexSource);
-  const fragment = compileShader(gl, gl.FRAGMENT_SHADER, fragmentSource);
-  if (!vertex || !fragment) return null;
-
+  const vertexSource = "#version 300 es\nin vec2 aPosition;out vec2 vUv;void main(){vUv=aPosition*.5+.5;gl_Position=vec4(aPosition,0.,1.);}";
+  const fragmentSource = [
+    "#version 300 es",
+    "precision highp float;",
+    "in vec2 vUv;",
+    "uniform sampler2D uBackdrop;",
+    "uniform sampler2D uMap;",
+    "uniform vec2 uOrigin;",
+    "uniform vec2 uStep;",
+    "uniform vec2 uImageSize;",
+    "uniform float uScale;",
+    "out vec4 outColor;",
+    "void main(){",
+    "vec2 mapValue=texture(uMap,vUv).rg-vec2(.5);",
+    "vec2 base=uOrigin+vUv*uStep;",
+    "vec2 shift=mapValue*uScale/max(uImageSize,vec2(1.));",
+    "vec3 baseColor=texture(uBackdrop,clamp(base,vec2(0.),vec2(1.))).rgb;",
+    "float red=texture(uBackdrop,clamp(base+shift,vec2(0.),vec2(1.))).r;",
+    "float green=texture(uBackdrop,clamp(base+shift+vec2(10./uImageSize.x,0.),vec2(0.),vec2(1.))).g;",
+    "float blue=texture(uBackdrop,clamp(base+shift+vec2(20./uImageSize.x,0.),vec2(0.),vec2(1.))).b;",
+    "vec3 refracted=vec3(red,green,blue);",
+    "outColor=vec4(mix(baseColor,refracted,.96),.96);",
+    "}"
+  ].join("\n");
+  const vs = compile(gl, gl.VERTEX_SHADER, vertexSource);
+  const fs = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
+  if (!vs || !fs) return null;
   const program = gl.createProgram();
   if (!program) return null;
-  gl.attachShader(program, vertex);
-  gl.attachShader(program, fragment);
+  gl.attachShader(program, vs);
+  gl.attachShader(program, fs);
+  gl.bindAttribLocation(program, 0, "aPosition");
   gl.linkProgram(program);
-  gl.deleteShader(vertex);
-  gl.deleteShader(fragment);
+  gl.deleteShader(vs);
+  gl.deleteShader(fs);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     gl.deleteProgram(program);
     return null;
   }
-
   const buffer = gl.createBuffer();
-  if (!buffer) return null;
+  const vertices = new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]);
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
-    -1, -1, 1, -1, -1, 1,
-    -1, 1, 1, -1, 1, 1
-  ]), gl.STATIC_DRAW);
-
+  gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
   gl.useProgram(program);
-  const position = gl.getAttribLocation(program, "a_position");
-  gl.enableVertexAttribArray(position);
-  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-
-  return {
-    gl,
-    program,
-    buffer,
-    uniforms: {
-      resolution: gl.getUniformLocation(program, "u_resolution"),
-      pointer: gl.getUniformLocation(program, "u_pointer"),
-      time: gl.getUniformLocation(program, "u_time"),
-      displace: gl.getUniformLocation(program, "u_displace"),
-      distortion: gl.getUniformLocation(program, "u_distortion"),
-      opacity: gl.getUniformLocation(program, "u_opacity")
-    }
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const backdropTexture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, backdropTexture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, backdrop); }
+  catch (error) { return null; }
+  const mapTexture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, mapTexture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  const size = Math.min(2, window.devicePixelRatio || 1);
+  const width = Math.max(1, Math.round(element.clientWidth * size));
+  const height = Math.max(1, Math.round(element.clientHeight * size));
+  const map = createDisplacementMap(width, height, Number(props.borderRadius) || 20, Number(props.displace) || 0);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, map);
+  const uniforms = {
+    backdrop: gl.getUniformLocation(program, "uBackdrop"),
+    map: gl.getUniformLocation(program, "uMap"),
+    origin: gl.getUniformLocation(program, "uOrigin"),
+    step: gl.getUniformLocation(program, "uStep"),
+    imageSize: gl.getUniformLocation(program, "uImageSize"),
+    scale: gl.getUniformLocation(program, "uScale")
   };
+  const draw = () => {
+    const rect = element.getBoundingClientRect();
+    const box = imageContentBox(backdrop);
+    if (!box || !rect.width || !rect.height) return;
+    const pixelRatio = Math.min(2, window.devicePixelRatio || 1);
+    const width = Math.max(1, Math.round(rect.width * pixelRatio));
+    const height = Math.max(1, Math.round(rect.height * pixelRatio));
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    const originX = (rect.left - box.x) / box.width;
+    const originY = 1 - (rect.bottom - box.y) / box.height;
+    gl.viewport(0, 0, width, height);
+    gl.useProgram(program);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, backdropTexture);
+    gl.uniform1i(uniforms.backdrop, 0);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, mapTexture);
+    gl.uniform1i(uniforms.map, 1);
+    gl.uniform2f(uniforms.origin, originX, originY);
+    gl.uniform2f(uniforms.step, rect.width / box.width, rect.height / box.height);
+    gl.uniform2f(uniforms.imageSize, backdrop.naturalWidth, backdrop.naturalHeight);
+    gl.uniform1f(uniforms.scale, Number(props.distortionScale) || -180);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+  };
+  draw();
+  return { gl, program, buffer, draw, destroy() { gl.deleteTexture(backdropTexture); gl.deleteTexture(mapTexture); gl.deleteBuffer(buffer); gl.deleteProgram(program); } };
 }
 
 export default class GlassSurface {
   static mount(element, props = {}) {
     if (!element || !(element instanceof Element)) return null;
     installStyles();
+    const previous = mounted.get(element);
+    if (previous) previous.destroy();
 
-    const existing = mounted.get(element);
-    if (existing) existing.destroy();
-
-    const borderRadius = props.borderRadius == null ? 18 : props.borderRadius;
-    const backgroundOpacity = props.backgroundOpacity == null ? 0.1 : props.backgroundOpacity;
-    const distortionScale = props.distortionScale == null ? -120 : props.distortionScale;
-    const displace = props.displace == null ? 0.45 : props.displace;
-
+    const borderRadius = props.borderRadius == null ? 20 : props.borderRadius;
+    const backgroundOpacity = props.backgroundOpacity == null ? 0 : props.backgroundOpacity;
+    const distortionScale = props.distortionScale == null ? -180 : props.distortionScale;
+    const displace = props.displace == null ? 0 : props.displace;
     element.classList.add("glass-surface");
     if (props.variant) element.classList.add("glass-surface--" + props.variant);
-    element.style.setProperty("--glass-radius", asLength(borderRadius));
-    element.style.setProperty("--glass-bg-opacity", String(Math.max(0, Math.min(0.32, backgroundOpacity))));
-    element.style.setProperty("--glass-rim-opacity", String(props.rimOpacity == null ? 0.52 : props.rimOpacity));
-
-    if (props.width != null) element.style.width = asLength(props.width);
-    if (props.height != null) element.style.height = asLength(props.height);
-
-    const backdrop = imageSource(props.backdrop);
-    if (backdrop) {
-      element.style.setProperty("--glass-backdrop-image", 'url("' + backdrop.replace(/["\\\n\r]/g, "") + '")');
-      element.dataset.glassBackdrop = "true";
-    } else {
-      element.style.removeProperty("--glass-backdrop-image");
-      delete element.dataset.glassBackdrop;
+    element.style.setProperty("--glass-radius", lengthValue(borderRadius));
+    element.style.setProperty("--glass-frost", String(Math.max(0, Math.min(.45, Number(backgroundOpacity) || 0))));
+    element.style.setProperty("--glass-saturation", String(props.saturation == null ? 1 : props.saturation));
+    element.style.borderRadius = lengthValue(borderRadius);
+    if (props.width != null) element.style.width = lengthValue(props.width);
+    if (props.height != null) element.style.height = lengthValue(props.height);
+    if (props.variant === "sidebar") {
+      element.style.setProperty("background", "rgba(255,255,255,.035)", "important");
+      element.style.setProperty("border-right-color", "rgba(255,255,255,.2)", "important");
+    }
+    if (props.variant === "tab") {
+      element.style.setProperty("background", "rgba(255,255,255,.035)", "important");
+      element.style.setProperty("border-color", "rgba(255,255,255,.16)", "important");
     }
 
+    const originalMask = {
+      mask: element.style.mask,
+      webkitMask: element.style.webkitMask,
+      maskImage: element.style.maskImage,
+      webkitMaskImage: element.style.webkitMaskImage,
+      maskSize: element.style.maskSize,
+      webkitMaskSize: element.style.webkitMaskSize,
+      maskRepeat: element.style.maskRepeat,
+      webkitMaskRepeat: element.style.webkitMaskRepeat
+    };
     if (props.shape) {
-      const mask = 'url("' + String(props.shape).replace(/["\\\n\r]/g, "") + '") center / contain no-repeat';
-      element.style.mask = mask;
-      element.style.webkitMask = mask;
-    }
-
-    const refractionEnabled = props.refraction !== false;
-    const filterId = "glass-surface-filter-" + (++filterSequence);
-    let filterSvg = null;
-    let usesSvgRefraction = false;
-    if (refractionEnabled && document.body) {
-      const svgNS = "http://www.w3.org/2000/svg";
-      filterSvg = document.createElementNS(svgNS, "svg");
-      filterSvg.setAttribute("aria-hidden", "true");
-      filterSvg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none";
-      const defs = document.createElementNS(svgNS, "defs");
-      const filter = document.createElementNS(svgNS, "filter");
-      filter.setAttribute("id", filterId);
-      filter.setAttribute("x", "-12%");
-      filter.setAttribute("y", "-12%");
-      filter.setAttribute("width", "124%");
-      filter.setAttribute("height", "124%");
-      filter.setAttribute("color-interpolation-filters", "sRGB");
-      const turbulence = document.createElementNS(svgNS, "feTurbulence");
-      turbulence.setAttribute("type", "fractalNoise");
-      turbulence.setAttribute("baseFrequency", "0.018 0.026");
-      turbulence.setAttribute("numOctaves", "2");
-      turbulence.setAttribute("seed", String((filterSequence % 17) + 3));
-      turbulence.setAttribute("result", "glassNoise");
-      const softenMap = document.createElementNS(svgNS, "feGaussianBlur");
-      softenMap.setAttribute("in", "glassNoise");
-      softenMap.setAttribute("stdDeviation", String(Math.max(0, Number(displace) || 0)));
-      softenMap.setAttribute("result", "glassMap");
-      const bend = document.createElementNS(svgNS, "feDisplacementMap");
-      bend.setAttribute("in", "SourceGraphic");
-      bend.setAttribute("in2", "glassMap");
-      bend.setAttribute("scale", String(Number(distortionScale) || 0));
-      bend.setAttribute("xChannelSelector", "R");
-      bend.setAttribute("yChannelSelector", "G");
-      bend.setAttribute("result", "glassBend");
-      const soften = document.createElementNS(svgNS, "feGaussianBlur");
-      soften.setAttribute("in", "glassBend");
-      soften.setAttribute("stdDeviation", "0.25");
-      filter.append(turbulence, softenMap, bend, soften);
-      defs.appendChild(filter);
-      filterSvg.appendChild(defs);
-      document.body.appendChild(filterSvg);
-
-      const isWebKit = /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg/.test(navigator.userAgent);
-      const isFirefox = /Firefox/.test(navigator.userAgent);
-      const probe = document.createElement("div");
-      probe.style.backdropFilter = "url(#" + filterId + ")";
-      usesSvgRefraction = !isWebKit && !isFirefox && probe.style.backdropFilter !== "";
-      if (usesSvgRefraction) {
-        element.style.backdropFilter = "url(#" + filterId + ") blur(10px) saturate(1.3)";
-        element.style.removeProperty("-webkit-backdrop-filter");
-      } else {
-        element.style.backdropFilter = "blur(24px) saturate(1.45)";
-        element.style.webkitBackdropFilter = "blur(24px) saturate(1.45)";
-      }
+      const shapeUrl = 'url("' + String(props.shape).replace(/["\\\n\r]/g, "") + '")';
+      element.style.maskImage = shapeUrl;
+      element.style.webkitMaskImage = shapeUrl;
+      element.style.maskSize = "contain";
+      element.style.webkitMaskSize = "contain";
+      element.style.maskRepeat = "no-repeat";
+      element.style.webkitMaskRepeat = "no-repeat";
+      element.style.maskPosition = "center";
+      element.style.webkitMaskPosition = "center";
     }
 
     const canvas = document.createElement("canvas");
     canvas.className = "glass-surface__canvas";
     canvas.setAttribute("aria-hidden", "true");
-    canvas.setAttribute("role", "presentation");
-    element.prepend(canvas);
+    const sheen = document.createElement("span");
+    sheen.className = "glass-surface__sheen";
+    sheen.setAttribute("aria-hidden", "true");
+    const rim = document.createElement("span");
+    rim.className = "glass-surface__rim";
+    rim.setAttribute("aria-hidden", "true");
+    element.append(canvas, sheen, rim);
 
-    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const renderer = props.webgl === false || reducedMotion ? null : createRenderer(canvas);
-    let raf = 0;
-    let visible = true;
+    const backdrop = getBackdrop(props.backdrop);
+    let svgFilter = null;
+    let renderer = null;
+    let resizeObserver = null;
+    let resizeFrame = 0;
     let destroyed = false;
-    let pointerX = 0.5;
-    let pointerY = 0.5;
-    const startTime = performance.now();
+    const useWebGL = !!backdrop && props.refraction !== false && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (useWebGL) {
+      const begin = () => {
+        if (destroyed || renderer || !backdrop.complete) return;
+        renderer = makeWebGLRenderer(canvas, element, backdrop, props);
+        if (!renderer) return;
+        element.classList.add("glass-surface--webgl");
+        element.classList.remove("glass-surface--fallback", "glass-surface--svg");
+      };
+      if (backdrop.complete) begin();
+      else backdrop.addEventListener("load", begin, { once: true });
+    } else if (props.refraction !== false && supportsSvgBackdropFilter()) {
+      svgFilter = createSvgFilter(element, { ...props, distortionScale, displace });
+      element.classList.add("glass-surface--svg");
+    } else {
+      element.classList.add("glass-surface--fallback");
+    }
 
-    const draw = () => {
-      if (!renderer || destroyed || !visible) return;
-      const gl = renderer.gl;
-      const u = renderer.uniforms;
-      gl.useProgram(renderer.program);
-      gl.uniform2f(u.resolution, canvas.width, canvas.height);
-      gl.uniform2f(u.pointer, pointerX, 1 - pointerY);
-      gl.uniform1f(u.time, (performance.now() - startTime) / 1000);
-      gl.uniform1f(u.displace, Number(displace) || 0);
-      gl.uniform1f(u.distortion, Number(distortionScale) || 0);
-      gl.uniform1f(u.opacity, Math.min(1.8, 0.7 + backgroundOpacity * 5.5));
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
-    };
-
-    const resize = () => {
-      const rect = element.getBoundingClientRect();
-      const ratio = Math.min(1.6, Math.max(1, window.devicePixelRatio || 1));
-      canvas.width = Math.max(1, Math.round(rect.width * ratio));
-      canvas.height = Math.max(1, Math.round(rect.height * ratio));
-      if (renderer) {
-        renderer.gl.viewport(0, 0, canvas.width, canvas.height);
-        draw();
+    const refresh = () => {
+      if (destroyed) return;
+      if (renderer) renderer.draw();
+      else if (svgFilter) {
+        const next = createSvgFilter(element, { ...props, distortionScale, displace });
+        svgFilter.remove();
+        svgFilter = next;
       }
     };
-
-    const animate = () => {
-      raf = 0;
-      if (destroyed || !renderer || reducedMotion || !visible || document.hidden) return;
-      draw();
-      raf = window.requestAnimationFrame(animate);
+    const scheduleRefresh = () => {
+      if (resizeFrame) cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => { resizeFrame = 0; refresh(); });
     };
-
-    const onPointerMove = (event) => {
-      const rect = element.getBoundingClientRect();
-      pointerX = Math.max(0, Math.min(1, (event.clientX - rect.left) / Math.max(1, rect.width)));
-      pointerY = Math.max(0, Math.min(1, (event.clientY - rect.top) / Math.max(1, rect.height)));
-      if (renderer && !raf && visible && !document.hidden && !reducedMotion) {
-        raf = window.requestAnimationFrame(animate);
-      }
-    };
-    const onPointerLeave = () => {
-      pointerX = 0.5;
-      pointerY = 0.5;
-    };
-    const onVisibility = () => {
-      if (document.hidden) {
-        if (raf) window.cancelAnimationFrame(raf);
-        raf = 0;
-      } else if (renderer && !reducedMotion && !raf && visible) {
-        raf = window.requestAnimationFrame(animate);
-      }
-    };
-
-    element.addEventListener("pointermove", onPointerMove, { passive: true });
-    element.addEventListener("pointerleave", onPointerLeave, { passive: true });
-    document.addEventListener("visibilitychange", onVisibility, { passive: true });
-
-    const observer = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
-      visible = !!(entries[0] && entries[0].isIntersecting);
-      if (!visible && raf) {
-        window.cancelAnimationFrame(raf);
-        raf = 0;
-      } else if (visible && renderer && !reducedMotion && !raf && !document.hidden) {
-        raf = window.requestAnimationFrame(animate);
-      }
-    }, { rootMargin: "80px" }) : null;
-    if (observer) observer.observe(element);
-
-    const resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
-    if (resizeObserver) resizeObserver.observe(element);
-    window.addEventListener("resize", resize, { passive: true });
-    resize();
-
-    if (renderer && !reducedMotion && !raf) raf = window.requestAnimationFrame(animate);
+    if (typeof ResizeObserver === "function") {
+      resizeObserver = new ResizeObserver(scheduleRefresh);
+      resizeObserver.observe(element);
+    }
+    window.addEventListener("resize", scheduleRefresh, { passive: true });
+    window.addEventListener("scroll", scheduleRefresh, { passive: true, capture: true });
+    if (backdrop && !backdrop.complete) backdrop.addEventListener("load", scheduleRefresh);
 
     const instance = {
       element,
       canvas,
-      renderer: !!renderer,
-      svgRefraction: usesSvgRefraction,
-      refresh: resize,
+      mode: renderer ? "webgl" : svgFilter ? "svg" : "frosted-fallback",
+      refresh,
       destroy() {
         if (destroyed) return;
         destroyed = true;
-        if (raf) window.cancelAnimationFrame(raf);
-        if (observer) observer.disconnect();
+        if (resizeFrame) cancelAnimationFrame(resizeFrame);
         if (resizeObserver) resizeObserver.disconnect();
-        window.removeEventListener("resize", resize);
-        document.removeEventListener("visibilitychange", onVisibility);
-        element.removeEventListener("pointermove", onPointerMove);
-        element.removeEventListener("pointerleave", onPointerLeave);
+        window.removeEventListener("resize", scheduleRefresh);
+        window.removeEventListener("scroll", scheduleRefresh, true);
+        if (renderer) renderer.destroy();
+        if (svgFilter) svgFilter.remove();
         canvas.remove();
-        if (filterSvg) filterSvg.remove();
-        element.style.removeProperty("backdrop-filter");
-        element.style.removeProperty("-webkit-backdrop-filter");
-        element.classList.remove("glass-surface");
+        sheen.remove();
+        rim.remove();
+        element.classList.remove("glass-surface", "glass-surface--svg", "glass-surface--fallback", "glass-surface--webgl");
         if (props.variant) element.classList.remove("glass-surface--" + props.variant);
         element.style.removeProperty("--glass-radius");
-        element.style.removeProperty("--glass-bg-opacity");
-        element.style.removeProperty("--glass-rim-opacity");
-        element.style.removeProperty("--glass-backdrop-image");
+        element.style.removeProperty("--glass-frost");
+        element.style.removeProperty("--glass-saturation");
+        element.style.removeProperty("--glass-filter");
         if (props.shape) {
-          element.style.removeProperty("mask");
-          element.style.removeProperty("-webkit-mask");
+          element.style.mask = originalMask.mask;
+          element.style.webkitMask = originalMask.webkitMask;
+          element.style.maskImage = originalMask.maskImage;
+          element.style.webkitMaskImage = originalMask.webkitMaskImage;
+          element.style.maskSize = originalMask.maskSize;
+          element.style.webkitMaskSize = originalMask.webkitMaskSize;
+          element.style.maskRepeat = originalMask.maskRepeat;
+          element.style.webkitMaskRepeat = originalMask.webkitMaskRepeat;
         }
-        delete element.dataset.glassBackdrop;
         mounted.delete(element);
       }
     };
