@@ -162,6 +162,63 @@
   adaptiveStyle.textContent += "\n\n#jarvisView .jarvis-panel-memory .jarvis-panel-scroll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr) auto;gap:12px}\n#jarvisView .jarvis-panel-memory .jarvis-panel-eyebrow,#jarvisView .jarvis-panel-memory .jarvis-panel-heading,#jarvisView .jarvis-panel-memory .jarvis-privacy-actions{grid-column:1/-1}\n#jarvisView .jarvis-panel-memory .jarvis-memory-hero{grid-column:1;grid-row:3;align-self:stretch;display:flex;align-items:center}\n#jarvisView .jarvis-panel-memory .jarvis-setting-row:nth-child(4){grid-column:2;grid-row:3}\n#jarvisView .jarvis-panel-memory .jarvis-setting-row:nth-child(5){grid-column:2;grid-row:4}\n#jarvisView .jarvis-panel-memory .jarvis-memory-list{grid-column:1;grid-row:4;min-width:0}\n#jarvisView .jarvis-panel-signals .jarvis-panel-scroll{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr) auto;gap:12px}\n#jarvisView .jarvis-panel-signals .jarvis-panel-eyebrow,#jarvisView .jarvis-panel-signals .jarvis-panel-heading,#jarvisView .jarvis-panel-signals .jarvis-signal-note{grid-column:1/-1}\n#jarvisView .jarvis-panel-signals .jarvis-signal-card{grid-column:1;grid-row:3/5;min-height:0;overflow:hidden}\n#jarvisView .jarvis-panel-signals .jarvis-section-row{grid-column:2;grid-row:3}\n#jarvisView .jarvis-panel-signals .jarvis-recent-patterns{grid-column:2;grid-row:4;min-height:0;overflow:auto}\n#jarvisView .jarvis-panel-signals .jarvis-signal-bars{max-height:190px;overflow:auto}\n@media(max-width:720px){\n #jarvisView .jarvis-launch-grid{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding-bottom:4px}\n #jarvisView .jarvis-launch-card{flex:0 0 112px;min-height:54px;grid-template-columns:18px 1fr;padding:6px!important;scroll-snap-align:start}\n #jarvisView .jarvis-launch-card small{display:none}\n}\n";
   document.head.appendChild(adaptiveStyle);
 
+  const premiumWorkspaceStyle = document.createElement("style");
+  premiumWorkspaceStyle.id = "jarvisHorizontalMasonryElectricStyles";
+  premiumWorkspaceStyle.textContent = [
+    "@property --electric-angle{syntax:\"<angle>\";inherits:false;initial-value:0deg}",
+    "#jarvisView .jarvis-deck{align-items:stretch!important;gap:clamp(14px,1.35vw,22px)!important;padding:8px 3px 14px!important;scroll-padding-inline:3px!important;}",
+    "#jarvisView .jarvis-panel{flex:0 0 clamp(760px,81vw,1240px)!important;width:auto!important;height:calc(100% - 14px)!important;margin:7px 0!important;scroll-snap-align:start!important;}",
+    "#jarvisView .jarvis-panel:nth-child(1){flex-basis:clamp(740px,78vw,1160px)!important;margin-top:12px!important;height:calc(100% - 24px)!important}",
+    "#jarvisView .jarvis-panel:nth-child(2){flex-basis:clamp(820px,88vw,1320px)!important;margin-top:0!important;height:calc(100% - 9px)!important}",
+    "#jarvisView .jarvis-panel:nth-child(3){flex-basis:clamp(700px,72vw,1080px)!important;margin-top:18px!important;height:calc(100% - 30px)!important}",
+    "#jarvisView .jarvis-panel:nth-child(4){flex-basis:clamp(760px,82vw,1220px)!important;margin-top:3px!important;height:calc(100% - 16px)!important}",
+    "#jarvisView .jarvis-panel:nth-child(5){flex-basis:clamp(820px,87vw,1300px)!important;margin-top:14px!important;height:calc(100% - 25px)!important}",
+    "#jarvisView .jarvis-panel:nth-child(6){flex-basis:clamp(820px,89vw,1340px)!important;margin-top:0!important;height:calc(100% - 10px)!important}",
+    "#jarvisView .jarvis-deck.jarvis-masonry-enter .jarvis-panel{animation:jarvisMasonryEnter .72s cubic-bezier(.2,.9,.2,1) both}",
+    "#jarvisView .jarvis-deck.jarvis-masonry-enter .jarvis-panel:nth-child(2){animation-delay:.055s}",
+    "#jarvisView .jarvis-deck.jarvis-masonry-enter .jarvis-panel:nth-child(3){animation-delay:.11s}",
+    "#jarvisView .jarvis-deck.jarvis-masonry-enter .jarvis-panel:nth-child(4){animation-delay:.165s}",
+    "#jarvisView .jarvis-deck.jarvis-masonry-enter .jarvis-panel:nth-child(5){animation-delay:.22s}",
+    "#jarvisView .jarvis-deck.jarvis-masonry-enter .jarvis-panel:nth-child(6){animation-delay:.275s}",
+    "@keyframes jarvisMasonryEnter{from{opacity:0;filter:blur(10px);translate:34px 0;scale:.985}to{opacity:1;filter:blur(0);translate:0 0;scale:1}}",
+    "#jarvisView .jarvis-panel{transition:filter .32s ease,opacity .32s ease,box-shadow .32s ease,transform .32s ease}",
+    "#jarvisView .jarvis-panel:hover{box-shadow:inset 0 1px rgba(255,255,255,.08),0 24px 64px rgba(0,0,0,.36)}",
+    "#jarvisView .jarvis-electric{position:relative;isolation:isolate;--electric-x:50%;--electric-y:50%;--electric-hot:0}",
+    "#jarvisView .jarvis-electric:before{content:\"\";position:absolute;z-index:8;inset:-1px;padding:1.35px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--electric-angle),transparent 0deg,rgba(89,224,255,.08) 34deg,rgba(125,249,255,.78) 58deg,#fff 68deg,rgba(89,224,255,.95) 82deg,transparent 112deg,transparent 206deg,rgba(89,224,255,.24) 224deg,transparent 250deg,transparent 360deg),radial-gradient(130px circle at var(--electric-x) var(--electric-y),rgba(125,249,255,calc(.12 + var(--electric-hot)*.35)),transparent 72%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;filter:drop-shadow(0 0 4px rgba(89,224,255,.26));animation:jarvisElectricCurrent 6.8s linear infinite;transition:opacity .2s ease,filter .2s ease}",
+    "#jarvisView .jarvis-electric:after{content:\"\";position:absolute;z-index:7;inset:0;border:1px solid rgba(125,249,255,.075);border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 18px rgba(89,224,255,.018)}",
+    "#jarvisView .jarvis-electric.is-current:before{opacity:.92;filter:drop-shadow(0 0 7px rgba(89,224,255,.42))}",
+    "#jarvisView .jarvis-electric.is-zapped:before{opacity:1;filter:brightness(1.8) drop-shadow(0 0 12px rgba(125,249,255,.88));animation-duration:.72s}",
+    "#jarvisView .jarvis-topbar.jarvis-electric:before{opacity:.48}",
+    "@keyframes jarvisElectricCurrent{to{--electric-angle:360deg}}",
+    "#jarvisView .jarvis-panel-chat.jarvis-electric:before{opacity:.38}",
+    "#jarvisView .jarvis-electric{--electric-color:#7df9ff}",
+    "@media(max-width:800px){#jarvisView .jarvis-panel,#jarvisView .jarvis-panel:nth-child(n){flex:0 0 max(260px,calc(100vw - 100px))!important;width:max(260px,calc(100vw - 100px))!important;height:calc(100% - 14px)!important;margin:7px 0!important}#jarvisView .jarvis-deck{gap:12px!important;padding-inline:2px!important}}",
+    "@media(max-width:520px){#jarvisView .jarvis-panel,#jarvisView .jarvis-panel:nth-child(n){flex-basis:max(260px,calc(100vw - 82px))!important;width:max(260px,calc(100vw - 82px))!important}}",
+    "@media(prefers-reduced-motion:reduce){#jarvisView .jarvis-electric:before{animation:none!important;opacity:.58}#jarvisView .jarvis-deck.jarvis-masonry-enter .jarvis-panel{animation:none!important}}",
+    "@keyframes scrollExpandFade{to{opacity:0;visibility:hidden}}",
+    ".scroll-expand{position:fixed;inset:0;z-index:900;width:100%;height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:#020711;color:#fff;isolation:isolate}",
+    ".scroll-expand::-webkit-scrollbar{display:none}.scroll-expand[hidden]{display:none!important}",
+    ".scroll-expand__track{position:relative;width:100%;}",
+    ".scroll-expand__stage{position:sticky;top:0;width:100%;height:100dvh;overflow:hidden;isolation:isolate;background:#020711}",
+    ".scroll-expand__frame{position:absolute;inset:0;clip-path:inset(21% 29% 21% 29% round 24px);will-change:clip-path;overflow:hidden}",
+    ".scroll-expand__media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.35);transform-origin:center;will-change:transform;user-select:none;-webkit-user-drag:none}",
+    ".scroll-expand__scrim{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(105deg,rgba(0,5,18,.88),rgba(0,13,34,.22) 55%,rgba(0,0,0,.48)),linear-gradient(to top,rgba(0,0,0,.75),transparent 58%)}",
+    ".scroll-expand__title{position:absolute;z-index:2;inset:0;display:grid;place-items:center;padding:0 6%;text-align:center;font:800 clamp(22px,7.5vw,84px)/.98 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;letter-spacing:-.065em;color:#fff;text-shadow:0 8px 38px rgba(0,0,0,.6);will-change:opacity,transform;pointer-events:none}",
+    ".scroll-expand__title span{display:block;color:rgba(255,255,255,.6);font:600 10px ui-monospace,monospace;letter-spacing:.32em;margin-bottom:17px}",
+    ".scroll-expand__hint{position:absolute;z-index:3;bottom:26px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font:10px ui-monospace,monospace;letter-spacing:.22em;will-change:opacity,transform;pointer-events:none}",
+    ".scroll-expand__overlay{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(24px,6vw,72px);opacity:0;transform:translate3d(0,18px,0);will-change:opacity,transform;pointer-events:none}",
+    ".scroll-expand__eyebrow{color:rgba(255,255,255,.65);font:10px ui-monospace,monospace;letter-spacing:.26em;margin-bottom:18px}",
+    ".scroll-expand__overlay h2{max-width:820px;font:800 clamp(38px,8vw,92px)/.94 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;letter-spacing:-.07em;text-wrap:balance}",
+    ".scroll-expand__overlay p{max-width:520px;margin:22px auto 28px;color:rgba(255,255,255,.7);font:14px/1.7 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}",
+    ".scroll-expand__enter{min-height:48px;padding:0 22px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:#fff;color:#06101d;font:800 10px ui-monospace,monospace;letter-spacing:.13em;cursor:pointer;pointer-events:auto;box-shadow:0 0 34px rgba(112,220,255,.24);transition:transform .2s ease,box-shadow .2s ease}",
+    ".scroll-expand__enter:hover{transform:translateY(-2px);box-shadow:0 0 46px rgba(112,220,255,.42)}",
+    ".scroll-expand__skip{position:fixed;z-index:5;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));padding:9px 12px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(0,0,0,.34);color:#fff;font:9px ui-monospace,monospace;letter-spacing:.1em;backdrop-filter:blur(14px);cursor:pointer}",
+    ".scroll-expand.is-exiting{animation:scrollExpandFade .24s ease forwards}",
+    "@media(prefers-reduced-motion:reduce){.scroll-expand__frame,.scroll-expand__media,.scroll-expand__title,.scroll-expand__hint,.scroll-expand__overlay{transition:none!important;animation:none!important}}"
+  ].join("\\n");
+  document.head.appendChild(premiumWorkspaceStyle);
+
+
   function setSidebarOpen(open) {
     if (!sidebar || !menu) return;
     document.body.classList.toggle("sidebar-open", !!open);
@@ -292,6 +349,22 @@
     '</div></section>',
     '</div></div>'  ].join("");
   workspace.appendChild(jarvis);
+  $$(".jarvis-panel, .jarvis-topbar",jarvis).forEach(function(surface){
+    surface.classList.add("jarvis-electric");
+    surface.addEventListener("pointermove",function(event){
+      const rect=surface.getBoundingClientRect();
+      surface.style.setProperty("--electric-x",((event.clientX-rect.left)/Math.max(1,rect.width)*100)+"%");
+      surface.style.setProperty("--electric-y",((event.clientY-rect.top)/Math.max(1,rect.height)*100)+"%");
+      surface.style.setProperty("--electric-hot","1");
+    },{passive:true});
+    surface.addEventListener("pointerleave",function(){surface.style.setProperty("--electric-hot","0");},{passive:true});
+    surface.addEventListener("pointerdown",function(){
+      surface.classList.remove("is-zapped");
+      void surface.offsetWidth;
+      surface.classList.add("is-zapped");
+      window.setTimeout(function(){surface.classList.remove("is-zapped");},900);
+    },{passive:true});
+  });
 
   const picker = document.createElement("div");
   picker.className = "mode-picker";
@@ -300,6 +373,122 @@
   picker.setAttribute("aria-modal", "true");
   picker.innerHTML = '<div class="mode-picker-inner"><div class="mode-picker-kicker">DEV.BLUEPRINT // SELECT YOUR INTERFACE</div><h1 class="mode-picker-title">Choose your <span>workspace.</span></h1><p class="mode-picker-sub">Open your developer dashboard or use the compact Jarvis prompt workspace.</p><div class="mode-picker-cards"><button class="mode-choice" type="button" data-start-mode="standard"><span class="mode-choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M7 14h4M7 17h7"/></svg></span><strong>Standard workspace</strong><small>Dashboard, GitHub tracking, API Lab, developer tools and coding academy.</small></button><button class="mode-choice" type="button" data-start-mode="jarvis"><span class="mode-choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 2 8 4.5v11L12 22l-8-4.5v-11zM12 6v12M7 8.8l10 6.4M17 8.8 7 15.2"/></svg></span><strong>JARVIS</strong><small>One prompt bar, one chat, three modes and direct access to existing tools.</small></button></div><div class="mode-picker-foot"><span>BLUEPRINT SYSTEMS / BROWSER WORKSPACE</span><span>SWITCH AT ANY TIME</span></div></div>';
   document.body.appendChild(picker);
+
+  const firstRunKey = "devverse_scroll_expand_seen_v1";
+  let hasSeenFirstRun = false;
+  try { hasSeenFirstRun = localStorage.getItem(firstRunKey) === "1"; } catch (e) {}
+  const showFirstRun = !hasSeenFirstRun;
+
+  const intro = document.createElement("div");
+  intro.className = "scroll-expand";
+  intro.id = "devverseFirstRun";
+  intro.hidden = true;
+  intro.setAttribute("role","dialog");
+  intro.setAttribute("aria-label","Welcome to Devverse");
+  intro.innerHTML = '<div class="scroll-expand__track"><div class="scroll-expand__stage"><div class="scroll-expand__frame"><img class="scroll-expand__media" alt="" draggable="false"><div class="scroll-expand__scrim"></div><div class="scroll-expand__overlay"><div class="scroll-expand__eyebrow">DEVVERSE / YOUR WORKSPACE</div><h2>Everything starts<br>with a better workspace.</h2><p>Your projects, developer tools and Jarvis workflow in one place. Move through the frame to open your workspace.</p><button class="scroll-expand__enter" type="button">ENTER DEVVERSE <span aria-hidden="true">→</span></button></div></div><div class="scroll-expand__title"><div><span>WELCOME TO</span>DEVVERSE</div></div><div class="scroll-expand__hint">SCROLL TO EXPAND <span aria-hidden="true">↓</span></div></div></div><button class="scroll-expand__skip" type="button">SKIP INTRO</button>';
+  document.body.appendChild(intro);
+
+  const introTrack = $(".scroll-expand__track",intro);
+  const introStage = $(".scroll-expand__stage",intro);
+  const introFrame = $(".scroll-expand__frame",intro);
+  const introMedia = $(".scroll-expand__media",intro);
+  const introScrim = $(".scroll-expand__scrim",intro);
+  const introTitle = $(".scroll-expand__title",intro);
+  const introHint = $(".scroll-expand__hint",intro);
+  const introOverlay = $(".scroll-expand__overlay",intro);
+  const introSkip = $(".scroll-expand__skip",intro);
+  const introEnter = $(".scroll-expand__enter",intro);
+  const introSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200"><defs><radialGradient id="g" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#1557a8"/><stop offset=".5" stop-color="#061c42"/><stop offset="1" stop-color="#020711"/></radialGradient><linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8cf1ff"/><stop offset=".48" stop-color="#328dff"/><stop offset="1" stop-color="#fff"/></linearGradient><pattern id="p" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#8bcfff" stroke-opacity=".17"/></pattern><filter id="b"><feGaussianBlur stdDeviation="18"/></filter></defs><rect width="1800" height="1200" fill="url(#g)"/><rect width="1800" height="1200" fill="url(#p)"/><circle cx="900" cy="565" r="260" fill="#1d94ff" opacity=".16" filter="url(#b)"/><g fill="none" stroke="url(#l)" stroke-width="2.2" opacity=".82"><path d="M480 600h230l110-190h260l130 190h190"/><path d="M560 690h240l120 170h260l120-170h150" opacity=".55"/><path d="M900 230v210m0 320v210M610 450l150 110m280 0 150-110M610 750l150-110m280 0 150 110" opacity=".62"/><rect x="730" y="350" width="340" height="500" rx="36" transform="rotate(30 900 600)" opacity=".38"/><rect x="730" y="350" width="340" height="500" rx="36" transform="rotate(-30 900 600)" opacity=".38"/></g><g fill="#d9fbff"><circle cx="480" cy="600" r="7"/><circle cx="1400" cy="600" r="7"/><circle cx="900" cy="230" r="6"/><circle cx="900" cy="970" r="6"/></g><g fill="none" stroke="#77dfff" opacity=".34"><path d="M0 940h430l90-90h160M1800 260h-360l-95 95h-150M0 260h210l90 90h130M1800 940h-230l-95-95h-140"/></g></svg>';
+  introMedia.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(introSvg);
+
+  let introStageHeight = 0;
+  let introCurrent = 0;
+  let introTarget = 0;
+  let introRaf = 0;
+  let introLastFrame = 0;
+  const introReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clampIntro = (value,min,max) => Math.min(max,Math.max(min,value));
+  const smoothIntro = (value) => { const t=clampIntro(value,0,1); return t*t*(3-2*t); };
+
+  function applyScrollExpand(progress) {
+    if (!introFrame) return;
+    const p = clampIntro(progress,0,1);
+    const eased = smoothIntro(p);
+    const width = 42 + (100 - 42) * eased;
+    const height = 58 + (100 - 58) * eased;
+    const insetX = Math.max(0,(100-width)/2);
+    const insetY = Math.max(0,(100-height)/2);
+    const radius = 24 * (1-eased);
+    introFrame.style.clipPath = "inset("+insetY+"% "+insetX+"% "+insetY+"% "+insetX+"% round "+radius+"px)";
+    introMedia.style.transform = "scale("+(1.35 + (1-1.35)*eased)+")";
+    introScrim.style.opacity = String(.52*eased);
+    const titleOut = smoothIntro((p-.34)/(.82-.34));
+    introTitle.style.opacity = String(1-titleOut);
+    introTitle.style.transform = "translate3d(0,"+(-26*titleOut)+"px,0) scale("+(1+.05*titleOut)+")";
+    const hintOut = smoothIntro(p/.12);
+    introHint.style.opacity = String(1-hintOut);
+    introHint.style.transform = "translate3d(0,"+(8*hintOut)+"px,0)";
+    const overlayIn = smoothIntro((p-.68)/(.99-.68));
+    introOverlay.style.opacity = String(overlayIn);
+    introOverlay.style.transform = "translate3d(0,"+(18*(1-overlayIn))+"px,0)";
+    introOverlay.style.pointerEvents = p > .86 ? "auto" : "none";
+  }
+
+  function measureScrollExpand() {
+    introStageHeight = intro.clientHeight || window.innerHeight;
+    if (introStageHeight <= 0) return;
+    introStage.style.height = introStageHeight + "px";
+    introTrack.style.height = introStageHeight * (introReducedMotion ? 1 : 2.55) + "px";
+    introTitle.style.setProperty("--se-title-size",Math.max(30,Math.min(84,intro.clientWidth*.075))+"px");
+    if (introReducedMotion) {
+      introCurrent = introTarget = 1;
+      applyScrollExpand(1);
+    }
+  }
+
+  function readScrollExpandProgress() {
+    if (introReducedMotion || !introStageHeight) return 1;
+    return clampIntro(intro.scrollTop/(introStageHeight*1.2),0,1);
+  }
+
+  function scrollExpandFrame(now) {
+    introRaf = 0;
+    const elapsed = Math.min(.05,Math.max(0,(now-introLastFrame)/1000));
+    introLastFrame = now;
+    const factor = introReducedMotion ? 1 : 1-Math.exp(-elapsed/.1);
+    introCurrent += (introTarget-introCurrent)*factor;
+    if (Math.abs(introTarget-introCurrent)<.0004) introCurrent=introTarget;
+    applyScrollExpand(introCurrent);
+    if (Math.abs(introTarget-introCurrent)>.0004) introRaf=requestAnimationFrame(scrollExpandFrame);
+  }
+
+  function scheduleScrollExpand() {
+    introTarget = readScrollExpandProgress();
+    if (introReducedMotion) { introCurrent=1;applyScrollExpand(1);return; }
+    if (!introRaf) { introLastFrame=performance.now();introRaf=requestAnimationFrame(scrollExpandFrame); }
+  }
+
+  function finishScrollExpand() {
+    if (intro.hidden) return;
+    try { localStorage.setItem(firstRunKey,"1"); } catch (e) {}
+    intro.classList.add("is-exiting");
+    window.setTimeout(function(){
+      intro.hidden = true;
+      intro.classList.remove("is-exiting");
+      picker.hidden = false;
+      picker.removeAttribute("aria-hidden");
+      const firstChoice = $('[data-start-mode="standard"]',picker);
+      if (firstChoice) firstChoice.focus({preventScroll:true});
+    },240);
+  }
+
+  intro.addEventListener("scroll",scheduleScrollExpand,{passive:true});
+  window.addEventListener("resize",function(){measureScrollExpand();scheduleScrollExpand();},{passive:true});
+  introSkip.addEventListener("click",finishScrollExpand);
+  introEnter.addEventListener("click",finishScrollExpand);
+  measureScrollExpand();
+  applyScrollExpand(0);
+
 
   const modal = document.createElement("div");
   modal.className = "jarvis-modal";
@@ -647,6 +836,7 @@
 
   function setActiveJarvisPanel(name) {
     const index = Math.max(0,jarvisPanelNames.indexOf(name));
+    $$(".jarvis-panel",jarvisDeck).forEach(panel => panel.classList.toggle("is-current",panel.dataset.jarvisPanel===name));
     $$(".jarvis-rail-button").forEach(button => {
       const active = button.dataset.jarvisDestination === name;
       button.classList.toggle("active",active);
@@ -985,7 +1175,8 @@
     if (selected === "jarvis") {
       dashboard.hidden = true; dashboard.style.setProperty("display","none","important");
       if (academy) academy.hidden = true;
-      jarvis.hidden = false; document.body.classList.add("jarvis-active"); document.body.classList.remove("sidebar-open"); setSidebarOpen(false);
+      jarvis.hidden = false; document.body.classList.add("jarvis-active");
+      if (jarvisDeck) { jarvisDeck.classList.remove("jarvis-masonry-enter"); void jarvisDeck.offsetWidth; jarvisDeck.classList.add("jarvis-masonry-enter"); window.setTimeout(function(){jarvisDeck.classList.remove("jarvis-masonry-enter");},1200); } document.body.classList.remove("sidebar-open"); setSidebarOpen(false);
       window.requestAnimationFrame(() => { jarvisDeck && jarvisDeck.scrollTo({left:0,behavior:"instant"}); input.focus({ preventScroll:true }); });
     } else {
       jarvis.hidden = true; document.body.classList.remove("jarvis-active");
@@ -1396,7 +1587,8 @@
   });
 
   renderHistory(); updateUsage(); connected(false); setMode(learningProfile.lastMode || "chat"); renderLearningPanels();
-  picker.hidden = false; jarvis.hidden = true; dashboard.hidden = false; dashboard.style.display = "";
+  picker.hidden = showFirstRun; intro.hidden = !showFirstRun; jarvis.hidden = true; dashboard.hidden = false; dashboard.style.display = "";
+  if (showFirstRun) { picker.setAttribute("aria-hidden","true"); } else { picker.removeAttribute("aria-hidden"); }
   if (academy) academy.hidden = true;
   const first = $('[data-start-mode="standard"]',picker); if (first) first.focus({ preventScroll:true });
   window.addEventListener("beforeunload",function () {
