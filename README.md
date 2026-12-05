@@ -6,6 +6,25 @@ A browser-based developer workspace with a refined midnight-blue blueprint aesth
 
 Open the GitHub Pages site or index.html. The entry page forwards to main.html.
 
+## Jarvis command center
+
+The Jarvis workspace is a strictly horizontal command center (no vertical page scrolling; panels slide left ↔ right). Beyond chat, it now includes:
+
+- **Agent Command Center** — live cards for the real specialist team: per-agent model assignment, latency/token stats from actual calls, mission launcher with abort.
+- **Model Control Room** — live model catalogs (provider lists + the public OpenRouter index with pricing), real latency pings, instant model switching.
+- **AI Performance Observatory** — success rate, latency, token usage and cost estimates measured from your real AI calls. No calls, no data.
+- **Dynamic Intent Interface** — creativity (temperature), speed (token cap) and autonomy (confirmation gates) dials that measurably change the next request.
+- **Mission Control** — drag-and-drop kanban board plus an activity timeline of real workspace events.
+- **Visual Workflow Builder** — wire trigger/template/HTTP/JSON/condition/AI-prompt/output nodes and run them for real, step by step.
+- **Live Development Studio** — a local micro-IDE: virtual files, live preview, GitHub import and a working terminal.
+- **Parallel Universes** — snapshot project versions, diff them line by line (in-browser LCS) and merge selected hunks.
+- **Live Browser** — sandboxed page viewing with viewport presets and honest response inspection (CORS limits reported as-is).
+- **Visual Output Canvas** — spatial board for notes, images, charts and page previews; drag, resize, zoom.
+- **Project Brain** — persistent knowledge base with search, tags and AI Q&A grounded in your entries.
+- **Reality Engine** — an interactive map of the workspace driven by real counts and events, plus a tunable ambient particle layer.
+
+Everything runs locally in the browser; AI steps use the provider you connect and are always labeled. Nothing is simulated — empty states stay empty until real activity fills them.
+
 ## Workspace modes
 
 - **Simple:** workstation profile, clock, scratchpad and quick-launch sites.
