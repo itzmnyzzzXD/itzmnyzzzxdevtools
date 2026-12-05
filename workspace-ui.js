@@ -1,4 +1,4 @@
-import GlassSurface from "./GlassSurface.js?v=813e0a8";
+import GlassSurface from "./GlassSurface.js?v=4821596";
 
 /* Compact Jarvis: Gemini chat, no-token image search and local workspace shortcuts. */
 (function () {
@@ -456,7 +456,7 @@ import GlassSurface from "./GlassSurface.js?v=813e0a8";
       distortionScale:-180,
       displace:0.5,
       backgroundOpacity:0.1,
-      rimOpacity:0.62,
+      saturation:1.15,
       variant:"sidebar"
     });
     $$(".sidebar-nav .side-link",sidebar).forEach(function(link){
@@ -465,11 +465,22 @@ import GlassSurface from "./GlassSurface.js?v=813e0a8";
         borderRadius:14,
         distortionScale:-180,
         displace:0.5,
-        backgroundOpacity:0.065,
-        rimOpacity:0.3,
-        webgl:false,
+        backgroundOpacity:0.075,
+        saturation:1.1,
         variant:"quiet"
       });
+    });
+  }
+
+  const jarvisTopbar = $(".jarvis-topbar",jarvis);
+  if(jarvisTopbar){
+    GlassSurface.mount(jarvisTopbar,{
+      borderRadius:17,
+      distortionScale:-180,
+      displace:0.35,
+      backgroundOpacity:0.09,
+      saturation:1.15,
+      variant:"tab"
     });
   }
 
@@ -478,23 +489,23 @@ import GlassSurface from "./GlassSurface.js?v=813e0a8";
     initialRail.setAttribute("role","tablist");
     GlassSurface.mount(initialRail,{
       width:"100%",
-      height:76,
-      borderRadius:38,
+      height:"100%",
+      borderRadius:19,
       distortionScale:-180,
       displace:0.5,
       backgroundOpacity:0.1,
-      rimOpacity:0.7,
+      saturation:1.15,
       variant:"tab"
     });
     $$(".jarvis-rail-button",initialRail).forEach(function(tab,index){
       GlassSurface.mount(tab,{
-        height:46,
+        width:"100%",
+        height:68,
         borderRadius:14,
         distortionScale:-180,
         displace:0.5,
-        backgroundOpacity:0.065,
-        rimOpacity:0.38,
-        webgl:false,
+        backgroundOpacity:0.07,
+        saturation:1.1,
         variant:"quiet"
       });
       tab.setAttribute("role","tab");
@@ -1449,12 +1460,13 @@ import GlassSurface from "./GlassSurface.js?v=813e0a8";
   launchJarvis.addEventListener("click", function () { setSidebarOpen(false); chooseMode("jarvis"); });
   const sidebarInsert = sidebar && $(".sidebar-progress", sidebar);
   if (sidebarInsert) sidebar.insertBefore(launchJarvis, sidebarInsert); else if (sidebar) sidebar.appendChild(launchJarvis);
+  GlassSurface.mount(launchJarvis,{height:58,borderRadius:14,distortionScale:-180,displace:0.5,backgroundOpacity:0.075,saturation:1.1,variant:"quiet"});
   const assistantLaunch = document.createElement("button");
   assistantLaunch.type = "button"; assistantLaunch.className = "side-link jarvis-assistant-launch-link";
   assistantLaunch.innerHTML = '<span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3M5.6 6.6l2.1 2.1M3 13h3m10.3-4.3 2.1-2.1M18 13h3M8 18h8l-1.2-3a5 5 0 1 0-5.6 0L8 18Z"/><path d="M9 21h6"/></svg></span><span class="side-link-copy"><strong>AI Assistant</strong><small>Diagnose & improve a repo</small></span><span class="side-active-dot"></span>';
   assistantLaunch.addEventListener("click",function(){setSidebarOpen(false);chooseMode("jarvis");window.setTimeout(function(){navigateJarvisPanel("assistant");},100);});
   if(sidebarInsert)sidebar.insertBefore(assistantLaunch,launchJarvis);else if(sidebar)sidebar.appendChild(assistantLaunch);
-  GlassSurface.mount(assistantLaunch,{height:58,borderRadius:14,distortionScale:-180,displace:0.5,backgroundOpacity:0.065,rimOpacity:0.3,webgl:false,variant:"quiet"});
+  GlassSurface.mount(assistantLaunch,{height:58,borderRadius:14,distortionScale:-180,displace:0.5,backgroundOpacity:0.075,saturation:1.1,variant:"quiet"});
 
   picker.querySelectorAll("[data-start-mode]").forEach(function (button) {
     button.addEventListener("click",function (e) { e.preventDefault(); e.stopPropagation(); chooseMode(button.dataset.startMode); });
