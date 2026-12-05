@@ -1,4 +1,4 @@
-import GlassSurface from "./GlassSurface.js";
+import GlassSurface from "./GlassSurface.js?v=41dc786";
 
 /* Compact Jarvis: Gemini chat, no-token image search and local workspace shortcuts. */
 (function () {
