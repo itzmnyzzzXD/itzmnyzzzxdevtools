@@ -451,7 +451,7 @@
   const initialRail = $(".jarvis-rail",jarvis);
   if(initialRail){
     initialRail.setAttribute("role","tablist");
-    $(".jarvis-rail-button",initialRail).forEach(function(tab,index){
+    $$(".jarvis-rail-button",initialRail).forEach(function(tab,index){
       tab.setAttribute("role","tab");
       tab.setAttribute("aria-selected",index===0?"true":"false");
       tab.setAttribute("tabindex",index===0?"0":"-1");
@@ -466,7 +466,7 @@
       },{passive:true});
     });
   }
-  $(".jarvis-panel, .jarvis-topbar",jarvis).forEach(function(surface){
+  $$(".jarvis-panel, .jarvis-topbar",jarvis).forEach(function(surface){
     surface.classList.add("jarvis-electric");
     surface.addEventListener("pointermove",function(event){
       const rect=surface.getBoundingClientRect();
@@ -973,8 +973,8 @@
       if(toggle){const task=tasks.find(item=>item.id===toggle.dataset.taskToggle);if(task){task.done=!task.done;save();render();}}
       if(remove){tasks=tasks.filter(item=>item.id!==remove.dataset.taskRemove);save();render();}
     });
-    $(".jarvis-task-filters button").forEach(function(button){
-      button.addEventListener("click",function(){filter=button.dataset.taskFilter||"all";$(".jarvis-task-filters button").forEach(item=>item.classList.toggle("active",item===button));render();});
+    $$(".jarvis-task-filters button").forEach(function(button){
+      button.addEventListener("click",function(){filter=button.dataset.taskFilter||"all";$$(".jarvis-task-filters button").forEach(item=>item.classList.toggle("active",item===button));render();});
     });
     render();
   }
@@ -1076,7 +1076,7 @@
     tabs[next].focus();
     navigateJarvisPanel(tabs[next].dataset.jarvisDestination);
   });
-  $(".jarvis-rail-button").forEach(button => button.addEventListener("click",() => navigateJarvisPanel(button.dataset.jarvisDestination)));
+  $$(".jarvis-rail-button").forEach(button => button.addEventListener("click",() => navigateJarvisPanel(button.dataset.jarvisDestination)));
   if (jarvisPanelPrev) jarvisPanelPrev.addEventListener("click",() => stepJarvisPanel(-1));
   if (jarvisPanelNext) jarvisPanelNext.addEventListener("click",() => stepJarvisPanel(1));
 
