@@ -487,7 +487,7 @@
   introSkip.addEventListener("click",finishScrollExpand);
   introEnter.addEventListener("click",finishScrollExpand);
   measureScrollExpand();
-  applyScrollExpand(0);
+  applyScrollExpand(introReducedMotion ? 1 : 0);
 
 
   const modal = document.createElement("div");
