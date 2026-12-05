@@ -249,6 +249,57 @@
     "@media(prefers-reduced-motion:reduce){#jarvisView .jarvis-rail-button{transition:none!important}}"
   ].join("\\n");
   document.head.appendChild(glassWorkspaceStyle);
+  glassWorkspaceStyle.textContent += [
+    "#jarvisView .jarvis-panel-tasks .jarvis-panel-scroll{display:grid!important;grid-template-rows:auto auto minmax(0,1fr)!important;gap:14px!important}",
+    "#jarvisView .jarvis-tasks-content{display:grid;grid-template-columns:minmax(240px,.62fr) minmax(0,1.38fr);gap:14px;min-height:0;overflow:hidden}",
+    "#jarvisView .jarvis-task-side{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;min-width:0;min-height:0}",
+    "#jarvisView .jarvis-task-form,#jarvisView .jarvis-task-overview,#jarvisView .jarvis-task-board{min-width:0;padding:16px;border:1px solid rgba(255,255,255,.15);border-radius:15px;background:rgba(255,255,255,.035)}",
+    "#jarvisView .jarvis-task-form{display:grid;align-content:start;gap:10px}",
+    "#jarvisView .jarvis-task-form input{width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:#050505;color:#fff;font:12px -apple-system,BlinkMacSystemFont,sans-serif;outline:none}",
+    "#jarvisView .jarvis-task-form input:focus{border-color:rgba(255,255,255,.72)}",
+    "#jarvisView .jarvis-task-form button,#jarvisView .jarvis-project-toolbar button{min-height:40px;padding:0 13px;border:1px solid rgba(255,255,255,.58);border-radius:10px;background:#fff;color:#000;font:800 9px ui-monospace,monospace;letter-spacing:.08em;cursor:pointer}",
+    "#jarvisView .jarvis-task-overview{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:10px}",
+    "#jarvisView .jarvis-task-overview article{padding:13px;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(0,0,0,.28)}",
+    "#jarvisView .jarvis-task-overview article span{display:block;color:rgba(255,255,255,.46);font:8px ui-monospace,monospace;letter-spacing:.1em}",
+    "#jarvisView .jarvis-task-overview article strong{display:block;margin-top:8px;color:#fff;font:700 28px ui-monospace,monospace}",
+    "#jarvisView .jarvis-task-progress{grid-column:1/-1;height:7px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.12)}",
+    "#jarvisView .jarvis-task-progress span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,rgba(255,255,255,.55),#fff);transition:width .25s ease}",
+    "#jarvisView .jarvis-task-overview small{grid-column:1/-1;color:rgba(255,255,255,.5);font:9px ui-monospace,monospace}",
+    "#jarvisView .jarvis-task-board{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden}",
+    "#jarvisView .jarvis-task-board-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}",
+    "#jarvisView .jarvis-task-board-head h3{margin-top:5px;color:#fff;font-size:17px}",
+    "#jarvisView .jarvis-task-filters{display:flex;gap:5px}",
+    "#jarvisView .jarvis-task-filters button{min-height:30px;padding:0 9px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:transparent;color:rgba(255,255,255,.58);font:8px ui-monospace,monospace;cursor:pointer}",
+    "#jarvisView .jarvis-task-filters button.active{border-color:#fff;background:#fff;color:#000}",
+    "#jarvisView .jarvis-task-list{display:flex;flex:1 1 auto;min-height:0;flex-direction:column;gap:7px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding-right:3px}",
+    "#jarvisView .jarvis-task-row{display:flex;align-items:center;gap:11px;min-height:54px;padding:9px 11px;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(0,0,0,.28)}",
+    "#jarvisView .jarvis-task-row.done{opacity:.58}",
+    "#jarvisView .jarvis-task-check{width:22px;height:22px;flex:none;border:1px solid rgba(255,255,255,.48);border-radius:7px;background:transparent;color:#000;cursor:pointer}",
+    "#jarvisView .jarvis-task-row.done .jarvis-task-check{background:#fff}",
+    "#jarvisView .jarvis-task-copy{flex:1;min-width:0}",
+    "#jarvisView .jarvis-task-copy strong{display:block;color:#fff;font:600 11px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;overflow-wrap:anywhere}",
+    "#jarvisView .jarvis-task-row.done .jarvis-task-copy strong{text-decoration:line-through}",
+    "#jarvisView .jarvis-task-copy small{display:block;margin-top:4px;color:rgba(255,255,255,.42);font:8px ui-monospace,monospace}",
+    "#jarvisView .jarvis-task-remove,#jarvisView .jarvis-project-remove{flex:none;min-height:29px;padding:0 8px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:transparent;color:rgba(255,255,255,.6);font:8px ui-monospace,monospace;cursor:pointer}",
+    "#jarvisView .jarvis-task-empty{display:grid;place-items:center;min-height:130px;border:1px dashed rgba(255,255,255,.18);border-radius:12px;color:rgba(255,255,255,.48);font:10px ui-monospace,monospace;text-align:center}",
+    "#jarvisView .jarvis-projects-layout{display:grid;grid-template-rows:auto auto auto minmax(0,1fr);gap:14px}",
+    "#jarvisView .jarvis-project-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid rgba(255,255,255,.15);border-radius:13px;background:rgba(255,255,255,.035)}",
+    "#jarvisView .jarvis-project-toolbar form{display:flex;flex:1;min-width:0;gap:8px}",
+    "#jarvisView .jarvis-project-toolbar input{flex:1;min-width:0;height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.17);border-radius:9px;background:#050505;color:#fff;font:11px ui-monospace,monospace;outline:none}",
+    "#jarvisView .jarvis-project-toolbar input:focus{border-color:#fff}",
+    "#jarvisView .jarvis-project-toolbar>span{flex:none;color:rgba(255,255,255,.45);font:8px ui-monospace,monospace}",
+    "#jarvisView .jarvis-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(118px,1fr);gap:12px;min-height:0;overflow-y:auto;overflow-x:hidden;padding:2px}",
+    "#jarvisView .jarvis-project-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;min-height:118px;padding:16px;border:1px solid rgba(255,255,255,.15);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.08);overflow:hidden}",
+    "#jarvisView .jarvis-project-card:nth-child(3n+2){grid-row:span 2;background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.025))}",
+    "#jarvisView .jarvis-project-card strong{display:block;color:#fff;font:700 15px -apple-system,BlinkMacSystemFont,sans-serif;overflow-wrap:anywhere}",
+    "#jarvisView .jarvis-project-card small{display:block;margin-top:6px;color:rgba(255,255,255,.48);font:9px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}",
+    "#jarvisView .jarvis-project-card-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}",
+    "#jarvisView .jarvis-project-card-actions a{color:#fff;font:800 9px ui-monospace,monospace;text-decoration:none;letter-spacing:.07em}",
+    "#jarvisView .jarvis-project-card-actions a:hover{text-decoration:underline}",
+    "@media(max-width:900px){#jarvisView .jarvis-tasks-content{grid-template-columns:minmax(205px,.8fr) minmax(0,1.2fr);gap:9px}#jarvisView .jarvis-task-form,#jarvisView .jarvis-task-overview,#jarvisView .jarvis-task-board{padding:11px}#jarvisView .jarvis-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+    "@media(max-width:620px){#jarvisView .jarvis-tasks-content{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#jarvisView .jarvis-task-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}#jarvisView .jarvis-task-overview{grid-template-columns:1fr 1fr}#jarvisView .jarvis-task-overview article{padding:8px}#jarvisView .jarvis-task-overview article strong{font-size:19px}#jarvisView .jarvis-project-toolbar{align-items:stretch;flex-direction:column}#jarvisView .jarvis-project-toolbar form{width:100%}#jarvisView .jarvis-project-toolbar>span{display:none}#jarvisView .jarvis-project-grid{grid-template-columns:1fr;grid-auto-rows:auto}#jarvisView .jarvis-project-card:nth-child(n){grid-row:auto;min-height:108px}}",
+    "@media(prefers-reduced-motion:reduce){#jarvisView .jarvis-task-progress span{transition:none!important}}"
+  ].join("\\n");
 
 
   function setSidebarOpen(open) {
@@ -989,6 +1040,8 @@
       const active = button.dataset.jarvisDestination === name;
       button.classList.toggle("active",active);
       button.setAttribute("aria-current",active ? "page" : "false");
+      button.setAttribute("aria-selected",active ? "true" : "false");
+      button.setAttribute("tabindex",active ? "0" : "-1");
     });
     if (jarvisPanelPosition) jarvisPanelPosition.textContent = String(index + 1).padStart(2,"0") + " / " + String(jarvisPanelNames.length).padStart(2,"0");
     if (jarvisPanelPrev) jarvisPanelPrev.disabled = index === 0;
@@ -1012,7 +1065,18 @@
     navigateJarvisPanel(jarvisPanelNames[next]);
   }
 
-  $$(".jarvis-rail-button").forEach(button => button.addEventListener("click",() => navigateJarvisPanel(button.dataset.jarvisDestination)));
+  const jarvisRail = $(".jarvis-rail");
+  if (jarvisRail) jarvisRail.addEventListener("keydown",function(event){
+    if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
+    const tabs=$(".jarvis-rail-button",jarvisRail);
+    const current=Math.max(0,tabs.indexOf(document.activeElement));
+    const next=event.key==="Home"?0:event.key==="End"?tabs.length-1:Math.max(0,Math.min(tabs.length-1,current+(event.key==="ArrowRight"?1:-1)));
+    if(!tabs[next])return;
+    event.preventDefault();
+    tabs[next].focus();
+    navigateJarvisPanel(tabs[next].dataset.jarvisDestination);
+  });
+  $(".jarvis-rail-button").forEach(button => button.addEventListener("click",() => navigateJarvisPanel(button.dataset.jarvisDestination)));
   if (jarvisPanelPrev) jarvisPanelPrev.addEventListener("click",() => stepJarvisPanel(-1));
   if (jarvisPanelNext) jarvisPanelNext.addEventListener("click",() => stepJarvisPanel(1));
 
