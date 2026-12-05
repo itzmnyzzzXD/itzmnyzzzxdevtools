@@ -10,9 +10,9 @@ function installStyles() {
   const style = document.createElement("style");
   style.id = "glassSurfaceStyles";
   style.textContent = [
-    ".glass-surface{--glass-frost:.1;--glass-saturation:1;--glass-radius:20px;position:relative;isolation:isolate;border-radius:var(--glass-radius);transition:opacity .26s ease-out;}",
+    ".glass-surface{--glass-frost:.1;--glass-fill:.08;--glass-saturation:1;--glass-saturation-boost:1.4;--glass-radius:20px;position:relative;isolation:isolate;border-radius:var(--glass-radius);transition:opacity .26s ease-out;}",
     ".glass-surface--svg{background:rgba(255,255,255,var(--glass-frost));backdrop-filter:var(--glass-filter) saturate(var(--glass-saturation));-webkit-backdrop-filter:var(--glass-filter) saturate(var(--glass-saturation));box-shadow:inset 0 0 2px 1px rgba(255,255,255,.24),inset 0 0 11px 3px rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.06),inset 0 8px 24px rgba(0,0,0,.035)}",
-    ".glass-surface--fallback{background:rgba(255,255,255,calc(.04 + var(--glass-frost)*.36));backdrop-filter:blur(12px) saturate(calc(var(--glass-saturation)*1.4)) brightness(1.04);-webkit-backdrop-filter:blur(12px) saturate(calc(var(--glass-saturation)*1.4)) brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.09),inset 0 0 2px 1px rgba(255,255,255,.19),inset 0 0 12px 3px rgba(255,255,255,.055),0 4px 16px rgba(0,0,0,.07),0 12px 34px rgba(0,0,0,.045)}",
+    ".glass-surface--fallback{background:rgba(255,255,255,var(--glass-fill,.08));backdrop-filter:blur(12px) saturate(var(--glass-saturation-boost,1.4)) brightness(1.04);-webkit-backdrop-filter:blur(12px) saturate(var(--glass-saturation-boost,1.4)) brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.09),inset 0 0 2px 1px rgba(255,255,255,.19),inset 0 0 12px 3px rgba(255,255,255,.055),0 4px 16px rgba(0,0,0,.07),0 12px 34px rgba(0,0,0,.045)}",
     ".glass-surface__canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;border-radius:inherit!important;pointer-events:none!important;z-index:0!important;}",
     ".glass-surface__sheen,.glass-surface__rim{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3}",
     ".glass-surface__sheen{background:linear-gradient(135deg,rgba(255,255,255,.23),transparent 40%,transparent 66%,rgba(255,255,255,.095));}",
@@ -291,8 +291,12 @@ export default class GlassSurface {
     element.classList.add("glass-surface");
     if (props.variant) element.classList.add("glass-surface--" + props.variant);
     element.style.setProperty("--glass-radius", lengthValue(borderRadius));
-    element.style.setProperty("--glass-frost", String(Math.max(0, Math.min(.45, Number(backgroundOpacity) || 0))));
-    element.style.setProperty("--glass-saturation", String(props.saturation == null ? 1 : props.saturation));
+    const frost = Math.max(0, Math.min(.45, Number(backgroundOpacity) || 0));
+    const saturation = props.saturation == null ? 1 : Number(props.saturation);
+    element.style.setProperty("--glass-frost", String(frost));
+    element.style.setProperty("--glass-fill", String(.04 + frost * .36));
+    element.style.setProperty("--glass-saturation", String(saturation));
+    element.style.setProperty("--glass-saturation-boost", String(saturation * 1.4));
     element.style.borderRadius = lengthValue(borderRadius);
     if (props.width != null) element.style.width = lengthValue(props.width);
     if (props.height != null) element.style.height = lengthValue(props.height);
@@ -404,7 +408,9 @@ export default class GlassSurface {
         if (props.variant) element.classList.remove("glass-surface--" + props.variant);
         element.style.removeProperty("--glass-radius");
         element.style.removeProperty("--glass-frost");
+        element.style.removeProperty("--glass-fill");
         element.style.removeProperty("--glass-saturation");
+        element.style.removeProperty("--glass-saturation-boost");
         element.style.removeProperty("--glass-filter");
         if (props.shape) {
           element.style.mask = originalMask.mask;
