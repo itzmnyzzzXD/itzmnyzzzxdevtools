@@ -301,7 +301,7 @@ export default class GlassSurface {
     if (props.width != null) element.style.width = lengthValue(props.width);
     if (props.height != null) element.style.height = lengthValue(props.height);
     if (props.variant === "sidebar") {
-      element.style.setProperty("background", "rgba(255,255,255,.035)", "important");
+      element.style.setProperty("background", "rgba(255,255,255,var(--glass-fill,.08))", "important");
       element.style.setProperty("border-right-color", "rgba(255,255,255,.2)", "important");
     }
     if (props.variant === "tab") {
@@ -350,6 +350,7 @@ export default class GlassSurface {
     let destroyed = false;
     const useWebGL = !!backdrop && props.refraction !== false && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (useWebGL) {
+      element.classList.add("glass-surface--fallback");
       const begin = () => {
         if (destroyed || renderer || !backdrop.complete) return;
         renderer = makeWebGLRenderer(canvas, element, backdrop, props);
