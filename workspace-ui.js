@@ -1,3 +1,5 @@
+import GlassSurface from "./GlassSurface.js";
+
 /* Compact Jarvis: Gemini chat, no-token image search and local workspace shortcuts. */
 (function () {
   "use strict";
@@ -448,10 +450,53 @@
     '</div></section>',
     '</div></div>'  ].join("");
   workspace.appendChild(jarvis);
+  if(sidebar){
+    GlassSurface.mount(sidebar,{
+      borderRadius:24,
+      distortionScale:-180,
+      displace:0.5,
+      backgroundOpacity:0.1,
+      rimOpacity:0.62,
+      variant:"sidebar"
+    });
+    $$(".sidebar-nav .side-link",sidebar).forEach(function(link){
+      GlassSurface.mount(link,{
+        height:58,
+        borderRadius:14,
+        distortionScale:-180,
+        displace:0.5,
+        backgroundOpacity:0.065,
+        rimOpacity:0.3,
+        webgl:false,
+        variant:"quiet"
+      });
+    });
+  }
+
   const initialRail = $(".jarvis-rail",jarvis);
   if(initialRail){
     initialRail.setAttribute("role","tablist");
+    GlassSurface.mount(initialRail,{
+      width:"100%",
+      height:76,
+      borderRadius:38,
+      distortionScale:-180,
+      displace:0.5,
+      backgroundOpacity:0.1,
+      rimOpacity:0.7,
+      variant:"tab"
+    });
     $$(".jarvis-rail-button",initialRail).forEach(function(tab,index){
+      GlassSurface.mount(tab,{
+        height:46,
+        borderRadius:14,
+        distortionScale:-180,
+        displace:0.5,
+        backgroundOpacity:0.065,
+        rimOpacity:0.38,
+        webgl:false,
+        variant:"quiet"
+      });
       tab.setAttribute("role","tab");
       tab.setAttribute("aria-selected",index===0?"true":"false");
       tab.setAttribute("tabindex",index===0?"0":"-1");
@@ -1068,7 +1113,7 @@
   const jarvisRail = $(".jarvis-rail");
   if (jarvisRail) jarvisRail.addEventListener("keydown",function(event){
     if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
-    const tabs=$(".jarvis-rail-button",jarvisRail);
+    const tabs=$$(".jarvis-rail-button",jarvisRail);
     const current=Math.max(0,tabs.indexOf(document.activeElement));
     const next=event.key==="Home"?0:event.key==="End"?tabs.length-1:Math.max(0,Math.min(tabs.length-1,current+(event.key==="ArrowRight"?1:-1)));
     if(!tabs[next])return;
@@ -1409,6 +1454,7 @@
   assistantLaunch.innerHTML = '<span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3M5.6 6.6l2.1 2.1M3 13h3m10.3-4.3 2.1-2.1M18 13h3M8 18h8l-1.2-3a5 5 0 1 0-5.6 0L8 18Z"/><path d="M9 21h6"/></svg></span><span class="side-link-copy"><strong>AI Assistant</strong><small>Diagnose & improve a repo</small></span><span class="side-active-dot"></span>';
   assistantLaunch.addEventListener("click",function(){setSidebarOpen(false);chooseMode("jarvis");window.setTimeout(function(){navigateJarvisPanel("assistant");},100);});
   if(sidebarInsert)sidebar.insertBefore(assistantLaunch,launchJarvis);else if(sidebar)sidebar.appendChild(assistantLaunch);
+  GlassSurface.mount(assistantLaunch,{height:58,borderRadius:14,distortionScale:-180,displace:0.5,backgroundOpacity:0.065,rimOpacity:0.3,webgl:false,variant:"quiet"});
 
   picker.querySelectorAll("[data-start-mode]").forEach(function (button) {
     button.addEventListener("click",function (e) { e.preventDefault(); e.stopPropagation(); chooseMode(button.dataset.startMode); });
