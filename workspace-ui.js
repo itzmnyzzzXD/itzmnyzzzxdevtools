@@ -305,6 +305,8 @@
     '<button class="jarvis-rail-button" type="button" data-jarvis-destination="signals" aria-label="Activity"><span class="jarvis-rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-7 5 14 3-7h6"/></svg></span><span>SIGNALS</span><small>04</small></button>',
     '<button class="jarvis-rail-button" type="button" data-jarvis-destination="assistant" aria-label="AI assistant"><span class="jarvis-rail-icon">AI</span><span>ASSIST</span><small>05</small></button>',
     '<button class="jarvis-rail-button" type="button" data-jarvis-destination="ui-library" aria-label="UI library"><span class="jarvis-rail-icon">UI</span><span>LIBRARY</span><small>06</small></button>',
+    '<button class="jarvis-rail-button" type="button" data-jarvis-destination="tasks" aria-label="Task board"><span class="jarvis-rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>TASKS</span><small>07</small></button>',
+    '<button class="jarvis-rail-button" type="button" data-jarvis-destination="projects" aria-label="Project bookmarks"><span class="jarvis-rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 10h18"/></svg></span><span>PROJECTS</span><small>08</small></button>',
     '<span class="jarvis-rail-bottom">SYS<br>ONLINE</span></nav><div class="jarvis-deck" id="jarvisDeck" tabindex="0" aria-label="Jarvis panels; scroll horizontally">',
     '<section class="jarvis-panel jarvis-panel-chat" data-jarvis-panel="chat"><main class="jarvis-chat"><div class="jarvis-chat-head"><div><div class="jarvis-section-title" id="jarvisPanelTitle">CHAT // READY</div><div class="jarvis-section-sub" id="jarvisPanelSubtitle">Ask something, or use a local command.</div></div><div class="jarvis-usage" id="jarvisUsage">0 AI requests · 0 tokens</div></div>',
     '<div class="jarvis-messages" id="jarvisMessages" aria-live="polite"><div class="jarvis-welcome" id="jarvisWelcome"><div class="jarvis-welcome-kicker">SYSTEM READY / LOCAL ROUTER ACTIVE</div><h2>What are we working on?</h2><p>One prompt bar for chat, image search and creating things. Existing workspace tools run directly without calling Gemini.</p><div class="jarvis-suggestions"><button class="jarvis-suggestion" type="button" data-prompt="Show my tasks">Show my tasks</button><button class="jarvis-suggestion" type="button" data-prompt="Help me plan a project">Plan a project</button><button class="jarvis-suggestion" type="button" data-prompt="Review this code and find bugs">Review code</button><button class="jarvis-suggestion" type="button" data-prompt="Explain this concept step by step">Learn a concept</button><button class="jarvis-suggestion" type="button" data-prompt="Open the GitHub tracker">Open GitHub tracker</button><button class="jarvis-suggestion" type="button" data-prompt="Format JSON: {&quot;ready&quot;:true,&quot;version&quot;:1}">Format JSON locally</button><button class="jarvis-suggestion" type="button" data-prompt="What tools are available?">What tools are available?</button></div></div></div>',
@@ -378,6 +380,20 @@
     '<div id="jarvisRemoteUIResults" class="jarvis-ui-grid"><div class="jarvis-empty-state">Search GitHub to discover public UI projects with repository previews and source links.</div></div>',
     '<div class="jarvis-approve-bar"><span id="jarvisUISelectionCount">0 references selected</span><button id="jarvisApproveUI" type="button" disabled>APPROVE SELECTED → SEND TO JARVIS</button></div>',
     '<p class="jarvis-library-note">Approval sends selected code snippets and source URLs into Jarvis as implementation guidance. It does not write files or commit changes.</p>',
+    '</div></section>',
+    '<section class="jarvis-panel jarvis-panel-tasks" data-jarvis-panel="tasks"><div class="jarvis-panel-scroll jarvis-tasks-layout">',
+    '<div class="jarvis-panel-eyebrow">06 / EXECUTION BOARD</div>',
+    '<div class="jarvis-panel-heading"><div><h2>Task board</h2><p>Keep the next steps visible. Tasks are saved locally in this browser.</p></div><span class="jarvis-live-pill"><i></i> LOCAL ONLY</span></div>',
+    '<div class="jarvis-tasks-content">',
+    '<div class="jarvis-task-side"><form id="jarvisTaskForm" class="jarvis-task-form"><label for="jarvisTaskInput" class="jarvis-micro-label">ADD A TASK</label><input id="jarvisTaskInput" maxlength="180" autocomplete="off" placeholder="What needs to get done?" required><button type="submit">ADD TO BOARD <span aria-hidden="true">→</span></button></form>',
+    '<div class="jarvis-task-overview"><article><span>OPEN</span><strong id="jarvisTaskOpenCount">0</strong></article><article><span>COMPLETED</span><strong id="jarvisTaskDoneCount">0</strong></article><div class="jarvis-task-progress"><span id="jarvisTaskProgress"></span></div><small id="jarvisTaskProgressLabel">No tasks yet</small></div></div>',
+    '<section class="jarvis-task-board"><div class="jarvis-task-board-head"><div><div class="jarvis-micro-label">YOUR QUEUE</div><h3>Current work</h3></div><div class="jarvis-task-filters" role="group" aria-label="Filter tasks"><button type="button" data-task-filter="all" class="active">ALL</button><button type="button" data-task-filter="open">OPEN</button><button type="button" data-task-filter="done">DONE</button></div></div><div id="jarvisTaskList" class="jarvis-task-list" aria-live="polite"></div></section>',
+    '</div></div></section>',
+    '<section class="jarvis-panel jarvis-panel-projects" data-jarvis-panel="projects"><div class="jarvis-panel-scroll jarvis-projects-layout">',
+    '<div class="jarvis-panel-eyebrow">07 / PROJECT INDEX</div>',
+    '<div class="jarvis-panel-heading"><div><h2>Projects</h2><p>Keep repository shortcuts in one place. Add any GitHub URL you use regularly.</p></div><span class="jarvis-live-pill"><i></i> LOCAL BOOKMARKS</span></div>',
+    '<div class="jarvis-project-toolbar"><form id="jarvisProjectForm"><input id="jarvisProjectUrl" type="url" inputmode="url" placeholder="https://github.com/owner/repository" autocomplete="url" required><button type="submit">ADD PROJECT ↗</button></form><span>Saved on this device</span></div>',
+    '<div id="jarvisProjectGrid" class="jarvis-project-grid" aria-live="polite"></div>',
     '</div></section>',
     '</div></div>'  ].join("");
   workspace.appendChild(jarvis);
@@ -871,9 +887,84 @@
 
   initJarvisDials();
   initFocusTimer();
+  initJarvisTaskBoard();
+  initJarvisProjectBoard();
+
+  function initJarvisTaskBoard(){
+    const form=$("#jarvisTaskForm"),input=$("#jarvisTaskInput"),list=$("#jarvisTaskList");
+    if(!form||!input||!list)return;
+    const key="devverse_jarvis_tasks_v1";
+    const safe=function(value){return String(value).replace(/[&<>"']/g,function(char){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];});};
+    const read=function(){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value:[];}catch(e){return[];}};
+    let tasks=read(),filter="all";
+    const save=function(){try{localStorage.setItem(key,JSON.stringify(tasks));}catch(e){}};
+    const render=function(){
+      const done=tasks.filter(task=>task.done).length,open=tasks.length-done;
+      const openCount=$("#jarvisTaskOpenCount"),doneCount=$("#jarvisTaskDoneCount"),progress=$("#jarvisTaskProgress"),label=$("#jarvisTaskProgressLabel");
+      if(openCount)openCount.textContent=String(open);
+      if(doneCount)doneCount.textContent=String(done);
+      if(progress)progress.style.width=(tasks.length?Math.round(done/tasks.length*100):0)+"%";
+      if(label)label.textContent=tasks.length?done+" of "+tasks.length+" completed":"No tasks yet";
+      const visible=tasks.filter(task=>filter==="all"||(filter==="open"&&!task.done)||(filter==="done"&&task.done));
+      list.innerHTML=visible.length?visible.map(function(task){
+        return '<div class="jarvis-task-row '+(task.done?"done":"")+'"><button class="jarvis-task-check" type="button" data-task-toggle="'+safe(task.id)+'" aria-label="'+(task.done?"Reopen":"Complete")+' task" aria-pressed="'+String(!!task.done)+'">'+(task.done?"✓":"")+'</button><div class="jarvis-task-copy"><strong>'+safe(task.text)+'</strong><small>'+(task.done?"COMPLETED":"IN PROGRESS")+'</small></div><button class="jarvis-task-remove" type="button" data-task-remove="'+safe(task.id)+'" aria-label="Delete task">REMOVE</button></div>';
+      }).join(""):'<div class="jarvis-task-empty">'+(tasks.length?"Nothing in this filter.":"Your board is empty. Add a task to get started.")+'</div>';
+    };
+    form.addEventListener("submit",function(event){
+      event.preventDefault();
+      const text=input.value.trim();
+      if(!text)return;
+      tasks.unshift({id:String(Date.now())+"-"+Math.random().toString(36).slice(2,7),text:text,done:false,createdAt:Date.now()});
+      save();input.value="";render();input.focus();
+    });
+    list.addEventListener("click",function(event){
+      const toggle=event.target.closest("[data-task-toggle]"),remove=event.target.closest("[data-task-remove]");
+      if(toggle){const task=tasks.find(item=>item.id===toggle.dataset.taskToggle);if(task){task.done=!task.done;save();render();}}
+      if(remove){tasks=tasks.filter(item=>item.id!==remove.dataset.taskRemove);save();render();}
+    });
+    $(".jarvis-task-filters button").forEach(function(button){
+      button.addEventListener("click",function(){filter=button.dataset.taskFilter||"all";$(".jarvis-task-filters button").forEach(item=>item.classList.toggle("active",item===button));render();});
+    });
+    render();
+  }
+
+  function initJarvisProjectBoard(){
+    const form=$("#jarvisProjectForm"),input=$("#jarvisProjectUrl"),grid=$("#jarvisProjectGrid");
+    if(!form||!input||!grid)return;
+    const key="devverse_jarvis_projects_v1";
+    const defaultProjects=[{id:"devverse-source",name:"Devverse",repo:"itzmnyzzzXD/itzmnyzzzxdevtools",url:"https://github.com/itzmnyzzzXD/itzmnyzzzxdevtools"}];
+    const safe=function(value){return String(value).replace(/[&<>"']/g,function(char){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];});};
+    const read=function(){try{const value=localStorage.getItem(key);if(value===null)return defaultProjects.slice();const parsed=JSON.parse(value);return Array.isArray(parsed)?parsed:defaultProjects.slice();}catch(e){return defaultProjects.slice();}};
+    let projects=read();
+    const save=function(){try{localStorage.setItem(key,JSON.stringify(projects));}catch(e){}};
+    const render=function(){
+      grid.innerHTML=projects.length?projects.map(function(project){
+        return '<article class="jarvis-project-card"><div><div class="jarvis-micro-label">GITHUB REPOSITORY</div><strong>'+safe(project.name)+'</strong><small>'+safe(project.repo)+'</small></div><div class="jarvis-project-card-actions"><a href="'+safe(project.url)+'" target="_blank" rel="noopener noreferrer">OPEN REPOSITORY ↗</a><button class="jarvis-project-remove" type="button" data-project-remove="'+safe(project.id)+'" aria-label="Remove project bookmark">REMOVE</button></div></article>';
+      }).join(""):'<div class="jarvis-task-empty">No project bookmarks yet. Add a GitHub repository above.</div>';
+    };
+    form.addEventListener("submit",function(event){
+      event.preventDefault();
+      let parsed;
+      try{parsed=new URL(input.value.trim());}catch(e){input.setCustomValidity("Enter a valid GitHub repository URL.");input.reportValidity();return;}
+      const parts=parsed.pathname.split("/").filter(Boolean);
+      if(parsed.hostname.replace(/^www\./,"")!=="github.com"||parts.length<2){input.setCustomValidity("Use a URL in the format github.com/owner/repository.");input.reportValidity();return;}
+      input.setCustomValidity("");
+      const owner=parts[0],repoName=parts[1].replace(/\.git$/,""),repo=owner+"/"+repoName;
+      if(projects.some(project=>project.repo.toLowerCase()===repo.toLowerCase())){input.value="";return;}
+      projects.unshift({id:String(Date.now())+"-"+Math.random().toString(36).slice(2,7),name:repoName,repo:repo,url:"https://github.com/"+repo});
+      save();input.value="";render();
+    });
+    grid.addEventListener("click",function(event){
+      const remove=event.target.closest("[data-project-remove]");
+      if(!remove)return;
+      projects=projects.filter(project=>project.id!==remove.dataset.projectRemove);
+      save();render();
+    });
+    render();
+  }
 
   const jarvisDeck = $("#jarvisDeck");
-  const jarvisPanelNames = ["chat","hub","memory","signals","assistant","ui-library"];
+  const jarvisPanelNames = ["chat","hub","memory","signals","assistant","ui-library","tasks","projects"];
   const jarvisPanelPrev = $("#jarvisPanelPrev"), jarvisPanelNext = $("#jarvisPanelNext"), jarvisPanelPosition = $("#jarvisPanelPosition");
   let jarvisScrollTimer = 0;
 
@@ -937,7 +1028,7 @@
 
     jarvisDeck.addEventListener("wheel",function(e){
       const horizontalIntent = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-      const innerScroll = e.target.closest(".jarvis-messages,textarea,input,select,pre,.comet-dial,[data-vertical-scroll]");
+      const innerScroll = e.target.closest(".jarvis-messages,.jarvis-task-list,.jarvis-project-grid,textarea,input,select,pre,.comet-dial,[data-vertical-scroll]");
       if (innerScroll && !horizontalIntent) return;
       const delta = horizontalIntent ? e.deltaX : e.deltaY;
       if (!delta) return;
