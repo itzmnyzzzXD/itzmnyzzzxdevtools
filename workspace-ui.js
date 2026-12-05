@@ -196,10 +196,10 @@
     "@media(max-width:520px){#jarvisView .jarvis-panel,#jarvisView .jarvis-panel:nth-child(n){flex-basis:max(260px,calc(100vw - 82px))!important;width:max(260px,calc(100vw - 82px))!important}}",
     "@media(prefers-reduced-motion:reduce){#jarvisView .jarvis-electric:before{animation:none!important;opacity:.58}#jarvisView .jarvis-deck.jarvis-masonry-enter .jarvis-panel{animation:none!important}}",
     "@keyframes scrollExpandFade{to{opacity:0;visibility:hidden}}",
-    ".scroll-expand{position:fixed;inset:0;z-index:900;width:100%;height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:#020711;color:#fff;isolation:isolate}",
+    ".scroll-expand{position:fixed;inset:0;z-index:900;width:100%;height:100dvh;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;overscroll-behavior-y:none;scrollbar-width:none;background:#020711;color:#fff;isolation:isolate;touch-action:pan-x pinch-zoom;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}",
     ".scroll-expand::-webkit-scrollbar{display:none}.scroll-expand[hidden]{display:none!important}",
-    ".scroll-expand__track{position:relative;width:100%;}",
-    ".scroll-expand__stage{position:sticky;top:0;width:100%;height:100dvh;overflow:hidden;isolation:isolate;background:#020711}",
+    ".scroll-expand__track{position:relative;width:255vw;height:100%;min-height:100dvh;}",
+    ".scroll-expand__stage{position:sticky;left:0;top:0;width:100vw;height:100dvh;overflow:hidden;isolation:isolate;background:#020711}",
     ".scroll-expand__frame{position:absolute;inset:0;clip-path:inset(21% 29% 21% 29% round 24px);will-change:clip-path;overflow:hidden}",
     ".scroll-expand__media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.35);transform-origin:center;will-change:transform;user-select:none;-webkit-user-drag:none}",
     ".scroll-expand__scrim{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(105deg,rgba(0,5,18,.88),rgba(0,13,34,.22) 55%,rgba(0,0,0,.48)),linear-gradient(to top,rgba(0,0,0,.75),transparent 58%)}",
@@ -385,7 +385,7 @@
   intro.hidden = true;
   intro.setAttribute("role","dialog");
   intro.setAttribute("aria-label","Welcome to Devverse");
-  intro.innerHTML = '<div class="scroll-expand__track"><div class="scroll-expand__stage"><div class="scroll-expand__frame"><img class="scroll-expand__media" alt="" draggable="false"><div class="scroll-expand__scrim"></div><div class="scroll-expand__overlay"><div class="scroll-expand__eyebrow">DEVVERSE / YOUR WORKSPACE</div><h2>Everything starts<br>with a better workspace.</h2><p>Your projects, developer tools and Jarvis workflow in one place. Move through the frame to open your workspace.</p><button class="scroll-expand__enter" type="button">ENTER DEVVERSE <span aria-hidden="true">→</span></button></div></div><div class="scroll-expand__title"><div><span>WELCOME TO</span>DEVVERSE</div></div><div class="scroll-expand__hint">SCROLL TO EXPAND <span aria-hidden="true">↓</span></div></div></div><button class="scroll-expand__skip" type="button">SKIP INTRO</button>';
+  intro.innerHTML = '<div class="scroll-expand__track"><div class="scroll-expand__stage"><div class="scroll-expand__frame"><img class="scroll-expand__media" alt="" draggable="false"><div class="scroll-expand__scrim"></div><div class="scroll-expand__overlay"><div class="scroll-expand__eyebrow">DEVVERSE / YOUR WORKSPACE</div><h2>Everything starts<br>with a better workspace.</h2><p>Your projects, developer tools and Jarvis workflow in one place. Move through the frame to open your workspace.</p><button class="scroll-expand__enter" type="button">ENTER DEVVERSE <span aria-hidden="true">→</span></button></div></div><div class="scroll-expand__title"><div><span>WELCOME TO</span>DEVVERSE</div></div><div class="scroll-expand__hint">SWIPE OR SCROLL SIDEWAYS TO EXPAND <span aria-hidden="true">→</span></div></div></div><button class="scroll-expand__skip" type="button">SKIP INTRO</button>';
   document.body.appendChild(intro);
 
   const introTrack = $(".scroll-expand__track",intro);
@@ -438,7 +438,8 @@
     introStageHeight = intro.clientHeight || window.innerHeight;
     if (introStageHeight <= 0) return;
     introStage.style.height = introStageHeight + "px";
-    introTrack.style.height = introStageHeight * (introReducedMotion ? 1 : 2.55) + "px";
+    introTrack.style.height = introStageHeight + "px";
+    introTrack.style.width = (intro.clientWidth || window.innerWidth) * (introReducedMotion ? 1 : 2.55) + "px";
     introTitle.style.setProperty("--se-title-size",Math.max(30,Math.min(84,intro.clientWidth*.075))+"px");
     if (introReducedMotion) {
       introCurrent = introTarget = 1;
@@ -448,7 +449,7 @@
 
   function readScrollExpandProgress() {
     if (introReducedMotion || !introStageHeight) return 1;
-    return clampIntro(intro.scrollTop/(introStageHeight*1.2),0,1);
+    return clampIntro(intro.scrollLeft/((intro.clientWidth || window.innerWidth)*1.2),0,1);
   }
 
   function scrollExpandFrame(now) {
@@ -482,6 +483,12 @@
     },240);
   }
 
+  intro.addEventListener("wheel",function(event){
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (!delta) return;
+    event.preventDefault();
+    intro.scrollLeft += delta;
+  },{passive:false});
   intro.addEventListener("scroll",scheduleScrollExpand,{passive:true});
   window.addEventListener("resize",function(){measureScrollExpand();scheduleScrollExpand();},{passive:true});
   introSkip.addEventListener("click",finishScrollExpand);
