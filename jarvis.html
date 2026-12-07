@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050d1d">
+<title>Jarvis // Devverse</title>
+<style>
+:root{--bg:#050d1d;--bg2:#07162e;--panel:rgba(15,36,67,.72);--panel2:rgba(24,56,96,.55);--line:rgba(143,194,255,.16);--accent:#78c9ff;--mint:#7ee8c3;--warn:#ffc46b;--bad:#ff7b8a;--text:#eef5ff;--dim:rgba(220,235,255,.61);--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(1200px 600px at 70% -10%,#0b2a57 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--text);font:14px/1.5 var(--sans)}
+body{background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(115,183,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(115,183,255,.04) 1px,transparent 1px);background-size:28px 28px}
+a{color:var(--accent)}button,input,textarea,select{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 18px;background:rgba(5,13,29,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:800 12px var(--mono);letter-spacing:.14em;text-decoration:none;color:var(--text)}
+.orb{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9f6ff,var(--accent) 35%,#0a3c7a 75%);box-shadow:0 0 18px rgba(120,201,255,.6);animation:pulse 3s ease-in-out infinite}
+.orb.busy{animation:pulse .8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 32px rgba(120,201,255,.95);transform:scale(1.06)}}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:auto}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);padding:8px 12px;border-radius:10px;cursor:pointer;font:700 11px var(--mono);letter-spacing:.08em;color:var(--dim)}
+.tab[aria-selected=true]{color:var(--text);border-color:var(--accent);box-shadow:0 0 0 1px rgba(120,201,255,.25) inset;background:var(--panel2)}
+.view{display:none;padding:18px;max-width:1400px;margin:0 auto}.view.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;backdrop-filter:blur(10px)}
+.label{font:800 10px var(--mono);letter-spacing:.15em;color:var(--dim);margin:0 0 10px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.02em}
+.muted{color:var(--dim)}
+.btn{border:1px solid var(--line);background:var(--panel2);padding:8px 13px;border-radius:10px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--accent)}.btn.pri{background:linear-gradient(180deg,#8fd5ff,#4aa8f0);color:#04203d;border-color:transparent}
+.btn.sm{padding:4px 9px;font-size:12px}
+input[type=text],textarea,select{width:100%;background:rgba(3,13,29,.6);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}
+.grid{display:grid;gap:14px}
+.jarvis{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.chat{height:min(62vh,640px);overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.msg.u{align-self:flex-end;background:#1b4c86}.msg.j{align-self:flex-start;background:rgba(3,13,29,.6);border:1px solid var(--line)}
+.msg img{max-width:100%;border-radius:10px;margin-top:8px;display:block}
+.composer{display:flex;gap:8px;margin-top:12px}
+.intent{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:11px;background:rgba(3,13,29,.45);border:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:0 0 auto;background:var(--dim)}
+.dot.run{background:var(--warn);box-shadow:0 0 8px var(--warn)}.dot.ok{background:var(--mint)}.dot.err{background:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font:700 10px var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);cursor:pointer;background:none}
+.reality{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat{padding:10px;border-radius:11px;background:rgba(3,13,29,.45);border:1px solid var(--line)}.stat b{display:block;font-size:20px}.stat span{font:700 9px var(--mono);letter-spacing:.1em;color:var(--dim)}
+.vtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.asset{border-radius:14px;overflow:hidden;background:rgba(3,13,29,.6);border:1px solid var(--line);display:flex;flex-direction:column}
+.asset.sel{border-color:var(--mint);box-shadow:0 0 0 2px rgba(126,232,195,.3)}
+.asset .media{aspect-ratio:1;background:#020814;display:grid;place-items:center;position:relative;overflow:hidden;cursor:zoom-in}
+.asset .media img{width:100%;height:100%;object-fit:cover}
+.asset .media iframe{width:100%;height:100%;border:0;background:#fff}
+.asset pre{margin:0;padding:12px;font:12px var(--mono);white-space:pre-wrap;overflow:auto;width:100%;height:100%}
+.asset .meta{padding:10px 12px;display:flex;gap:6px;align-items:center;justify-content:space-between}
+.asset .meta p{margin:0;font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:700 11px var(--mono);color:var(--dim);background:linear-gradient(110deg,#061223 30%,#0d2a4f 50%,#061223 70%);background-size:200% 100%;animation:shim 1.4s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.compare img{width:100%;border-radius:12px}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(2,6,14,.92);display:none;place-items:center;overflow:auto}.lightbox.on{display:grid}
+.lightbox img{transition:transform .15s;transform-origin:center}
+.lb-bar{position:fixed;top:14px;right:14px;display:flex;gap:6px;z-index:51}
+.lanes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.lane{flex:0 0 min(560px,88vw);scroll-snap-align:start;min-height:62vh;display:flex;flex-direction:column}
+.lane-nav{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.files{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.code{flex:1;min-height:340px;font:13px/1.55 var(--mono);tab-size:2;resize:none;background:#020a17}
+.term{flex:1;background:#020a17;border:1px solid var(--line);border-radius:10px;padding:10px;font:12.5px/1.5 var(--mono);overflow:auto;min-height:340px;white-space:pre-wrap}
+.term .p{color:var(--mint)}.term .e{color:var(--bad)}
+.term-in{display:flex;gap:6px;margin-top:8px;font-family:var(--mono)}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:8px;flex:1}
+.col{background:rgba(3,13,29,.45);border:1px solid var(--line);border-radius:11px;padding:8px;min-height:260px}
+.col h4{margin:0 0 8px;font:800 9px var(--mono);letter-spacing:.12em;color:var(--dim)}
+.task{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:7px 8px;margin-bottom:6px;font-size:12px;cursor:grab}
+.task small{display:block;color:var(--dim);font:10px var(--mono)}
+.proj{display:flex;justify-content:space-between;align-items:center;padding:11px;border-radius:11px;border:1px solid var(--line);background:rgba(3,13,29,.45);margin-bottom:8px}
+.bar{height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--mint));transition:width .4s}
+.agent-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px}
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.agent .head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.avatar{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(3,13,29,.6);border:1px solid var(--line)}
+.agent.working .avatar{border-color:var(--warn);box-shadow:0 0 14px rgba(255,196,107,.35)}
+.badge{font:800 9px var(--mono);letter-spacing:.1em;padding:3px 7px;border-radius:999px;border:1px solid var(--line);margin-left:auto}
+.badge.working{color:var(--warn);border-color:var(--warn)}.badge.idle{color:var(--dim)}.badge.done{color:var(--mint);border-color:var(--mint)}.badge.paused{color:var(--bad);border-color:var(--bad)}
+.log{font:11px/1.5 var(--mono);color:var(--dim);height:92px;overflow:auto;background:rgba(2,8,20,.6);border-radius:9px;padding:7px;margin-top:9px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:860px){.jarvis{grid-template-columns:1fr}.reality{grid-template-columns:repeat(2,1fr)}.view{padding:12px}.compare{grid-template-columns:1fr}.top{flex-wrap:wrap}.tabs{margin-left:0;width:100%}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="main.html" title="Back to dashboard"><span class="orb" id="orb"></span>JARVIS // DEVVERSE</a>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="jarvis">JARVIS</button>
+    <button class="tab" role="tab" data-tab="visual">LIVE VISUAL</button>
+    <button class="tab" role="tab" data-tab="dev">DEV WORKSPACE</button>
+    <button class="tab" role="tab" data-tab="agents">AGENT COMMAND</button>
+    <a class="tab" href="main.html" style="text-decoration:none">← DASHBOARD</a>
+  </nav>
+</header>
+
+<section class="view" id="view-jarvis">
+  <div style="margin-bottom:14px"><p class="label">JARVIS REALITY ENGINE · THE INTENT INTERFACE</p><h1>Tell Jarvis what you want. It figures out the rest.</h1><p class="muted" style="margin:0">Say it in plain words — "draw a cozy cyberpunk ramen shop", "build a landing page for my bakery", "add a task to fix login", "deploy agents on the API refactor".</p></div>
+  <div class="grid jarvis">
+    <div class="card">
+      <div class="chat" id="chat"></div>
+      <div class="chips" style="margin-top:10px" id="suggest"></div>
+      <form class="composer" id="composer"><input type="text" id="prompt" placeholder="Describe your intent…" autocomplete="off"><button class="btn pri" type="submit">Send</button></form>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><p class="label">REALITY ENGINE · LIVE STATE</p>
+        <div class="reality"><div class="stat"><b id="sAssets">0</b><span>ASSETS</span></div><div class="stat"><b id="sAgents">0</b><span>AGENTS ACTIVE</span></div><div class="stat"><b id="sTasks">0</b><span>OPEN TASKS</span></div><div class="stat"><b id="sFiles">0</b><span>FILES</span></div></div>
+      </div>
+      <div class="card"><p class="label">INTENT → PLAN</p><div class="intent" id="plan"><div class="step"><span class="dot"></span><div class="muted">Waiting for your first intent.</div></div></div></div>
+      <div class="card"><p class="label">IMAGE STYLE</p>
+        <div class="row"><select id="imgStyle" style="flex:1"><option value="cinematic">Cinematic photo</option><option value="illustration">Clean illustration</option><option value="3d">3D render</option><option value="anime">Anime</option><option value="ui">UI / product shot</option><option value="none">No style — exact prompt</option></select>
+        <select id="imgSize" style="width:120px"><option value="1024x1024">Square</option><option value="1280x720">Wide</option><option value="768x1152">Tall</option></select></div>
+        <input type="text" id="imgKey" placeholder="Pollinations key (optional — removes free limit)" style="margin-top:8px" autocomplete="off">
+        <p class="muted" style="font-size:12px;margin:8px 0 0">Jarvis rewrites your idea into a detailed art brief before drawing, so results are clear and on-topic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-visual">
+  <div style="margin-bottom:14px"><p class="label">LIVE VISUAL INTERFACE</p><h1>Everything Jarvis makes, right here.</h1><p class="muted" style="margin:0">Images, website previews, generated files and tool results. Tap to zoom, select two to compare.</p></div>
+  <div class="vtools">
+    <div class="chips" id="vfilter"><button class="chip" data-f="all">ALL</button><button class="chip" data-f="image">IMAGES</button><button class="chip" data-f="preview">PREVIEWS</button><button class="chip" data-f="result">TOOL RESULTS</button></div>
+    <span style="flex:1"></span>
+    <button class="btn sm" id="cmpBtn">Compare selected</button><button class="btn sm" id="clrAssets">Clear</button>
+  </div>
+  <div class="compare" id="compare" hidden></div>
+  <div class="gallery" id="gallery"></div>
+  <p class="muted" id="emptyG">Nothing yet — ask Jarvis to draw or build something.</p>
+</section>
+
+<section class="view" id="view-dev">
+  <div style="margin-bottom:12px"><p class="label">DEVELOPMENT WORKSPACE</p><h1>Code · Terminal · Tasks · Projects</h1><p class="muted" style="margin:0">Swipe or scroll sideways between panes.</p></div>
+  <div class="lane-nav" id="laneNav"><button class="chip" data-lane="0">CODE</button><button class="chip" data-lane="1">TERMINAL</button><button class="chip" data-lane="2">TASKS</button><button class="chip" data-lane="3">PROJECTS</button></div>
+  <div class="lanes" id="lanes">
+    <div class="lane card"><div class="row" style="margin-bottom:8px"><p class="label" style="margin:0">CODE</p><span style="flex:1"></span><button class="btn sm" id="newFile">+ File</button><button class="btn sm" id="runFile">▶ Preview</button></div><div class="files" id="files"></div><textarea class="code" id="code" spellcheck="false"></textarea></div>
+    <div class="lane card"><p class="label">TERMINAL</p><div class="term" id="term"></div><form class="term-in" id="termForm"><span style="color:var(--mint);padding-top:10px">$</span><input type="text" id="termIn" placeholder="type help" autocomplete="off"></form></div>
+    <div class="lane card"><div class="row" style="margin-bottom:8px"><p class="label" style="margin:0">TASKS</p><span style="flex:1"></span><button class="btn sm" id="addTask">+ Task</button></div><div class="kanban" id="kanban"></div></div>
+    <div class="lane card"><div class="row" style="margin-bottom:8px"><p class="label" style="margin:0">PROJECTS</p><span style="flex:1"></span><button class="btn sm" id="addProj">+ Project</button></div><div id="projects"></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-agents">
+  <div style="margin-bottom:14px"><p class="label">AGENT COMMAND</p><h1>Your agent team</h1><p class="muted" style="margin:0">Set how hard they work and how many run at once. Jarvis coordinates the queue.</p></div>
+  <div class="agent-ctl">
+    <div class="card"><p class="label">WORK INTENSITY · <span id="intVal"></span></p><input type="range" id="intensity" min="1" max="5" step="1"><p class="muted" style="font-size:12px;margin:6px 0 0">Higher = faster steps, deeper passes.</p></div>
+    <div class="card"><p class="label">CONCURRENCY · <span id="conVal"></span> AT ONCE</p><input type="range" id="concurrency" min="1" max="6" step="1"><p class="muted" style="font-size:12px;margin:6px 0 0">Extra agents wait in the queue.</p></div>
+    <div class="card"><p class="label">MISSION</p><form class="row" id="missionForm"><input type="text" id="mission" placeholder="e.g. Refactor the API client" style="flex:1"><button class="btn pri">Deploy</button></form><div class="row" style="margin-top:8px"><button class="btn sm" id="pauseAll">Pause all</button><button class="btn sm" id="resumeAll">Resume</button></div></div>
+  </div>
+  <div class="agents" id="agents"></div>
+</section>
+
+<div class="lightbox" id="lightbox"><div class="lb-bar"><button class="btn sm" data-z="-1">−</button><button class="btn sm" data-z="1">+</button><a class="btn sm" id="lbDl" target="_blank" style="text-decoration:none">Open</a><button class="btn sm" id="lbClose">Close</button></div><img id="lbImg" alt=""></div>
+<script src="jarvis.js"></script>
+</body>
+</html>
