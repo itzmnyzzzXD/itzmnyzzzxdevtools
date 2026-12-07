@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
-const htmlFiles = ["index.html", "main.html", "settings.html"];
-const classicJavaScriptFiles = ["app.js"];
+const htmlFiles = ["index.html", "main.html", "settings.html", "jarvis.html"];
+const classicJavaScriptFiles = ["app.js", "jarvis.js"];
 const moduleJavaScriptFiles = ["workspace-ui.js", "GlassSurface.js", "devverse-features.js", "devverse-studio.js"];
 let failures = 0;
 
